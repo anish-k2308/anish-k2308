@@ -17,7 +17,7 @@ Download every open dataset used by PRISM-KB (public, no login needed).
 
 Re-running skips files already present (resumable).
 """
-import argparse, csv, io, os, subprocess, urllib.request
+import argparse, csv, io, os, subprocess, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 ABIDE = "https://fcp-indi.s3.amazonaws.com/data/Projects/ABIDE_Initiative"
@@ -118,10 +118,34 @@ def fep_eeg(root, jobs):
         print(f"{ds} psychosis EEG: {sum(ok)}/{len(ok)} files")
 
 
+def bridge(root, jobs):
+    """EEG-fMRI BRIDGE cohorts (healthy, no labels): OpenNeuro ds002336 (XP1) and ds002338 (XP2),
+    simultaneous EEG + fMRI (Lioi et al. 2020).  Uses the artefact-corrected EEG derivatives
+    (eeg_pp: gradient + BCG removed), the raw BOLD runs and the T1w image."""
+    import re
+    for ds in ("ds002336", "ds002338"):
+        listing, token, keys = "", None, []
+        while True:
+            url = f"{ON}?list-type=2&prefix={ds}/" + (f"&continuation-token={urllib.parse.quote(token)}" if token else "")
+            listing = text(url)
+            keys += re.findall(r"<Key>([^<]+)</Key>", listing)
+            m = re.search(r"<NextContinuationToken>([^<]+)</NextContinuationToken>", listing)
+            if not m:
+                break
+            token = m.group(1)
+        want = [k for k in keys if re.search(r"/eeg_pp/.*_eeg_pp\.(dat|vhdr|vmrk)$", k)
+                or re.search(r"/func/.*_bold\.(nii\.gz|json)$", k) or re.search(r"/anat/.*T1w\.nii\.gz$", k)
+                or k.endswith("participants.tsv")]
+        tasks = [(f"{ON}/{k}", os.path.join(root, k)) for k in want]
+        with ThreadPoolExecutor(jobs) as ex:
+            ok = list(ex.map(lambda t: fetch(*t), tasks))
+        print(f"{ds} EEG-fMRI bridge: {sum(ok)}/{len(ok)} files")
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", default="data_raw")
-    ap.add_argument("--only", choices=["abide", "eeg", "cnp", "fep"])
+    ap.add_argument("--only", choices=["abide", "eeg", "cnp", "fep", "bridge"])
     ap.add_argument("--jobs", type=int, default=16)
     a = ap.parse_args()
     if a.only in (None, "abide"):
@@ -132,3 +156,5 @@ if __name__ == "__main__":
         cnp(a.root, a.jobs)
     if a.only in (None, "fep"):
         fep_eeg(a.root, a.jobs)
+    if a.only in (None, "bridge"):
+        bridge(a.root, a.jobs)

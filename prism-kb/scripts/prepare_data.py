@@ -13,6 +13,10 @@ import argparse
 import csv
 import os
 import re
+import subprocess
+import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 
 import numpy as np
 
@@ -307,11 +311,71 @@ def prepare_gene(raw, out, dataset):
     print(f"{dataset} gene (imaging-transcriptomic): {n_done} subjects, {len(dk)} regions/hemi, 2000 genes x {len(maps)} maps")
 
 
+# ------------------------------------------- EEG cohorts -> 68 DK regions (template source)
+def _eeg_region_job(args):
+    path, kind, rename, dst = args
+    import mne
+    mne.set_log_level("ERROR")
+    from prism.eeg_source import raw_to_regions
+    if os.path.exists(dst):
+        return True
+    try:
+        raw = mne.io.read_raw_eeglab(path) if kind == "set" else mne.io.read_raw_brainvision(path)
+        if rename:
+            raw.rename_channels({a: b for a, b in rename.items() if a in raw.ch_names})
+            raw.set_channel_types({c: "eeg" for c in rename.values() if c in raw.ch_names and
+                                   c not in ("VEOG", "HEOG", "ECG", "Misc")}, on_unit_change="ignore")
+        np.save(dst, raw_to_regions(raw, seconds=240.0, start=5.0))
+        return True
+    except Exception as e:
+        print("EEG failed", path, e)
+        return False
+
+
+def prepare_eeg_regions(raw, out, jobs=4):
+    """EEG modality in the common DK68 space for ds003478 (depression) and the pooled
+    first-episode-psychosis cohort (ds003944 + ds003947)."""
+    from multiprocessing import Pool
+    os.environ.setdefault("PRISM_FSAVERAGE5", os.path.join(raw, "fsaverage5"))
+    jobs_ = []
+    # depression
+    d = os.path.join(raw, "ds003478")
+    os.makedirs(os.path.join(out, "ds003478", "EEG"), exist_ok=True)
+    for r in csv.DictReader(open(os.path.join(out, "ds003478", "labels.csv"))):
+        s = r["subject_id"]
+        jobs_.append((os.path.join(d, s, f"{s}_task-Rest_run-01_eeg.set"), "set", None,
+                      os.path.join(out, "ds003478", "EEG", f"{s}.npy")))
+    # first-episode psychosis
+    os.makedirs(os.path.join(out, "fep", "EEG"), exist_ok=True)
+    lab_rows = []
+    for ds in ("ds003944", "ds003947"):
+        for r in csv.DictReader(open(os.path.join(raw, ds, "participants.tsv")), delimiter="\t"):
+            s = r["participant_id"]
+            ed = os.path.join(raw, ds, s, "eeg")
+            vh = [f for f in os.listdir(ed) if f.endswith(".vhdr")] if os.path.isdir(ed) else []
+            if not vh:
+                continue
+            ch = os.path.join(ed, vh[0].replace("_eeg.vhdr", "_channels.tsv"))
+            if not os.path.exists(ch):  # channel names from the OpenNeuro sidecar
+                subprocess.run(["curl", "-sfL", "-o", ch, f"https://s3.amazonaws.com/openneuro.org/{ds}/{s}/eeg/{os.path.basename(ch)}"])
+            names = [l.split("\t")[0] for l in open(ch).read().splitlines()[1:] if l]
+            rename = {f"EEG{i + 1:03d}": n for i, n in enumerate(names)}
+            jobs_.append((os.path.join(ed, vh[0]), "vhdr", rename, os.path.join(out, "fep", "EEG", f"{s}.npy")))
+            lab_rows.append((s, "PSYCHOSIS" if r["type"] == "Psychosis" else "CONTROL", ds, r["age"], r["gender"]))
+    with Pool(jobs) as p:
+        ok = p.map(_eeg_region_job, jobs_)
+    with open(os.path.join(out, "fep", "labels.csv"), "w", newline="") as fh:
+        w = csv.writer(fh)
+        w.writerow(["subject_id", "label", "site", "age", "sex"])
+        w.writerows([r for r in lab_rows if os.path.exists(os.path.join(out, "fep", "EEG", f"{r[0]}.npy"))])
+    print(f"EEG -> DK68: {sum(ok)}/{len(ok)} recordings")
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--raw", default="data_raw")
     ap.add_argument("--out", default="data")
-    ap.add_argument("--only", choices=["abide", "eeg", "cnp", "dti", "gene"])
+    ap.add_argument("--only", choices=["abide", "eeg", "cnp", "dti", "gene", "eeg_regions"])
     a = ap.parse_args()
     if a.only in (None, "eeg"):
         prepare_eeg(a.raw, a.out)
@@ -321,6 +385,8 @@ if __name__ == "__main__":
         prepare_cnp(a.raw, a.out)
     if a.only in (None, "dti"):
         prepare_cnp_dti(a.raw, a.out)
+    if a.only in (None, "eeg_regions"):
+        prepare_eeg_regions(a.raw, a.out)
     if a.only in (None, "gene"):
         prepare_gene(a.raw, a.out, "ds000030")
         prepare_gene(a.raw, a.out, "abide")

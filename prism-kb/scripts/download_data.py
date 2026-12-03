@@ -10,6 +10,8 @@ Download every open dataset used by PRISM-KB (public, no login needed).
       fMRI : fMRIPrep resting BOLD on fsaverage5 (+ confounds)   (temporal -> DK68 parcels)
       sMRI : FreeSurfer aparc + aseg stats                       (static morphometry)
       DTI  : raw DWI (64 dirs) -> tensor fit -> FA/MD/AD/RD whole-brain histograms (static)
+  OpenNeuro ds003944 + ds003947 (Salisbury lab)                first-episode psychosis vs control
+      EEG  : 64-ch resting EEG, BrainVision                      (temporal)
   OpenNeuro ds003478 (Cavanagh et al., resting EEG, BDI high vs low)
       EEG  : 64-ch resting EEG, run-01, EEGLAB .set/.fdt         (temporal)
 
@@ -99,10 +101,27 @@ def cnp(root, jobs):
     print(f"ds000030 CNP: {sum(ok)}/{len(ok)} files (missing files = subjects without that derivative)")
 
 
+def fep_eeg(root, jobs):
+    """OpenNeuro ds003944 + ds003947: first-episode psychosis vs control resting EEG
+    (Salisbury lab; Phalen et al. 2020), BrainVision 64-ch."""
+    for ds in ("ds003944", "ds003947"):
+        d = os.path.join(root, ds)
+        fetch(f"{ON}/{ds}/participants.tsv", os.path.join(d, "participants.tsv"))
+        subs = [l.split("\t")[0] for l in open(os.path.join(d, "participants.tsv")).read().splitlines()[1:] if l]
+        tasks = []
+        for s in subs:
+            listing = text(f"{ON}?list-type=2&prefix={ds}/{s}/eeg/")
+            for key in __import__("re").findall(r"<Key>([^<]+_eeg\.(?:vhdr|vmrk|eeg))</Key>", listing):
+                tasks.append((f"{ON}/{key}", os.path.join(root, key)))
+        with ThreadPoolExecutor(jobs) as ex:
+            ok = list(ex.map(lambda t: fetch(*t), tasks))
+        print(f"{ds} psychosis EEG: {sum(ok)}/{len(ok)} files")
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", default="data_raw")
-    ap.add_argument("--only", choices=["abide", "eeg", "cnp"])
+    ap.add_argument("--only", choices=["abide", "eeg", "cnp", "fep"])
     ap.add_argument("--jobs", type=int, default=16)
     a = ap.parse_args()
     if a.only in (None, "abide"):
@@ -111,3 +130,5 @@ if __name__ == "__main__":
         eeg(a.root, a.jobs)
     if a.only in (None, "cnp"):
         cnp(a.root, a.jobs)
+    if a.only in (None, "fep"):
+        fep_eeg(a.root, a.jobs)

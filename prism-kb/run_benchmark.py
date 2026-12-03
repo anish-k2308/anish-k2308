@@ -151,6 +151,7 @@ VARIANTS = {
     "- information equalisation": dict(equalize=False),
     "- QUBO selection (all feats)": dict(qubo_kwargs=dict(solver="all")),
     "greedy instead of SQA": dict(qubo_kwargs=dict(solver="greedy")),
+    "cold-start SQA (no reverse annealing)": dict(qubo_kwargs=dict(solver="sqa_cold")),
     "- risk terms": dict(kb_kwargs=dict(rho=0.0), qubo_kwargs=dict(rho=0.0)),
     "reward-weighted modalities (unequal)": dict(kb_kwargs=dict(balance="reward")),
     "- reward (uniform experts)": dict(kb_kwargs=dict(use_modality_reward=False)),

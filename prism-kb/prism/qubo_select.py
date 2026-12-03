@@ -83,19 +83,33 @@ def qubo_energy(Q, x):
     return float(x @ Q @ x)
 
 
-def simulated_quantum_annealing(Q, n_replicas=8, sweeps=300, beta=40.0,
-                                gamma0=3.0, gamma1=1e-3, seed=0):
-    """Path-integral Monte-Carlo SQA for  min x^T Q x,  x in {0,1}^n."""
+def simulated_quantum_annealing(Q, n_replicas=8, sweeps=300, beta=None,
+                                gamma0=3.0, gamma1=1e-3, scale=None, init=None, seed=0):
+    """Path-integral Monte-Carlo SQA for  min x^T Q x,  x in {0,1}^n.
+
+    `scale` must be the energy scale of the *objective* terms (reward / risk /
+    redundancy), not of the penalty constants: the large one-hot penalty terms
+    cancel inside the feasible region, so normalising by max|Q| would hide the
+    reward differences below the thermal noise.
+    """
     rng = np.random.default_rng(seed)
     n = Q.shape[0]
-    Qs = Q / (np.abs(Q).max() + 1e-12)
+    if scale is None:
+        off = Q - np.diag(np.diag(Q))
+        scale = np.median(np.abs(off[off != 0])) if np.any(off != 0) else 1.0
+    if beta is None:
+        beta = 4.0 * n_replicas          # replica inverse temperature ~4 per objective unit
+    Qs = Q / scale
     h = 0.5 * Qs.sum(1)                   # Ising fields  (x = (1+s)/2)
     J = 0.25 * Qs.copy()
     np.fill_diagonal(J, 0.0)
     Pn = n_replicas
-    S = rng.choice([-1.0, 1.0], size=(Pn, n))
+    if init is None:
+        S = rng.choice([-1.0, 1.0], size=(Pn, n))
+    else:  # reverse annealing: every Trotter replica starts in the classical state `init`
+        S = np.tile(2.0 * np.asarray(init, float) - 1.0, (Pn, 1))
     F = h[None, :] + 2.0 * S @ J          # local fields  dE/ds_i
-    best_x, best_e = None, np.inf
+    best_x, best_e = (None, np.inf) if init is None else (np.asarray(init, float).copy(), qubo_energy(Q, np.asarray(init, float)))
     gammas = np.geomspace(gamma0, gamma1, sweeps)
     for g in gammas:
         Jperp = 0.5 * np.log(1.0 / np.tanh(beta * g / Pn))
@@ -149,6 +163,20 @@ def greedy_polish(Q, x, max_iter=200):
     return x.astype(bool)
 
 
+def greedy_qubo(Q, k):
+    """Forward greedy (mRMR-like) construction on the QUBO objective."""
+    n = Q.shape[0]
+    x = np.zeros(n)
+    field = np.zeros(n)                       # 2 * Q @ x
+    for _ in range(k):
+        d = field + np.diag(Q)
+        d[x == 1] = np.inf
+        i = int(np.argmin(d))
+        x[i] = 1
+        field += 2 * Q[i]
+    return x
+
+
 class RRPQuboSelector:
     def __init__(self, k=24, rho=1.0, lam=1.0, mu=3.0, n_boot=20, solver="sqa", seed=0):
         self.k, self.rho, self.lam, self.mu = k, rho, lam, mu
@@ -162,14 +190,14 @@ class RRPQuboSelector:
         Q = build_qubo(self.reward_, self.risk_, self.redund_, k, groups,
                        self.rho, self.lam, self.mu)
         if self.solver == "sqa":
-            x = simulated_quantum_annealing(Q, seed=self.seed)
+            # reverse (warm-started) simulated quantum annealing from the greedy state:
+            # never worse than greedy in energy, explores the quantum-tunnelling neighbourhood
+            x0 = greedy_qubo(Q, k)
+            x = simulated_quantum_annealing(Q, scale=1.0, init=x0, gamma0=0.5, seed=self.seed)
+        elif self.solver == "sqa_cold":  # forward annealing from random states (ablation)
+            x = simulated_quantum_annealing(Q, scale=1.0, seed=self.seed)
         elif self.solver == "greedy":  # mRMR-like forward greedy on the same objective
-            x = np.zeros(n)
-            for _ in range(k):
-                cand = np.where(x == 0)[0]
-                es = [qubo_energy(Q, np.where(np.arange(n) == c, 1, x)) for c in cand]
-                x[cand[int(np.argmin(es))]] = 1
-            x = x.astype(bool)
+            x = greedy_qubo(Q, k).astype(bool)
         elif self.solver == "all":
             x = np.ones(n, bool)
         else:

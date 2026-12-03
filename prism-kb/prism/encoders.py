@@ -74,36 +74,51 @@ class UnifiedDynamicalEncoder:
         self.seed = seed
 
     # ------------------------------------------------------------------ fit
-    def fit(self, samples):
+    def fit(self, samples, rows_per_subject: int = 2000):
+        """Unsupervised: normalisation constants + median-heuristic bandwidths.
+        Statistics use at most `rows_per_subject` random time points per subject,
+        so memory is bounded for long recordings (EEG)."""
         rng = np.random.default_rng(self.seed)
         xs = [as_2d(s) for s in samples if s is not None]
-        allx = np.concatenate(xs, 0)
+        sub = lambda a: a if len(a) <= rows_per_subject else a[np.sort(rng.choice(len(a), rows_per_subject, replace=False))]
+        allx = np.concatenate([sub(x) for x in xs], 0)
         self.mean_ = allx.mean(0)
         self.std_ = allx.std(0) + 1e-8
         self.C_ = allx.shape[1]
+        del allx
         self.temporal_ = any(x.shape[0] > 1 for x in xs)
         self.scales_ = self.scales if self.temporal_ else (1,)
         m = self.n_rff // 2
         self.params_ = []
         for w in self.scales_:
-            embs = [self._delay(coarse_grain(self._norm(x), w), None) for x in xs]
+            # contiguous segments keep the velocity term valid while bounding memory
+            embs = []
+            for x in xs:
+                xc = coarse_grain(self._norm(x), w)
+                if len(xc) > rows_per_subject:
+                    st = rng.integers(0, len(xc) - rows_per_subject)
+                    xc = xc[st:st + rows_per_subject]
+                embs.append(self._delay(xc, None))
             if self.temporal_:
                 v = np.concatenate([e[:, self.C_:] for e in embs], 0)
                 vstd = v.std(0) + 1e-8
+                del v
             else:
                 vstd = None
             embs = [self._scale_v(e, vstd) for e in embs]
             E = np.concatenate(embs, 0)
+            del embs
             idx = rng.choice(len(E), size=min(len(E), self.max_bw_samples), replace=False)
             S = E[idx]
+            dE = E.shape[1]
+            del E
             # median heuristic on a random subset of pairs
             a = rng.integers(0, len(S), 4000)
             b = rng.integers(0, len(S), 4000)
             d = np.linalg.norm(S[a] - S[b], axis=1)
             sigma = np.median(d[d > 0]) if np.any(d > 0) else 1.0
-            W = orthogonal_random_features(E.shape[1], m, rng) / sigma
+            W = orthogonal_random_features(dE, m, rng) / sigma
             P, _ = np.linalg.qr(rng.standard_normal((2 * m, self.rank)))
-            dE = E.shape[1]
             # first moment (linear kernel part); Johnson-Lindenstrauss sketch if very wide
             JL = None if dE <= self.max_linear else rng.standard_normal((dE, self.max_linear)) / np.sqrt(self.max_linear)
             self.params_.append(dict(w=w, vstd=vstd, W=W, P=P, JL=JL))

@@ -21,7 +21,7 @@ from .qubo_select import RRPQuboSelector
 
 
 class PRISMKB:
-    def __init__(self, d_equal=32, k_select=0.6, enc_kwargs=None, qubo_kwargs=None,
+    def __init__(self, d_equal="auto", k_select=0.6, enc_kwargs=None, qubo_kwargs=None,
                  kb_kwargs=None, equalize=True, temporal=True, seed=0):
         self.d_equal = d_equal
         self.k_select = k_select
@@ -84,11 +84,14 @@ class PRISMKB:
 
     def _equalize_fit(self, emb):
         self.eq_ = {}
+        n = min(int((~np.isnan(emb[m]).any(1)).sum()) for m in self.mods_)
+        # one common size for ALL modalities, growing with the sample (equal information budget)
+        self.d_ = int(np.clip(round(n / 4), 16, 256)) if self.d_equal == "auto" else int(self.d_equal)
         Zs, groups, names = [], [], []
         for b, m in enumerate(self.mods_):
             F = emb[m]
             if self.equalize:
-                eq = InformationEqualizer(self.d_equal).fit(F)
+                eq = InformationEqualizer(self.d_).fit(F)
                 Z = eq.transform(F)
             else:  # ablation: unequal sizes & variances (PCA keeping 90 % variance, no whitening)
                 eq = InformationEqualizer(d=256, eps=0.0).fit(F)

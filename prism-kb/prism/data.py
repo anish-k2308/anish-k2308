@@ -112,7 +112,8 @@ def load_folder(root):
             ids.append(row["subject_id"])
             labels.append(row["label"])
             cov.append({k: v for k, v in row.items() if k not in ("subject_id", "label")})
-    mods = sorted(d for d in os.listdir(root) if os.path.isdir(os.path.join(root, d)))
+    mods = sorted(d for d in os.listdir(root)
+                  if os.path.isdir(os.path.join(root, d)) and not d.startswith(("_", ".")))
     data = {}
     for m in mods:
         data[m] = []

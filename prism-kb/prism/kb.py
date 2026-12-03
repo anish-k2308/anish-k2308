@@ -71,6 +71,13 @@ class _Projector:
         self.metric = metric
 
     def fit(self, X, y):
+        self.clf_ = None
+        if self.metric == "logit" and len(np.unique(y)) > 1:
+            from sklearn.linear_model import LogisticRegression
+            self.mu_, self.sd_ = X.mean(0), X.std(0) + 1e-8
+            self.clf_ = LogisticRegression(C=0.05, max_iter=2000, class_weight="balanced").fit((X - self.mu_) / self.sd_, y)
+            self.lda_, self.W_ = None, None
+            return self
         if self.metric == "lda" and len(np.unique(y)) > 1:
             self.lda_ = LinearDiscriminantAnalysis(solver="eigen", shrinkage="auto").fit(X, y)
             K = len(self.lda_.classes_)
@@ -81,6 +88,11 @@ class _Projector:
             self.W_ = None
             self.mu_ = X.mean(0)
         return self
+
+    def neg_log_proba(self, X, classes):
+        P = np.full((len(X), len(classes)), 1e-12)
+        P[:, np.searchsorted(classes, self.clf_.classes_)] = self.clf_.predict_proba((X - self.mu_) / self.sd_)
+        return -np.log(np.clip(P, 1e-12, None))
 
     def __call__(self, X):
         if self.W_ is None:
@@ -123,8 +135,15 @@ class EnergyKnowledgeBase:
             if len(ii) and projs[m] is not None:
                 ok = ~np.isnan(X[:, ii]).any(1) if not self.is_joint_[m] else np.ones(len(X), bool)
                 if ok.any():
-                    Pq = projs[m](np.nan_to_num(X[ok][:, ii]))
-                    E[ok], _ = self._mod_energy(Pq, mems[m], ymems[m], beta)
+                    if projs[m].clf_ is not None:          # logistic expert: energy = -log p
+                        E[ok] = projs[m].neg_log_proba(np.nan_to_num(X[ok][:, ii]), self.classes_)
+                    else:
+                        Pq = projs[m](np.nan_to_num(X[ok][:, ii]))
+                        E[ok], _ = self._mod_energy(Pq, mems[m], ymems[m], beta)
+                    if self.Tcal_ is not None:             # per-expert OOF temperature calibration
+                        Z = -E[ok] / self.Tcal_[beta][m]
+                        Z = Z - Z.max(1, keepdims=True)
+                        E[ok] = -(Z - np.log(np.exp(Z).sum(1, keepdims=True)))
                 avail[:, m] = ok
             Es.append(E)
         return Es, avail
@@ -162,8 +181,10 @@ class EnergyKnowledgeBase:
             self.blocks_.append(np.concatenate(self.blocks_))
             self.block_names_.append("joint")
         self.joint_idx_ = len(self.blocks_) - 1 if self.block_names_[-1] == "joint" else None
-        metrics = ["lda", "cos"] if self.metric == "auto" else [self.metric]
-        # experts = (block, geometry): training-free cosine and trained shrinkage-LDA
+        metrics = ["lda", "cos", "logit"] if self.metric == "auto" else (
+            list(self.metric) if isinstance(self.metric, (list, tuple)) else [self.metric])
+        # experts = (block, geometry): training-free cosine Hopfield, shrinkage-LDA Hopfield,
+        # and a regularised logistic (linear-readout) expert
         self.expert_metric_ = [mt for mt in metrics for _ in self.blocks_]
         self.blocks_ = [b for _ in metrics for b in self.blocks_]
         base_names = list(self.block_names_)
@@ -174,6 +195,7 @@ class EnergyKnowledgeBase:
         self.classes_ = np.unique(self.y_)
         B, K, n = len(self.blocks_), len(self.classes_), len(self.y_)
         # ---------- cross-fitted (out-of-fold) per-modality energies for every beta
+        self.Tcal_ = None
         oof = {b: [np.full((n, K), np.nan) for _ in range(B)] for b in self.beta_grid}
         oof_av = np.zeros((n, B), bool)
         skf = StratifiedKFold(self.n_inner, shuffle=True, random_state=self.seed)
@@ -184,6 +206,29 @@ class EnergyKnowledgeBase:
                 for m in range(B):
                     oof[b][m][v] = Es[m]
                 oof_av[v] = av
+        # ---------- per-expert temperature (OOF NLL) -> every expert emits calibrated -log p
+        yi = np.searchsorted(self.classes_, self.y_)
+        Tgrid = np.geomspace(0.01, 100, 41)
+        self.Tcal_ = {}
+        for b in self.beta_grid:
+            self.Tcal_[b] = np.ones(B)
+            for m in range(B):
+                ok = oof_av[:, m] & ~np.isnan(oof[b][m]).any(1)
+                if ok.sum() <= K:
+                    continue
+                E0 = oof[b][m][ok]
+                E0 = E0 - E0.min(1, keepdims=True)
+                best_t, best_nll = 1.0, np.inf
+                for t in Tgrid * (np.std(E0) + 1e-12):
+                    Z = -E0 / t
+                    Z = Z - Z.max(1, keepdims=True)
+                    nll = -np.mean(Z[np.arange(ok.sum()), yi[ok]] - np.log(np.exp(Z).sum(1)))
+                    if nll < best_nll:
+                        best_t, best_nll = t, nll
+                self.Tcal_[b][m] = best_t
+                Z = -oof[b][m][ok] / best_t
+                Z = Z - Z.max(1, keepdims=True)
+                oof[b][m][ok] = -(Z - np.log(np.exp(Z).sum(1, keepdims=True)))
         # ---------- choose beta, modality reward weights, rho, temperature on OOF
         best = (-np.inf,)
         rhos = [self.rho] if self.rho is not None else list(self.rho_grid)
@@ -236,7 +281,7 @@ class EnergyKnowledgeBase:
                 projs.append(None); mems.append(None); ymems.append(None); continue
             p = _Projector(self.expert_metric_[m]).fit(Xm[ok][:, ii], y[ok])
             projs.append(p)
-            mems.append(p(Xm[ok][:, ii]))
+            mems.append(p(Xm[ok][:, ii]) if p.clf_ is None else None)
             ymems.append(y[ok])
         return projs, mems, ymems
 

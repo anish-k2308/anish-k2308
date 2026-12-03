@@ -237,7 +237,7 @@ def _dti_one(args):
 def prepare_cnp_dti(raw, out, jobs=4):
     from multiprocessing import Pool
     d = os.path.join(raw, "ds000030", "dwi")
-    tmp = os.path.join(out, "ds000030", "_dti_raw")
+    tmp = os.path.join(raw, "ds000030", "_dti_features")  # intermediate, outside data/
     os.makedirs(tmp, exist_ok=True)
     subs = sorted(os.listdir(d))
     with Pool(jobs) as p:

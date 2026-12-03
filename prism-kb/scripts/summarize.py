@@ -33,6 +33,8 @@ def main():
         if tag.startswith("demo"):
             continue
         J = json.load(open(f))
+        if "rows" not in J:
+            continue
         rows = J["rows"]
         p = get(rows, "PRISM-KB (full)")
         if p is None:
@@ -59,6 +61,8 @@ def main():
     abl = {}
     for f in sorted(glob.glob(os.path.join(R, "*.json"))):
         J = json.load(open(f))
+        if "rows" not in J:
+            continue
         p = get(J["rows"], "PRISM-KB (full)")
         if p is None:
             continue

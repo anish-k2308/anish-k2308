@@ -10,7 +10,7 @@ Psychiatric neuroimaging combines data that differ in kind. Some are temporal: E
 
 An *information equaliser* gives every modality exactly the same dimension and Gaussian-entropy budget. A *reward–risk–penalty QUBO* removes redundant (largely cross-modal) features; it is solved by path-integral simulated quantum annealing under a hard modality-balance constraint. An *energy-based associative knowledge base*, a modality-masked modern Hopfield memory, then serves as the common substrate for classification and reasoning. Its experts use two geometries, a training-free cosine one and a learned shrinkage-LDA one. A Hedge reward chooses between them inside each modality, while every modality keeps *equal* total weight. Decisions add a risk term for evidence dispersion and cross-modal disagreement, plus a clinical cost penalty. The KB also supports abstention and returns case-based, modality-level and feature-level explanations.
 
-We evaluate one fixed configuration, with no per-dataset tuning, on four open cohorts: ABIDE-I (autism), UCLA CNP (schizophrenia, bipolar disorder and ADHD, each vs. controls, plus 4-class), ds003478 (depressive symptoms, EEG), and a 4-modality ground-truth simulation. Results are reported against modality-specific expert pipelines and nuisance-only shortcut baselines.
+We evaluate one fixed configuration, with no per-dataset tuning, on four open cohorts: ABIDE-I (autism), UCLA CNP (schizophrenia, bipolar disorder and ADHD, each vs. controls, plus 4-class), ds003478 (depressive symptoms, EEG), and a 4-modality ground-truth simulation. We also evaluate a first-episode-psychosis EEG cohort and a pooled cross-cohort KB, plus simultaneous EEG-fMRI translators. Across nine tasks, PRISM-KB is on average +0.5 points of balanced accuracy above the best re-implemented baseline (range −4.3 to +6.3). It is significantly better on three tasks and significantly worse on ABIDE. Translating between modalities carries no subject-specific information with open data, so cohorts are joined through a shared 68-region space instead. Ablations show that the dynamical/connectivity code drives accuracy, while selection, equalisation and the quantum-inspired solver give a smaller, balanced model at no accuracy cost.
 
 ---
 
@@ -139,7 +139,7 @@ The system abstains when max p < τ. The parameters β, η, ρ and T are chosen 
 
 ### 3.5  Hyper-parameters
 
-There is a single fixed configuration for every dataset: d = 32, k = 0.6·Md, n_rff = 256, r = 8, scales {1, 4}, ρ_QUBO = 1, λ = 1, μ = 3. Optional QPSO tuning of (k, ρ, λ) uses only inner folds; it maximises mean − ½·SD of inner balanced accuracy, again a reward–risk objective.
+There is a single fixed configuration for every dataset: d = clip(n_train/4, 16, 256) (the same for every modality within a dataset), KB experts {LDA, cosine, logistic} with out-of-fold temperature calibration, k = 0.6·Md, n_rff = 256, r = 8, scales {1, 4}, ρ_QUBO = 1, λ = 1, μ = 3. Optional QPSO tuning of (k, ρ, λ) uses only inner folds; it maximises mean − ½·SD of inner balanced accuracy, again a reward–risk objective.
 
 ## 4  Experimental protocol
 
@@ -150,6 +150,8 @@ There is a single fixed configuration for every dataset: d = 32, k = 0.6·Md, n_
 | ABIDE-I Preprocessed (CPAC, no GSR, CC200) | ASD vs TC | fMRI (T×200) / sMRI (FreeSurfer, 230) / transcriptomic (AHBA, 2000) | 1 027 |
 | UCLA CNP ds000030 (fMRIPrep fsaverage5 → DK68) | SCZ, BP, ADHD vs HC; 4-class | fMRI (T×68) / sMRI / DTI (FA/MD/AD/RD histograms) / transcriptomic (2×2000) | 261 |
 | ds003478 (resting EEG, 64 ch, 128 Hz, 4 min) | high vs low BDI | EEG (T×~60) | 121 |
+| FEP: ds003944 + ds003947 (resting EEG, BrainVision) | first-episode psychosis vs HC | EEG → template source model → DK68 (T×68) | 143 |
+| Bridge: ds002336 + ds002338 (simultaneous EEG-fMRI) | none (label-free translator training) | EEG source envelopes + BOLD → DK68 | 27 (134 runs) |
 | Simulation (known ground truth) | HC/SCZ/BD/MDD | EEG, fMRI (temporal) / sMRI, genotype (static); 0 % and 30 % missing | 240 |
 
 **Note on the "gene" modality.** Individual genotypes paired with psychiatric diagnoses are not openly downloadable; dbGaP, PGC and UK Biobank are controlled-access. The gene modality on real data is therefore *imaging-transcriptomic*. For each subject we take the Spearman correlation, across the 68 DK cortical regions, between their thickness map (and fMRI nodal-strength map) and the AHBA expression map of each of the 2000 most spatially variable genes. It is a biologically anchored *view* of imaging data, not independent genetic evidence. The loader accepts genotype or PRS vectors unchanged.
@@ -171,11 +173,77 @@ There is a single fixed configuration for every dataset: d = 32, k = 0.6·Md, n_
 
 ## 5  Results
 
-*(filled from `results/` — see `results/SUMMARY.md`)*
+All numbers below are copied from `results/SUMMARY.md`, `results/pooled_psychosis.md` and `results/bridge_validation.md` (one run of `scripts/run_all.sh`; no hyper-parameter was changed after results were read).
+
+### 5.1  Cross-dataset classification (one fixed configuration)
+
+Balanced accuracy, mean ± SD over repeated stratified 5-fold CV. p = paired Wilcoxon vs PRISM-KB on identical folds.
+
+| Task | Modalities | PRISM-KB | Best competing baseline | Nuisance only | PRISM AUC / ECE |
+|---|---|---|---|---|---|
+| Simulation, complete | EEG, fMRI, sMRI, genotype | **0.779 ± 0.047** | 0.756 (front-end + RF, p = .19) | – | 0.940 / 0.111 |
+| Simulation, 30 % missing | same | **0.714 ± 0.064** | 0.687 (front-end + LR, p = .027) | – | 0.912 / 0.107 |
+| ABIDE-I ASD vs TC (n = 1035) | fMRI, sMRI, transcriptomic | 0.674 ± 0.030 | **0.717** (expert tangent FC + LR, p = .002) | 0.503 | 0.731 / 0.060 |
+| CNP SCZ vs HC | fMRI, sMRI, DTI, transcriptomic | **0.659 ± 0.096** | 0.597 (expert + LR, p = .041) | 0.648 | 0.724 / 0.138 |
+| CNP BP vs HC | same | **0.541 ± 0.070** | 0.518 (expert + LR, p = .21) | 0.588 | 0.588 / 0.177 |
+| CNP ADHD vs HC | same | 0.476 ± 0.081 | 0.500 (front-end + RF = majority class) | 0.495 | 0.456 / 0.154 |
+| CNP 4-class | same | **0.344 ± 0.080** | 0.309 (expert + LR, p = .19) | 0.318 | 0.605 / 0.156 |
+| ds003478 high vs low BDI | EEG (source DK68) | 0.551 ± 0.098 | **0.583** (Welch PSD + LR, p = .27) | – | 0.529 / 0.122 |
+| FEP psychosis vs HC | EEG (source DK68) | 0.631 ± 0.087 | **0.654** (front-end + LR, p = .31) | 0.492 | 0.659 / 0.148 |
+
+Mean gap PRISM-KB minus the best competing (non-nuisance) baseline over the nine tasks: **+0.005** (range −0.043 to +0.063). PRISM-KB is best on 5/9 tasks and significantly better on 3 (both simulations, CNP SCZ). It is significantly worse on one (ABIDE, −4.3 points vs a dedicated tangent-space FC pipeline). On the two EEG cohorts it is within 2–3 points of the best baseline (n.s.). Encoding cost is 5–13 ms per subject for MRI-derived modalities and ≈ 370 ms per subject for 4-min EEG.
+
+**Against published results.** On ABIDE, 0.674 matches the inter-site result of Abraham et al. (2017, 0.67) but stays below Heinsfeld et al. (2018, 0.70, 10-fold) and our own expert baseline (0.717). On CNP the prior NeuroMAP pipeline reached 0.791 / 0.667 / 0.627 (SCZ / BP / ADHD); it used five task-fMRI paradigms, which are not part of this resting-state study, so the numbers are not directly comparable. **PRISM-KB therefore does not beat the state of the art on every dataset**; we report this explicitly.
+
+**Shortcut check.** On CNP the nuisance-only model (site, age, sex, mean FD) reaches 0.648 (SCZ) and 0.588 (BP), with an AUC (0.769, SCZ) above PRISM-KB's. The CNP diagnostic groups differ in age/sex/motion, and all imaging methods inherit part of that confound. On ABIDE and FEP the nuisance model is at chance, so those results are not shortcut-driven.
+
+### 5.2  Ablations (mean Δ bAcc over the nine tasks)
+
+| Ablation | mean Δ | tasks where it hurts |
+|---|---|---|
+| − temporal/connectivity codes | **−0.057** | 7/9 |
+| − information equalisation | −0.003 | 6/9 |
+| − QUBO selection (all features) | +0.003 | 3/9 |
+| greedy instead of SQA | +0.000 | 0/9 |
+| − risk terms | −0.000 | 5/9 |
+| reward-weighted (unequal) modalities | +0.003 | 4/9 |
+| − reward (uniform experts) | +0.001 | 4/9 |
+| − discriminative metric (cosine-only KB) | +0.001 | 4/9 |
+
+Only the dynamical/connectivity code has a consistent, large effect. QUBO selection removes ≈ 40 % of the features at no accuracy cost (a complexity reduction, not an accuracy gain). SQA with reverse annealing reaches exactly the greedy optimum on every task: at these problem sizes the quantum-inspired solver brings no advantage, matching the observation in our prior NeuroMAP work. Enforcing equal modality weight costs on average 0.003 bAcc relative to reward-weighted fusion; on CNP SCZ, however, fMRI + sMRI alone reach 0.700 ± 0.097 while adding DTI and transcriptomic views at equal weight gives 0.659, so equal weighting can dilute a dominant modality.
+
+### 5.3  Cross-modal bridging
+
+*Time level, EEG → BOLD* (27 subjects, 134 simultaneous runs, leave-one-subject-out): the HRF-coupled translator predicts regional BOLD with mean r = 0.021 ± 0.028 against a circular-shift null of 0.001 (above null in 69 % of runs). *Subject level*: EEG alpha-envelope connectivity and BOLD connectivity share spatial structure (within-subject edge r = 0.226 ± 0.071), but EEG-translated connectomes predict a held-out subject's BOLD connectome no better than the group-mean template (r = 0.745 vs 0.746).
+
+*MRI ↔ DTI ↔ transcriptomic on CNP* (n = 169 with all four): cross-fitted R² of ridge translators between equalised embeddings is ≤ 0.06 for every pair. A classifier trained on a real modality and applied to its translated version is at chance in 11/12 directions (best: gene → sMRI 0.551).
+
+**Conclusion: with current open data, imputing a missing modality from another carries no subject-specific diagnostic information.** We therefore do not impute; cohorts are joined through the shared 68-region space and the modality-masked KB.
+
+### 5.4  One knowledge base across cohorts that share no subjects
+
+CNP (fMRI/sMRI/DTI/transcriptomic, SCZ vs HC) and FEP (EEG, psychosis vs HC) were pooled into one KB (psychosis spectrum, labels harmonised; 3 × 5-fold, stratified by cohort × label).
+
+| Model | bAcc |
+|---|---|
+| Pooled KB, all subjects | 0.669 ± 0.046 |
+| Pooled KB on CNP subjects / CNP-only KB | 0.681 ± 0.069 / 0.659 ± 0.096 |
+| Pooled KB on FEP subjects / FEP-only KB | 0.611 ± 0.043 / 0.630 ± 0.062 |
+| Cohort-membership shortcut | 0.641 ± 0.007 |
+
+Pooling costs nothing in accuracy (+2.2 points on CNP, −1.9 on FEP; both within one SD). Because the two cohorts have different case/control ratios, cohort membership alone gives 0.641, so the overall pooled number must be read against that baseline. No positive transfer between cohorts is demonstrated.
+
+*Reasoning across cohorts.* The KB also stores regional PSY-vs-HC effect maps (Cohen's d over the 68 DK regions) per modality. EEG source power and cortical thickness effect maps are anti-correlated across regions (r = −0.341, permutation p = 0.004; survives Bonferroni over three pairs). Regions with the largest thinning in CNP schizophrenia show the largest EEG power increases in first-episode psychosis. EEG–fMRI (r = 0.023) and fMRI–sMRI (r = 0.168, p = 0.17) maps were not related. The permutation null does not preserve spatial autocorrelation (no spin test), so the p-value is optimistic.
 
 ## 6  Discussion and limitations
 
-*(see README § Honest limitations)*
+1. **SOTA.** One fixed, training-light configuration is competitive across nine tasks (mean +0.5 points over the best re-implemented baseline). It is clearly ahead on the simulations and CNP SCZ, but clearly behind a dedicated tangent-space pipeline on ABIDE and slightly behind on both EEG cohorts. It does not beat the published state of the art everywhere.
+2. **What is novel and what helps.** The unified dynamical encoder (static data as the T = 1 limit) is the component that carries the accuracy. The equaliser, QUBO selection and equal-weight KB make the model smaller, balanced and explainable without losing accuracy. The quantum-inspired solver and risk terms add no measurable accuracy at these sizes; we present them as principled, cheap components, not as sources of gain.
+3. **Equal modality weight** is a design constraint, not an optimum. It protects against a single high-dimensional modality dominating, but weak views (DTI, transcriptomic) can dilute a strong one (CNP SCZ: 0.700 with fMRI+sMRI vs 0.659 with all four).
+4. **Confounds.** On CNP the nuisance-only model is close to every imaging model. Without harmonisation that preserves diagnosis (e.g. ComBat with covariates inside the folds), CNP numbers should be read as upper bounds.
+5. **Cross-cohort fusion.** Translating between modalities did not work with open data (Section 5.3). The shared 68-region space makes a single KB possible, but it yields cross-modal regional *knowledge*, not accuracy gains through transfer. A genuinely multimodal psychiatric cohort with EEG, MRI, DTI and genotype in the same people remains the missing resource.
+6. **Gene modality** on real data is an imaging-transcriptomic view, not individual genotype (controlled-access).
+7. **Sample size.** Fold-level SDs are 3–10 points; most differences between methods on real data are not significant.
 
 ## References
 

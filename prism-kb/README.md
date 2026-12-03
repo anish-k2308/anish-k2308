@@ -77,7 +77,21 @@ data/<name>/<modality>/<id>.npy     (T, C) time series or (C,) vector; missing f
 
 ## Results
 
-See [`results/SUMMARY.md`](results/SUMMARY.md) for the cross-dataset table. Each `results/<task>.md` has the full ablation and baseline table with Wilcoxon tests. The paper draft is in [`paper/paper.md`](paper/paper.md).
+Balanced accuracy, repeated stratified 5-fold CV, one fixed configuration for every task:
+
+| Task | PRISM-KB | Best competing baseline | Nuisance only |
+|---|---|---|---|
+| Simulation (complete / 30 % missing) | **0.779 / 0.714** | 0.756 / 0.687 | – |
+| ABIDE-I ASD vs TC | 0.674 | **0.717** (tangent FC + LR) | 0.503 |
+| CNP SCZ / BP / ADHD vs HC | **0.659** / **0.541** / 0.476 | 0.597 / 0.518 / 0.500 | 0.648 / 0.588 / 0.495 |
+| CNP 4-class | **0.344** | 0.309 | 0.318 |
+| ds003478 depression (EEG) | 0.551 | **0.583** | – |
+| FEP psychosis (EEG) | 0.631 | **0.654** | 0.492 |
+| Pooled CNP + FEP (no shared subjects or modalities) | 0.669 | – | 0.641 (cohort shortcut) |
+
+On average PRISM-KB is +0.5 points above the best baseline: ahead on 5/9 tasks, behind on ABIDE (p = .002) and, within noise, on both EEG cohorts. It does **not** beat SOTA everywhere, and on CNP the nuisance-only model is close behind. Translation between modalities (EEG to BOLD, MRI to DTI to transcriptomic) carries no subject-specific information with open data ([`results/bridge_validation.md`](results/bridge_validation.md)), so cohorts are joined through the shared 68-region space without imputation ([`results/pooled_psychosis.md`](results/pooled_psychosis.md)).
+
+See [`results/SUMMARY.md`](results/SUMMARY.md) for the cross-dataset table and ablations. Each `results/<task>.md` has the full ablation and baseline table with Wilcoxon tests. The paper draft is in [`paper/paper.md`](paper/paper.md).
 
 ## Honest limitations
 

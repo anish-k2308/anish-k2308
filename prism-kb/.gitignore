@@ -1,4 +1,5 @@
-data_raw/
-data/
+data_raw
+data
 __pycache__/
 *.pyc
+results/run_all.log

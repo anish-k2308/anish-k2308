@@ -14,5 +14,8 @@ python3 run_benchmark.py --data data/ds000030 --task SCHZ,CONTROL --reps 3 --out
 python3 run_benchmark.py --data data/ds000030 --task BIPOLAR,CONTROL --reps 3 --out $R > $R/logs/cnp_bp.log 2>&1
 python3 run_benchmark.py --data data/ds000030 --task ADHD,CONTROL --reps 3 --out $R > $R/logs/cnp_adhd.log 2>&1
 python3 run_benchmark.py --data data/ds000030 --reps 3 --out $R > $R/logs/cnp_4class.log 2>&1
+python3 run_benchmark.py --data data/fep --reps 3 --out $R > $R/logs/fep.log 2>&1
+python3 scripts/run_pooled.py 3 > $R/logs/pooled.log 2>&1
+python3 scripts/validate_bridge.py > $R/logs/bridge.log 2>&1
 JOBS
 python3 scripts/summarize.py

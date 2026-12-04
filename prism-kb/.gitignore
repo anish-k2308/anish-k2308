@@ -4,4 +4,4 @@ __pycache__/
 *.pyc
 results/run_all.log
 results/logs/
-models/
+models/abide_ASD-vs-TC.pkl

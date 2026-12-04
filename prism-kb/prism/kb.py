@@ -330,7 +330,7 @@ class EnergyKnowledgeBase:
         # nearest stored cases: Hopfield retrieval weights in the fused metric
         d2 = np.zeros(len(self.y_)); wsum = 0
         for m, ii in enumerate(self.blocks_):
-            if av[0, m] and self.projs_[m] is not None and self.w_[m] > 0 and len(self.ymems_[m]) == len(self.y_):
+            if av[0, m] and self.projs_[m] is not None and self.mems_[m] is not None and self.w_[m] > 0 and len(self.ymems_[m]) == len(self.y_):
                 d2 += self.w_[m] * ((self.projs_[m](X[:, ii]) - self.mems_[m]) ** 2).sum(1); wsum += self.w_[m]
         ret = _softmax((-0.5 * self.beta_ * d2 / max(wsum, 1e-12))[None])[0]
         top = np.argsort(-ret)[:top_k_cases]

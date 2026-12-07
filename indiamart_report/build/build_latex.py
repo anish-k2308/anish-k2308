@@ -41,46 +41,39 @@ size = lambda hp: r"\fontsize{%g}{%g}\selectfont " % (hp / 2, hp / 2 * 1.2)
 chap = 0; tcount = 0; fcount = 0
 def tcap(cap):
     global tcount; tcount += 1
-    return r"\tcap{Table %d.%d: %s}" % (chap, tcount, inl(cap))
+    return r"{Table %d.%d: %s}" % (chap, tcount, inl(cap))
 def fcap(cap):
     global fcount; fcount += 1
-    return r"\fcap{Figure %d.%d: %s}" % (chap, fcount, inl(cap))
-src = lambda t: r"\srcline{%s}" % inl(t)
+    return r"{Figure %d.%d: %s}" % (chap, fcount, inl(cap))
+src = lambda t: r"{%s}" % inl(t)
 
 def png_w(path):
     with open(path, "rb") as f: f.read(16); w, h = struct.unpack(">II", f.read(8)); return w, h
 def img(file, px):
-    return r"\begin{center}\includegraphics[width=%.2fin]{%s}\end{center}\vspace{-6pt}" % (px / 96, file)
+    return (file, "%.2fin" % (px / 96))
 
 # ---------------------------------------------------------------- tables
 def table(rows, widths, size_hp=22, left=False, center_first=False, bold_last=False, shade=True):
-    total = sum(widths); n = len(widths)
-    cols = []
+    total = sum(widths); cols = []
     for j, w in enumerate(widths):
-        frac = w / total
-        al = r"\raggedright" if ((j == 0 and not center_first) or left) else r"\centering"
-        cols.append(r">{%s\arraybackslash}p{\dimexpr %.4f\linewidth-2\tabcolsep-1.3\arrayrulewidth\relax}" % (al, frac))
-    lines = [r"\par{\leftskip=0pt\noindent\begin{minipage}{\textwidth}\centering",
-             size(size_hp) + r"\renewcommand{\arraystretch}{1.25}",
-             r"\begin{tabular}{|" + "|".join(cols) + "|}", r"\hline"]
+        kind = "L" if ((j == 0 and not center_first) or left) else "C"
+        cols.append("%s{%.2f}" % (kind, w / total))
+    lines = [size_hp, r"\begin{tabular}{|" + "|".join(cols) + "|}", r"\hline"]
     for i, r in enumerate(rows):
         cells = []
         for c in r:
-            c = str(c); parts = [inl(x) for x in c.split("<br>")]
-            cell = r"\newline ".join(parts)
+            cell = r"\newline ".join(inl(x) for x in str(c).split("<br>"))
             if i == 0 or (bold_last and i == len(rows) - 1): cell = r"\textbf{%s}" % cell
             cells.append(cell)
-        pre = r"\rowcolor{headblue}" if i == 0 and shade else ""
-        lines.append(pre + " & ".join(cells) + r" \\ \hline")
-    lines += [r"\end{tabular}"]
+        lines.append((r"\rowcolor{headblue}" if i == 0 and shade else "") + " & ".join(cells) + r" \\ \hline")
+    lines.append(r"\end{tabular}")
     return lines
 
 def wrap_block(caption_line, table_lines, source_line=None):
-    out = [caption_line] if caption_line else []
-    out = [r"\par{\leftskip=0pt\noindent\begin{minipage}{\textwidth}\centering"] + out + table_lines[1:]
-    if source_line: out.append(r"\par\raggedright " + source_line)
-    out.append(r"\end{minipage}\par}\medskip")
-    return out
+    size_hp = table_lines[0]
+    cap = caption_line or "{}"
+    srcs = source_line or "{}"
+    return ["", r"\begin{reporttable}%s%s{%g}" % (cap, srcs, size_hp / 2)] + table_lines[1:] + [r"\end{reporttable}", ""]
 
 def auto_widths(n, first=None):
     if n == 1: return [TW]
@@ -89,9 +82,13 @@ def auto_widths(n, first=None):
 
 # ---------------------------------------------------------------- survey blocks
 pct = lambda v: "%.2f" % (v / S["N"] * 100)
+def figure(file, px, capline):
+    f, w = img(file, px)
+    return ["", r"\reportfigure{%s}{%s}%s" % (f, w, capline), ""]
+
 def q_block(key):
     q = S["questions"][key]
-    return [r"\par{\leftskip=0pt\noindent\begin{minipage}{\textwidth}", img("charts/%s.png" % key, 400), fcap(q["title"]), r"\end{minipage}\par}"]
+    return figure("charts/%s.png" % key, 400, fcap(q["title"]))
 
 def h_block(h):
     r = S["hyp"][h]; out = []
@@ -115,7 +112,7 @@ def x_block(k):
     rows.append(["Total"] + ["%d (%.1f%%)" % (v, v / S["N"] * 100) for v in ct] + [S["N"]])
     out = wrap_block(tcap(r["title"]), table(rows, auto_widths(len(r["cols"]) + 2, 0.3), bold_last=True),
                      src("Source: Primary data; figures in brackets are row percentages"))
-    out += [r"\par{\leftskip=0pt\noindent\begin{minipage}{\textwidth}", img("charts/%s.png" % k, 420), fcap(r["title"]), r"\end{minipage}\par}"]
+    out += figure("charts/%s.png" % k, 420, fcap(r["title"]))
     return out
 
 def likert_block():
@@ -126,7 +123,7 @@ def likert_block():
         q = S["questions"][k]; rows.append([q["title"]] + q["values"] + ["%.2f" % S["likert"][k], ranked.index(k) + 1])
     out = wrap_block(tcap("Weighted Mean Scores of Perception Statements"), table(rows, [2805, 750, 750, 750, 750, 750, 1000, 950], size_hp=20),
                      src("Weighted mean = Σ(f × w) / N, where w = 5 for Strongly Agree/Highly Satisfied … 1 for Strongly Disagree/Highly Dissatisfied"))
-    out += [r"\par{\leftskip=0pt\noindent\begin{minipage}{\textwidth}", img("charts/likert_summary.png", 540), fcap("Distribution of Responses on Perception Statements"), r"\end{minipage}\par}"]
+    out += figure("charts/likert_summary.png", 540, fcap("Distribution of Responses on Perception Statements"))
     return out
 
 def demo_block():
@@ -161,13 +158,13 @@ def parse(md, noind=False):
             flush_list("num", items); continue
         if l.startswith("@CHAPTER "):
             n, t = l[9:].split("|"); chap = int(n); tcount = fcount = 0; TOC.append([1, t, "ch%s" % n])
-            out.append(r"\mychapter{%s}{%s}{ch%s}" % (n, inl(t), n))
+            out += ["", "%% " + "=" * 70, "%%  CHAPTER %s: %s" % (n, t), "%% " + "=" * 70, r"\mychapter{%s}{%s}{ch%s}" % (n, inl(t), n), ""]
         elif l.startswith("@UNNUM "):
             t = l[7:]; TOC.append([1, t, "ch" + re.sub(r"\W", "", t)])
-            out.append(r"\myunnum{%s}{ch%s}" % (inl(t), re.sub(r"\W", "", t)))
+            out += ["", "%% " + "=" * 70, "%%  " + t, "%% " + "=" * 70, r"\myunnum{%s}{ch%s}" % (inl(t), re.sub(r"\W", "", t)), ""]
         elif l.startswith("### "):
             num, rest = l[4:].split(" ", 1); TOC.append([3, l[4:], ""])
-            out.append(r"\mysubsection{%s}{%s}" % (num, inl(rest)))
+            out += ["", r"\mysubsection{%s}{%s}" % (num, inl(rest))]
         elif l.startswith("## "):
             t = l[3:]; TOC.append([2, t, ""])
             if re.match(r"^\d", t): num, rest = t.split(" ", 1); out.append(r"\mysection{%s}{%s}" % (num, inl(rest.upper())))
@@ -186,7 +183,7 @@ def parse(md, noind=False):
             continue
         elif l.startswith("FIG:"):
             f, cap, *wpx = l[4:].split("|")
-            out += [r"\par{\leftskip=0pt\noindent\begin{minipage}{\textwidth}", img(f.strip(), int(wpx[0]) if wpx else 520), fcap(cap.strip()), r"\end{minipage}\par}"]
+            out += figure(f.strip(), int(wpx[0]) if wpx else 520, fcap(cap.strip()))
         elif l.startswith("@Q "): out += q_block(l[3:].strip())
         elif l.startswith("@H "): out += h_block(l[3:].strip())
         elif l.startswith("@X "): out += x_block(l[3:].strip())
@@ -194,8 +191,8 @@ def parse(md, noind=False):
         elif l.startswith("@DEMO"): out += demo_block()
         elif l.startswith("@PB"): out.append(r"\clearpage")
         elif l.startswith("> "): out.append(r"\myquote{%s}" % inl(l[2:]))
-        elif l.startswith("INTERP:"): out.append(r"\textbf{Interpretation:} " + inl(l[7:].strip()) + r"\par")
-        else: out.append(inl(l) + r"\par")
+        elif l.startswith("INTERP:"): out.append(r"\interp{" + inl(l[7:].strip()) + "}\n")
+        else: out.append(inl(l) + "\n")
         i += 1
     return out
 
@@ -283,8 +280,22 @@ body = parse(md)
 PREAMBLE = r"""\documentclass[12pt,a4paper]{article}
 % ---------------------------------------------------------------------------
 % Summer Internship Project Report -- An Analysis of the Recruitment and
-% Selection Process at IndiaMART.  Compile with pdfLaTeX (run twice so the
-% page ranges in the Table of Contents are filled in).
+% Selection Process at IndiaMART.
+%
+% HOW TO EDIT (Overleaf)
+%  * Upload main.tex together with the charts/ folder (all figures are PNGs there).
+%  * Compiler: pdfLaTeX. Recompile twice so the Table of Contents page ranges update.
+%  * Your details: search for the yellow placeholders [YOUR FULL NAME], [ROLL NO.],
+%    [NAME OF FACULTY GUIDE], [NAME OF HEAD OF DEPARTMENT], [NAME & DESIGNATION OF
+%    INDUSTRY MENTOR], [Second Specialization], [College logo], [AKTU logo].
+%    After typing your details, remove the \hl{...} around them.
+%  * Logos: replace \colorbox{yellow}{...[College logo]...} with
+%    \includegraphics[width=30mm]{logo.png} after uploading the image.
+%  * Headings:  \mychapter{n}{TITLE}{label}, \mysection{1.1}{TITLE}, \mysubsection{1.1.1}{Title}
+%  * Tables:    \begin{reporttable}{caption}{source}{font size} \begin{tabular}{|L{0.35}|C{0.65}|} ...
+%               L{x}/C{x} = left/centred column taking fraction x of the width.
+%  * Figures:   \reportfigure{charts/q6.png}{4.17in}{Figure 4.2: caption}
+%  * Each chart's analysis paragraph: \interp{text}
 % ---------------------------------------------------------------------------
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
@@ -345,6 +356,18 @@ PREAMBLE = r"""\documentclass[12pt,a4paper]{article}
 % ---- page range helper for the table of contents ----
 \newcommand{\twod}[1]{\ifnum#1<10 0\fi\number#1}
 \newcommand{\pagerange}[2]{\ifnum\numexpr#2\relax>\numexpr#1\relax\twod{#1}\ --\ \twod{\numexpr#2\relax}\else\twod{#1}\fi}
+% ---- column types for tables: L{fraction} = left aligned, C{fraction} = centred ----
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{\dimexpr#1\linewidth-2\tabcolsep-1.3\arrayrulewidth\relax}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{\dimexpr#1\linewidth-2\tabcolsep-1.3\arrayrulewidth\relax}}
+% ---- \begin{reporttable}{caption}{source}{font size in pt} ... \end{reporttable} ----
+\newenvironment{reporttable}[3]{\par\begingroup\leftskip=0pt\noindent\begin{minipage}{\textwidth}\centering
+  \def\tablesource{#2}\tcap{#1}\fontsize{#3}{\dimexpr #3pt*6/5\relax}\selectfont\renewcommand{\arraystretch}{1.25}}
+  {\par\raggedright\ifx\tablesource\empty\else\srcline{\tablesource}\fi\end{minipage}\par\endgroup\medskip}
+% ---- \reportfigure{image file}{width}{caption} ----
+\newcommand{\reportfigure}[3]{\par\begingroup\leftskip=0pt\noindent\begin{minipage}{\textwidth}\centering
+  \includegraphics[width=#2]{#1}\par\fcap{#3}\end{minipage}\par\endgroup}
+% ---- \interp{text}: "Interpretation:" paragraph under each chart ----
+\newcommand{\interp}[1]{\textbf{Interpretation:} #1\par}
 \newenvironment{titlepagebody}{\singlespacing\vspace*{0pt}}{}
 \setlength{\fboxsep}{1.5pt}
 

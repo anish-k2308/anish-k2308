@@ -81,14 +81,8 @@ const source = (t, keep) => new Paragraph({ keepNext: !!keep, alignment: Alignme
 // ---------- survey blocks ----------
 const pct = v => (v / S.N * 100).toFixed(2);
 function qBlock(key) {
-  const q = S.questions[key]; const out = [];
-  out.push(tableCaption(q.title));
-  const rows = [["Response", "No. of Respondents", "Percentage (%)"], ...q.labels.map((l, i) => [l, q.values[i], pct(q.values[i])]), ["Total", S.N, "100.00"]];
-  out.push(table(rows, autoWidths(3, 0.5), { boldLast: true, keep: true }));
-  out.push(source("Source: Primary data collected through questionnaire", true));
-  out.push(image(path.join(DIR, "charts", key + ".png"), 500));
-  out.push(figCaption(q.title));
-  return out;
+  const q = S.questions[key];
+  return [image(path.join(DIR, "charts", key + ".png"), 400), figCaption(q.title)];
 }
 function hBlock(h) {
   const r = S.hyp[h]; const out = [];
@@ -97,9 +91,6 @@ function hBlock(h) {
   const colT = r.cols.map((_, j) => r.obs.reduce((a, x) => a + x[j], 0));
   out.push(table([[r.var, ...r.cols, "Total"], ...r.rows.map((n, i) => [n, ...r.obs[i], tot[i]]), ["Total", ...colT, S.N]], autoWidths(5, 0.32), { boldLast: true }));
   out.push(source("Source: Primary data (cross-tabulation of questionnaire responses)"));
-  out.push(tableCaption(`Expected Frequencies: ${r.var} vs. Overall Satisfaction`));
-  out.push(table([[r.var, ...r.cols], ...r.rows.map((n, i) => [n, ...r.exp[i].map(x => x.toFixed(2))])], autoWidths(4, 0.4)));
-  out.push(source("Expected frequency = (Row total × Column total) / Grand total"));
   const crit = { 2: 5.991, 6: 12.592, 4: 9.488, 3: 7.815 }[r.dof];
   out.push(tableCaption(`Chi-Square Test Result for ${h}`));
   out.push(table([["Statistic", "Value"], ["Calculated χ² value", r.chi.toFixed(3)], ["Degrees of freedom (r-1)(c-1)", r.dof],
@@ -118,7 +109,16 @@ function xBlock(k) {
   rows.push(["Total", ...ct.map(v => `${v} (${(v / S.N * 100).toFixed(1)}%)`), S.N]);
   out.push(table(rows, autoWidths(r.cols.length + 2, 0.3), { boldLast: true, keep: true }));
   out.push(source("Source: Primary data; figures in brackets are row percentages", true));
-  out.push(image(path.join(DIR, "charts", k + ".png"), 500)); out.push(figCaption(r.title));
+  out.push(image(path.join(DIR, "charts", k + ".png"), 420)); out.push(figCaption(r.title));
+  return out;
+}
+function demoBlock() {
+  const out = []; out.push(tableCaption("Demographic Profile of Respondents"));
+  const rows = [["Variable", "Category", "No. of Respondents", "Percentage (%)"]];
+  [["q1", "Gender"], ["q2", "Age"], ["q3", "Qualification"], ["q4", "Department"], ["q5", "Length of service"]].forEach(([k, name]) => {
+    const q = S.questions[k]; q.labels.forEach((l, i) => rows.push([i === 0 ? name : "", l, q.values[i], pct(q.values[i])])); });
+  out.push(table(rows, [1900, 3605, 1500, 1500], { size: 20 }));
+  out.push(source("Source: Primary data collected through questionnaire (N = 120)"));
   return out;
 }
 function likertTable() {
@@ -172,6 +172,7 @@ function parse(md) {
     } else if (l.startsWith("@Q ")) out.push(...qBlock(l.slice(3).trim()));
     else if (l.startsWith("@H ")) out.push(...hBlock(l.slice(3).trim()));
     else if (l.startsWith("@X ")) out.push(...xBlock(l.slice(3).trim()));
+    else if (l.startsWith("@DEMO")) out.push(...demoBlock());
     else if (l.startsWith("@LIKERT")) out.push(...likertTable());
     else if (l.startsWith("@PB")) out.push(pb());
     else if (l.startsWith("> ")) out.push(para(l.slice(2), { indent: { left: 850, right: 850 }, sp: SS, run: { italics: true } }));

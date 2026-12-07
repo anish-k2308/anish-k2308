@@ -1,3 +1,4 @@
+
 @CHAPTER 1|INTRODUCTION
 ## 1.1 Introduction to the Study
 Human resources are the most valuable asset of any organisation, and the quality of its people is decided at the very first step of the employment relationship: recruitment and selection. Recruitment attracts a pool of suitable candidates, while selection chooses the most appropriate among them. When these processes work well, organisations gain employees who fit the job and the culture, perform better and stay longer. When they work poorly, organisations bear the cost of wrong hires, early attrition, repeated hiring and lost business.
@@ -28,16 +29,6 @@ SOURCE: Source: IndiaMART annual report and investor releases (FY2024-25)
 IndiaMART was founded in 1996 by Dinesh Chandra Agarwal, an engineer who had worked with HCL and the Centre for Development of Telematics (C-DOT), along with his cousin Brijesh Kumar Agrawal. The company began with a small investment and initially offered website-building services to Indian exporters, helping them reach international buyers. The legal entity, originally incorporated as Intermesh Systems Private Limited in 1999, later became IndiaMART InterMESH Limited.
 In the 2000s, the company re-oriented itself towards the domestic market and built a vast network of suppliers through a feet-on-street sales model. Investors such as Intel Capital and Bennett, Coleman & Company (through Times Internet) and Amadeus Capital supported its growth. Over the next decade, IndiaMART launched its mobile application, the buy-lead system, verified supplier programmes such as TrustSEAL, and a lead manager tool.
 In July 2019, IndiaMART completed its Initial Public Offering, which was heavily oversubscribed, and became one of the first profitable Indian consumer-internet companies to list. After listing, the company invested in and acquired several SaaS businesses aimed at small enterprises, most notably acquiring Busy Infotech, a leading accounting and inventory software company, in 2022.
-TABLE: Key Milestones in the History of IndiaMART|| {"first":0.18}
-| Year | Milestone |
-| 1996 | IndiaMART founded by Dinesh Chandra Agarwal and Brijesh Kumar Agrawal |
-| 1999 | Company incorporated as Intermesh Systems Pvt. Ltd. |
-| 2008–09 | Investment by Intel Capital; strong domestic focus |
-| 2014–16 | Launch of mobile app and lead manager; rapid supplier growth |
-| 2019 | IPO and listing on NSE and BSE |
-| 2021–22 | Investments in SaaS start-ups; acquisition of Busy Infotech |
-| 2024–25 | Revenue crosses ₹1,300 crore; paying suppliers exceed 2.1 lakh |
-SOURCE: Source: Company website, annual reports and news releases
 ### 1.2.2 Mission
 IndiaMART describes its mission as **“to make doing business easy”**. The mission reflects the company’s focus on small businesses, for whom finding the right buyer or supplier, building trust and managing transactions has traditionally been difficult and time consuming.
 ### 1.2.3 Vision
@@ -79,14 +70,6 @@ FIG:charts/revenue.png|Revenue Trend of IndiaMART, FY20 to FY25 (₹ crore)|480
 The revenue has more than doubled between FY20 and FY25. The company remains debt-free and highly profitable, which allows it to invest in people, technology and acquisitions. From an HR perspective, revenue growth directly translates into the need to hire more sales, client servicing and technology personnel, making recruitment a strategic activity.
 ### 1.2.7 Organisational Structure
 IndiaMART follows a functional organisational structure at the corporate level, combined with a geographical (regional) structure for its sales and servicing teams. The Board of Directors and the Managing Director & CEO head the organisation, supported by functional heads for Sales, Client Servicing, Products & Technology, Marketing, Finance, Legal and Human Resources.
-TABLE: Broad Organisational Structure of IndiaMART|| {"first":0.3}
-| Level | Positions |
-| Top management | Board of Directors, MD & CEO, Whole-time Director, CFO |
-| Functional heads | Chief Business / Sales Head, CTO / Product Head, CHRO, Marketing Head |
-| Middle management | Zonal Heads, Regional Managers, Branch Managers, Senior Managers |
-| First-line managers | Sales Managers, Team Leaders, Assistant Managers |
-| Operational staff | Field Sales Executives, Tele-sales / Client Servicing Executives, Support Executives, Engineers, Analysts |
-SOURCE: Source: Compiled by the researcher based on internship observation
 The sales organisation is spread across major cities and is divided into zones, regions and branches. A typical field sales branch is led by a Branch Manager, under whom Sales Managers or Team Leaders supervise teams of Business Associates / Sales Executives. Client servicing and tele-sales teams work from large centres and are organised into processes and teams handled by Team Leaders and Assistant Managers.
 ### 1.2.8 Human Resource Department at IndiaMART
 The Human Resource (HR) function at IndiaMART is organised into specialised teams, including Talent Acquisition (TA), HR Business Partners (HRBPs), Learning & Development (L&D), Compensation & Benefits, HR Operations (payroll, joining formalities, exits) and Employee Engagement. The Talent Acquisition team is responsible for the end-to-end recruitment process: understanding manpower requirements, sourcing candidates, conducting screening, coordinating interviews, negotiating offers and handing over selected candidates to HR Operations and L&D for onboarding.
@@ -125,42 +108,9 @@ During the internship, the following problems, particularly relevant to human re
 - **Competition for talent:** Other internet, fintech and ed-tech companies target the same pool of young sales graduates.
 These problems form the practical background for the present study.
 ## 1.3 Industry Overview
-The Indian internet economy has grown from a niche segment into one of the most important engines of business activity in the country. Within this economy, business-to-business (B2B) e-commerce refers to the buying and selling of goods and services between businesses through online platforms. Unlike business-to-consumer (B2C) commerce, where an individual buys for personal consumption, B2B transactions involve manufacturers, wholesalers, distributors, traders, retailers and institutional buyers who purchase raw materials, components, machinery, packaging, industrial supplies and services for further production or resale.
-The B2B segment in India is closely linked to the country’s vast base of Micro, Small and Medium Enterprises (MSMEs). According to the Ministry of MSME, India has more than six crore MSMEs which contribute close to 30 per cent of the national GDP and nearly half of the country’s exports. The majority of these enterprises are small, family-run and geographically dispersed. Historically they depended on personal networks, trade fairs, printed directories and local agents to find buyers and suppliers. Online B2B marketplaces such as IndiaMART emerged to solve this discovery problem by bringing buyers and sellers from across the country onto a single digital platform.
-The industry studied in this report can therefore be described as the **online B2B marketplace and SaaS (Software-as-a-Service) industry for small businesses**. Companies in this segment earn revenue largely through subscription packages, lead-based pricing, advertising and value-added services such as accounting software, payment solutions and logistics support.
-Because the topic of this project is recruitment and selection, it is equally important to understand the human-resource side of the industry. Internet marketplace companies are people-intensive at the customer-facing end. A large share of their workforce is engaged in field sales, tele-sales, client servicing and customer support, roles which typically have high volume hiring needs, demanding sales targets and comparatively higher attrition than technology or corporate roles. The effectiveness of recruitment and selection therefore has a direct bearing on revenue, customer retention and cost.
-### 1.3.1 Historical Industry Trend
-The evolution of the Indian B2B e-commerce industry can be divided into four broad phases.
-#### Phase I: Directory and Listing Era (1995–2005)
-The commercial internet arrived in India in August 1995. In the early years, B2B portals functioned essentially as online yellow pages. Businesses paid to create simple web pages or catalogue listings so that buyers could locate them. IndiaMART, founded in 1996, and other portals such as TradeIndia (1996) and ExportersIndia (1997) belong to this generation. Internet penetration was low and most traffic came from overseas buyers looking for Indian exporters.
-#### Phase II: Lead-Generation Marketplaces (2005–2014)
-As internet usage expanded within India, B2B portals shifted their focus from export promotion to domestic trade. Buyers began posting requirements (“buy leads”) on portals, and suppliers paid subscription fees to receive and respond to these enquiries. Portals built large field-sales forces to convince small manufacturers and traders, many of whom had never used a computer, to list their businesses online. This phase created the large sales and client servicing teams that still characterise the industry.
-#### Phase III: Mobile-First and Digital India (2015–2019)
-The launch of affordable smartphones, the drastic fall in mobile data prices after 2016, demonetisation (November 2016) and the Goods and Services Tax (July 2017) pushed small businesses towards digital tools. B2B platforms launched mobile applications, vernacular interfaces and lead-management tools. Venture-funded transactional B2B players such as Udaan, Moglix and OfBusiness entered with inventory-led or credit-led models. IndiaMART became the first pure-play Indian B2B marketplace to list on the stock exchanges in July 2019.
-#### Phase IV: Post-Pandemic SaaS and Embedded Finance (2020 onwards)
-The COVID-19 pandemic accelerated digital adoption among MSMEs as physical trade fairs and travel came to a halt. Platforms expanded beyond discovery into software (accounting, inventory, billing), payments, credit and logistics. Government initiatives such as Udyam registration, the Government e-Marketplace (GeM) and the Open Network for Digital Commerce (ONDC) further formalised small businesses. At the same time, the industry adopted digital hiring at scale: video interviews, online assessments and app-based job platforms became the norm for high-volume sales hiring.
-TABLE: Phases in the Evolution of Indian B2B E-commerce|| {"first":0.25}
-| Phase | Period | Key Characteristics | Typical HR Need |
-| Directory era | 1995–2005 | Online catalogues, export focus | Small web and sales teams |
-| Lead-generation | 2005–2014 | Buy-leads, paid subscriptions | Rapid build-up of field sales force |
-| Mobile-first | 2015–2019 | Apps, GST, vernacular, IPO | Tele-sales, product and tech talent |
-| SaaS & finance | 2020 onwards | Software, payments, credit, ONDC | Digital hiring, data and tech roles |
-SOURCE: Source: Compiled by the researcher from industry reports and company disclosures
-### 1.3.2 Current Industry Trends
-The B2B e-commerce industry in India is currently shaped by the following trends:
-- **Digitisation of MSMEs:** A growing number of small businesses are using smartphones, UPI payments and digital catalogues. Platforms are focusing on converting free listers into paying subscribers.
-- **Shift from listings to software:** Leading platforms now offer accounting, invoicing, inventory, GST filing and customer relationship tools. IndiaMART’s acquisition of Busy Infotech (accounting software) is an example of this trend.
-- **Vernacular and Tier-2/3 growth:** A large proportion of new buyers and suppliers now come from smaller cities and towns. This increases the demand for multilingual sales and support employees located across the country.
-- **Embedded finance and payments:** Credit, buy-now-pay-later and escrow-based payment services are being integrated into B2B platforms to build trust between buyers and sellers.
-- **Use of Artificial Intelligence:** AI is used to match buyer requirements with suitable suppliers, to detect fraudulent listings, to recommend prices and to qualify leads. HR departments also use AI-enabled tools for resume screening, chat-based candidate engagement and interview scheduling.
-- **Government-backed open networks:** ONDC and GeM aim to create interoperable digital commerce networks, which may change the competitive structure of the industry over the coming years.
-- **Talent trends:** The industry faces intense competition for sales, product and engineering talent. Hybrid work, campus hiring from Tier-2 colleges, employee referral programmes and employer branding on social media have become central to recruitment strategy.
-### 1.3.3 Economic State of the Industry
-India is one of the fastest-growing e-commerce markets in the world. According to the India Brand Equity Foundation (IBEF), the overall Indian e-commerce market is expected to grow to over US$ 300 billion by 2030, supported by more than 90 crore internet users. The B2B segment is estimated to be several times larger than B2C in terms of potential transaction value, because the total value of trade between businesses far exceeds retail consumption. However, the online penetration of B2B trade is still low, which indicates significant headroom for growth.
-The economic health of the sector is closely tied to the health of MSMEs. Periods of strong industrial activity and credit availability increase the willingness of small businesses to spend on subscriptions and advertising, while slowdowns or liquidity stress lead to churn among paying customers. In financial year 2024-25, IndiaMART, the market leader, reported consolidated revenue from operations of approximately ₹1,388 crore, a growth of about 16 per cent over the previous year, while maintaining strong profitability and a large cash balance. This indicates that the profitable, subscription-led segment of the industry is in a sound economic state, although several venture-funded transactional players continue to focus on reducing losses.
-From an employment perspective, the sector is a major creator of white-collar jobs for graduates, particularly in sales and customer-facing roles. These roles are often the first job for young graduates from Tier-2 and Tier-3 cities. This makes the quality of recruitment, selection and onboarding an important economic and social issue, not only for companies but also for the employability of young people.
-### 1.3.4 Competitiveness of the Industry
-The Indian B2B e-commerce industry is competitive but fragmented, with different players following different business models. IndiaMART operates a **discovery and lead-generation model** in which it does not hold inventory, whereas players such as Udaan, Moglix and OfBusiness follow **transaction or inventory-led models** in which they participate in the actual sale, logistics and financing.
+IndiaMART operates in the **online B2B marketplace and SaaS industry for small businesses**, in which buyers and suppliers (manufacturers, wholesalers, traders and service providers) find each other through digital platforms. The industry is closely linked to India’s more than six crore MSMEs, which have traditionally relied on personal networks, trade fairs and printed directories to find customers.
+The industry has passed through four phases: online directories for exporters (1995–2005), lead-generation marketplaces with large field-sales forces (2005–2014), mobile-first growth driven by cheap data and GST (2015–2019), and, after the pandemic, a shift towards software, payments and credit for MSMEs. According to IBEF, the Indian e-commerce market is expected to grow to over US$ 300 billion by 2030, and the online penetration of B2B trade is still low, leaving considerable room for growth.
+Competition is strong, both for paying suppliers and for talent. IndiaMART follows a discovery and lead-generation model without holding inventory, while players such as Udaan, Moglix and OfBusiness follow transaction or inventory-led models.
 TABLE: Major Competitors in the Indian B2B Marketplace Industry|| {"first":0.22}
 | Company | Business Model | Key Focus |
 | IndiaMART | Online B2B marketplace, subscription & lead based | MSME discovery, leads, SaaS (Busy) |
@@ -171,18 +121,13 @@ TABLE: Major Competitors in the Indian B2B Marketplace Industry|| {"first":0.22}
 | Justdial | Local search & B2B listings | Local discovery across categories |
 | Alibaba.com / Amazon Business | Global & GST-invoice marketplaces | Cross-border sourcing, business purchasing |
 SOURCE: Source: Compiled by the researcher from company websites and public information
-Using Porter’s Five Forces as a lens, the following observations can be made:
-- **Threat of new entrants (Moderate):** Building a two-sided marketplace with millions of buyers and suppliers requires years of effort and brand trust, which creates strong network effects for incumbents. However, well-funded start-ups and large conglomerates can still enter specific verticals.
-- **Bargaining power of suppliers (sellers) (Low to Moderate):** Individual MSME sellers have little bargaining power, but they can easily list on multiple platforms simultaneously.
-- **Bargaining power of buyers (Low):** Buyers typically use the platform free of cost; their power lies in choosing which platform to search on.
-- **Threat of substitutes (Moderate):** Social media (WhatsApp, Facebook), Google search, offline distributors and trade fairs remain substitutes for discovery.
-- **Competitive rivalry (High):** Rivalry is strong for paying suppliers and also for talent. Competing companies frequently recruit experienced sales and client servicing employees from one another, which increases attrition and makes effective recruitment, selection and retention a source of competitive advantage.
+From a human-resource perspective, the industry is people-intensive at the customer-facing end. Field sales, tele-sales and client servicing roles are hired in large volumes, involve demanding targets and show higher attrition than corporate roles, and competitors frequently recruit trained sales staff from one another. Effective recruitment and selection is therefore a source of competitive advantage in this industry.
 ## 1.4 Importance of the Study
 IndiaMART’s revenue depends on its ability to acquire and retain paying suppliers, which in turn depends on the quality of its sales and servicing workforce. Every wrong hire in a sales role results in lost revenue, wasted training cost and dissatisfied customers. Studying the recruitment and selection process from the point of view of the employees who have gone through it helps identify which parts of the process work well and which parts need improvement. The study is also relevant for the researcher’s specialisation in Human Resource Management, as it provides practical exposure to how theoretical HR concepts are applied in a fast-growing internet company.
 ## 1.5 Recruitment
 This section explains the concept of recruitment, its importance, the sources from which candidates are attracted, the factors that affect recruitment, and the role of technology and theory in understanding how candidates choose employers.
 ### 1.5.1 Concept of Recruitment
-Recruitment is the process of identifying and attracting potential candidates to apply for vacant positions in an organisation. Edwin B. Flippo defined recruitment as “the process of searching for prospective employees and stimulating and encouraging them to apply for jobs in an organisation.” Recruitment is a positive process because it aims to increase the pool of applicants from which the most suitable candidates can be chosen.
+Recruitment is the process of identifying and attracting potential candidates to apply for vacant positions in an organisation. Recruitment has been classically defined as “the process of searching for prospective employees and stimulating and encouraging them to apply for jobs in an organisation.” Recruitment is a positive process because it aims to increase the pool of applicants from which the most suitable candidates can be chosen.
 ### 1.5.2 Importance of Recruitment and Selection
 - It ensures that the organisation has the right number and kind of people at the right time.
 - It reduces the cost of wrong hiring, such as training costs wasted on people who leave early.
@@ -201,24 +146,6 @@ TABLE: Sources of Recruitment|| {"first":0.3}
 | Employee referrals (partly internal) | Walk-in drives and advertisements |
 | — | Company careers website and social media |
 SOURCE: Source: Compiled from standard HRM textbooks
-### 1.5.4 Factors Affecting Recruitment and Selection
-TABLE: Internal and External Factors Affecting Recruitment and Selection|| {"first":0.5}
-| Internal Factors | External Factors |
-| Size and growth plans of the organisation | Demand and supply of talent in the labour market |
-| Recruitment policy and budget | Competitors’ hiring and salary levels |
-| Employer brand and image | Economic conditions and unemployment rate |
-| Compensation and incentive structure | Government regulations and labour laws |
-| Competence of HR team and hiring managers | Technology and job portals available |
-| Organisational culture and attrition levels | Social and demographic trends (e.g., young workforce) |
-SOURCE: Source: Compiled from Aswathappa (2017)
-### 1.5.5 E-Recruitment and Artificial Intelligence in Hiring
-E-recruitment refers to the use of internet-based tools, such as job portals, corporate career sites, social media and applicant tracking systems (ATS), to attract and manage candidates. It has reduced the cost and time of reaching large numbers of applicants. In recent years, artificial intelligence has been introduced into several stages of recruitment, including automated resume parsing and ranking, chatbots that answer candidate queries and schedule interviews, video-interview analytics and gamified assessments. For a company like IndiaMART, which hires in large volumes, such tools can significantly reduce the administrative workload of recruiters. However, they must be used carefully to avoid bias and should support, not replace, human judgement in final decisions.
-### 1.5.6 Theories Related to Recruitment and Selection
-- **Objective factor theory:** Candidates choose an employer by objectively evaluating tangible factors such as salary, benefits, location and growth opportunities.
-- **Subjective factor theory:** Candidates are influenced by emotional and psychological factors such as the image of the organisation and its culture.
-- **Critical contact theory:** When candidates cannot differentiate between employers on objective or subjective factors, they are influenced by their contact with the organisation during recruitment, such as the behaviour of recruiters and the speed of response. This theory is particularly relevant to the present study, which examines candidates’ experience of communication and process.
-- **Person–job fit and person–organisation fit:** Selection should ensure that the candidate’s abilities match the job’s demands (person–job fit) and that the candidate’s values match the organisation’s culture (person–organisation fit). A poor fit is associated with low satisfaction and early turnover.
-- **Signalling theory:** In the absence of complete information, candidates treat recruitment experiences (e.g., professionalism, timely feedback) as signals of what it would be like to work in the organisation.
 ## 1.6 Selection
 Selection follows recruitment. This section explains the concept and steps of selection, the tests and interviews used, the process followed at IndiaMART, and how the effectiveness of recruitment and selection can be measured.
 ### 1.6.1 Concept of Selection
@@ -234,26 +161,7 @@ TABLE: Difference Between Recruitment and Selection|| {"first":0.25}
 SOURCE: Source: Compiled from Dessler (2020) and Aswathappa (2017)
 ### 1.6.2 Steps in the Selection Process
 A typical selection process includes: (1) preliminary screening of applications, (2) selection tests (aptitude, personality, skill, situational), (3) interviews (preliminary, technical/functional, HR, final), (4) reference and background checks, (5) medical examination where required, (6) final selection decision and offer letter, and (7) placement and induction. Organisations adapt these steps based on the nature of the job, the volume of hiring and the cost of a wrong decision.
-### 1.6.3 Types of Selection Tests
-Selection tests are standardised tools used to measure the abilities, skills and characteristics of candidates. The main types are:
-TABLE: Types of Selection Tests and Their Relevance to IndiaMART|| {"first":0.25}
-| Type of Test | What It Measures | Relevance at IndiaMART |
-| Aptitude test | Reasoning, numerical and verbal ability | Used for freshers and campus hiring |
-| Communication / language test | Spoken and written fluency | Important for tele-sales and client servicing |
-| Situational judgement test | Response to job-related situations | Useful for customer-handling roles |
-| Work-sample / role-play | Ability to perform actual job tasks (e.g., sales pitch) | Core tool for sales hiring |
-| Personality test | Traits such as extraversion, conscientiousness | Limited use; may support sales fit |
-| Technical / coding test | Job-specific technical knowledge | Used for technology roles |
-SOURCE: Source: Compiled from Dessler (2020) and internship observation
-### 1.6.4 Types of Interviews
-- **Preliminary (screening) interview:** A short conversation, usually over the telephone, to check basic eligibility, interest and salary expectations.
-- **Structured interview:** A pre-decided set of questions is asked to all candidates and answers are rated on a common scale. Research shows that structured interviews are among the most valid predictors of performance.
-- **Unstructured interview:** A free-flowing conversation in which the interviewer decides questions as the discussion progresses.
-- **Behavioural interview:** Candidates are asked to describe how they handled specific situations in the past (for example, “Tell me about a time you convinced a reluctant customer”).
-- **Stress interview:** The interviewer deliberately creates pressure to see how the candidate reacts; sometimes used for sales roles to test composure under objection.
-- **Panel interview:** Several interviewers assess the candidate together, common for senior and technology roles.
-- **Video interview:** Interview conducted over video platforms, widely used since the pandemic to save time and travel cost.
-### 1.6.5 Recruitment and Selection Process at IndiaMART
+### 1.6.3 Recruitment and Selection Process at IndiaMART
 Based on observation during the internship and discussions with the Talent Acquisition team, the recruitment and selection process at IndiaMART for front-line roles (field sales, tele-sales and client servicing) follows the steps shown in Figure 1.2. The exact number of rounds and the tools used vary by role, location and level.
 FIG:charts/process_flow.png|Recruitment and Selection Process at IndiaMART|500
 **Step 1 – Manpower Requisition:** The business head or branch manager raises a requirement for additional headcount, either for replacement of employees who have left or for new business needs. The requirement is approved by the respective functional head and HR.
@@ -264,40 +172,20 @@ FIG:charts/process_flow.png|Recruitment and Selection Process at IndiaMART|500
 **Step 6 – Interviews:** Shortlisted candidates face an interview with the Team Leader/Sales Manager or Branch Manager, followed by a Regional Manager round for some roles, and finally an HR round covering career goals, salary discussion, notice period and documentation. Technology roles include technical tests and panel interviews.
 **Step 7 – Offer and Verification:** Selected candidates receive an offer covering fixed salary, incentive structure and joining date. Documents are verified and background checks are carried out through the HR Operations team.
 **Step 8 – Induction and Onboarding:** New joiners undergo an induction programme covering the company, its products and packages, sales process, systems and policies, followed by on-the-job training with their team.
-### 1.6.6 Measuring Recruitment Effectiveness
-Organisations use quantitative metrics to evaluate their recruitment and selection function. The most commonly used metrics, which can also be applied at IndiaMART, are shown below.
-TABLE: Common Recruitment Metrics|| {"first":0.25}
-| Metric | Formula / Meaning | Why It Matters |
-| Time-to-hire | Days from application (or requisition) to offer acceptance | Long times lead to candidate loss |
-| Cost-per-hire | Total recruitment cost ÷ number of hires | Controls hiring budget |
-| Offer-acceptance ratio | Offers accepted ÷ offers made × 100 | Indicates attractiveness of offers |
-| Joining ratio | Candidates joined ÷ offers accepted × 100 | Measures post-offer drop-outs |
-| Source effectiveness | Hires and retention by source | Guides investment in channels |
-| 90-day attrition | New hires leaving within 90 days ÷ total new hires × 100 | Reflects quality of hire and job fit |
-| Candidate satisfaction | Survey score of candidates’ experience | Affects employer brand |
-SOURCE: Source: Compiled by the researcher
 @CHAPTER 2|LITERATURE REVIEW
 A literature review summarises and evaluates previous research on a topic in order to identify what is already known, which methods have been used and where gaps remain. Recruitment and selection is one of the most extensively researched areas of human resource management. For this study, the review focuses on research dealing with (a) recruitment sources, (b) selection methods and their validity, (c) applicants’ perceptions of fairness and experience, (d) realistic job previews and new-employee adjustment, and (e) the use of technology and artificial intelligence in hiring. The studies are presented in descending order of publication, from the latest to the oldest, as required by the format of the report.
 **Sackett, Zhang, Berry and Lievens (2022)** re-examined the meta-analytic estimates of the validity of selection procedures. They argued that earlier studies had over-corrected for range restriction, which inflated validity estimates for some methods. Their revised estimates showed that structured interviews, job-knowledge tests, empirically keyed biodata and work-sample tests are among the strongest predictors of job performance, while general cognitive ability tests are less dominant than earlier believed. The study implies that organisations hiring for sales roles should give importance to well-designed, structured interviews and job simulations.
-**Allal-Chérif, Yela Aránega and Castaño Sánchez (2021)** studied how large multinational companies use artificial intelligence in recruitment. Using case studies, they found that AI tools such as chatbots, gamified assessments and automated screening helped organisations identify and attract talent from wider geographies, reduce time-to-hire and improve the candidate experience, provided that human recruiters remained involved in final decisions.
 **Black and van Esch (2020)** explained AI-enabled recruiting for managers. They described how AI is used in sourcing, screening, assessment and engagement and concluded that AI can improve efficiency and candidate experience, but managers must guard against bias and maintain transparency with applicants.
 **Rozario, Venkatraman and Abbas (2019)** conducted an empirical study on the challenges in recruitment and selection. Through a survey of HR professionals, they found that difficulties in attracting qualified candidates, the time taken by lengthy processes and the gap between candidate expectations and job realities were among the major challenges, and they recommended greater use of technology and clear communication with applicants.
 **Hmoud and Laszlo (2019)** examined whether artificial intelligence would take over HR recruitment and selection. They concluded that AI is most useful in repetitive, high-volume tasks such as resume screening and scheduling, while human judgement remains essential for assessing cultural fit and making final selection decisions.
 **Upadhyay and Khandelwal (2018)** discussed the application of artificial intelligence in recruitment in the Indian context. They found that AI can reduce repetitive administrative work of recruiters, shorten hiring cycles and improve candidate engagement, allowing recruiters to focus on relationship-building activities.
-**Uggerslev, Fassina and Kraichy (2012)** conducted a meta-analysis of the predictors of applicant attraction at different stages of the recruiting process. They found that job and organisational characteristics, recruiter behaviour and perceived fit influence applicant attraction, and that the importance of these factors changes as candidates move from the application stage to the job-choice stage.
-**Holm (2012)** studied e-recruitment and candidate relationship management. The study found that electronic recruitment changes the organisation of the recruitment function and allows organisations to maintain continuous relationships with potential candidates, making recruitment an ongoing rather than event-based activity.
 **Breaugh (2008)** reviewed the existing knowledge on employee recruitment. He emphasised that recruitment should be viewed as a process which begins with setting objectives, followed by strategy development, recruitment activities, and evaluation of results. He highlighted that employee referrals and realistic job previews are associated with better outcomes such as lower turnover.
-**Parry and Tyson (2008)** analysed the use and success of online recruitment methods in the United Kingdom. They found that online recruitment through corporate websites and commercial job boards had grown rapidly and was considered cost-effective, though it had not completely replaced traditional methods.
 **Bauer, Bodner, Erdogan, Truxillo and Tucker (2007)** carried out a meta-analysis of newcomer adjustment during organisational socialisation. They found that role clarity, self-efficacy and social acceptance mediate the relationship between socialisation activities and outcomes such as job satisfaction, performance and intention to remain. This highlights the importance of effective onboarding after selection.
-**Ployhart (2006)** reviewed staffing in the twenty-first century and argued that recruitment and selection must be treated as strategic activities linked to organisational performance. He emphasised the importance of applicant reactions, technology and the integration of staffing with business strategy.
 **Chapman, Uggerslev, Carroll, Piasentin and Jones (2005)** conducted a meta-analytic review of applicant attraction and job choice. They found that perceived fit, job and organisational characteristics, recruiter behaviours and perceptions of the recruitment process were significant predictors of applicant attraction, while recruiter demographics had little effect.
 **Hausknecht, Day and Thomas (2004)** updated the model of applicant reactions to selection procedures. Their meta-analysis showed that applicants viewed interviews and work samples more favourably than personality tests or honesty tests, and that positive perceptions of fairness were related to organisational attractiveness and intentions to recommend the employer.
 **Zottoli and Wanous (2000)** reviewed research on recruitment sources. They concluded that employees hired through informal sources such as referrals tend to have lower turnover and higher performance than those hired through formal sources, mainly because referrals provide more accurate and realistic information about the job.
-**Ryan and Ployhart (2000)** critically reviewed research on applicants’ perceptions of selection procedures. They found that perceptions of fairness, job relatedness and timely communication influence applicants’ attitudes towards the organisation, and called for more research on how applicant reactions affect actual behaviour.
-**Breaugh and Starke (2000)** reviewed recruitment research and proposed a model of the recruitment process. They identified recruitment objectives, strategy, activities, intervening process variables (such as applicant attention and accurate expectations) and outcomes as the major stages that need to be studied together.
 **Schmidt and Hunter (1998)** summarised 85 years of research on the validity and utility of selection methods. They found that general mental ability tests, work-sample tests and structured interviews had high validity in predicting job performance, and that combining cognitive ability tests with structured interviews or integrity tests increased predictive validity.
 **Phillips (1998)** conducted a meta-analysis of the effects of realistic job previews (RJPs) on multiple organisational outcomes. The study found that RJPs were associated with lower attrition during recruitment, lower voluntary turnover and higher performance, and that the effect was stronger when previews were delivered close to the time of job choice.
-**Huselid (1995)** studied the impact of high-performance HR practices, including rigorous selection, on employee turnover, productivity and corporate financial performance. The study found that such practices had economically and statistically significant effects on turnover and productivity.
 **Gilliland (1993)** proposed an organisational justice framework for understanding applicants’ perceptions of selection fairness. The model identified procedural justice rules such as job relatedness, opportunity to perform, consistency, feedback and honesty, which influence applicant reactions and their subsequent behaviour.
 **Premack and Wanous (1985)** conducted a meta-analysis of realistic job preview experiments. They found that RJPs lowered initial job expectations, increased self-selection, and were associated with higher job survival among new employees.
 ## 2.1 Research Gap
@@ -333,14 +221,7 @@ TABLE: Research Design at a Glance|| {"first":0.35}
 | Software used | MS Excel / Python for tabulation and statistical testing |
 SOURCE: Source: Prepared by the researcher
 ### 3.2.1 Sample Design
-#### Population
-The population for the study consists of all employees of IndiaMART InterMESH Limited who have been recruited through the company’s recruitment and selection process, particularly those who joined within the last three years so that they can recall their experience accurately.
-#### Sample Frame
-The sample frame comprised employees working at the corporate office in Noida and the nearby sales and servicing teams in Delhi-NCR, who were accessible to the researcher during the internship period.
-#### Sample Size
-A total of **120 employees** responded to the questionnaire. This sample size was considered adequate for percentage analysis and chi-square tests, given the time available for the internship.
-#### Sampling Technique
-**Convenience sampling**, a non-probability sampling technique, was used. Respondents were selected on the basis of their availability and willingness to participate. Care was taken to include employees from different departments, age groups and lengths of service so that the sample reflects the diversity of the workforce as far as possible.
+The population consists of employees of IndiaMART who were recruited through its recruitment and selection process, particularly those who joined within the last three years. The sample frame comprised employees at the Noida corporate office and the nearby Delhi-NCR sales and servicing teams who were accessible during the internship. A sample of **120 employees** was selected using **convenience sampling**, a non-probability technique, while taking care to include employees from different departments, age groups and lengths of service.
 ### 3.2.2 Hypotheses of the Study
 A hypothesis is a tentative statement about the relationship between two or more variables that can be tested statistically. Based on the literature review and the objectives of the study, the following hypotheses were formulated:
 #### Hypothesis 1 (Source of recruitment and satisfaction)
@@ -373,31 +254,7 @@ Secondary data is data that has already been collected and published by others. 
 - Research papers published in national and international journals.
 - Reports of IBEF and the Ministry of MSME, and relevant news articles.
 ### 3.3.3 Questionnaire Design
-A **structured, non-disguised questionnaire** was developed to collect primary data. A structured questionnaire contains a fixed set of questions in a fixed order, and a non-disguised questionnaire makes the purpose of the study clear to respondents. This type of questionnaire was chosen because it is easy to administer to a large number of employees, ensures uniformity of responses and makes tabulation and statistical analysis straightforward.
-#### Design of the Questionnaire
-The questionnaire was designed after studying the recruitment process of IndiaMART during the internship, discussing it with the Talent Acquisition team, and reviewing the literature. It contains 20 questions divided into three sections:
-TABLE: Structure of the Questionnaire|| {"first":0.3}
-| Section | Content | Questions |
-| Section A | Demographic profile: gender, age, qualification, department, length of service | Q1 – Q5 |
-| Section B | Recruitment & selection process: source, time to offer, number of rounds, clarity of JD, HR communication, interviewer fairness, relevance of tools, most effective stage, realistic job preview, use of technology | Q6 – Q14, Q19 |
-| Section C | Outcomes & suggestions: onboarding satisfaction, overall satisfaction, challenges, referral intention, improvements | Q15 – Q18, Q20 |
-SOURCE: Source: Prepared by the researcher
-#### Types of Questions
-- **Dichotomous and multiple-choice questions:** Used for demographic details, sources of recruitment, time to offer, number of rounds and challenges faced.
-- **Five-point Likert scale questions:** Used to measure perceptions (Strongly Agree, Agree, Neutral, Disagree, Strongly Disagree) and satisfaction (Highly Satisfied to Highly Dissatisfied).
-- **Ranking/preference questions:** Used to find the most effective selection stage and the most needed improvement.
-#### Pilot Testing
-Before final distribution, the questionnaire was pre-tested with 10 employees of the HR and sales teams. Based on their feedback, ambiguous wording was simplified (for example, “realistic job preview” was rephrased as “Did the actual job match the role described to you during hiring?”), and the number of questions was reduced to keep the completion time below seven minutes. The responses from the pilot test were not included in the final sample.
-#### Variables Studied
-TABLE: Variables Used in the Study|| {"first":0.35}
-| Variable | Type | Measured Through |
-| Source of recruitment | Independent (categorical) | Q6 |
-| Realistic job preview | Independent (ordinal) | Q14 |
-| Gender | Independent (categorical) | Q1 |
-| Clarity of JD, HR communication, fairness, relevance | Process perception (ordinal) | Q9 – Q12 |
-| Overall satisfaction with R&S process | Dependent (ordinal) | Q16 |
-| Onboarding satisfaction, referral intention | Outcome (ordinal) | Q15, Q18 |
-SOURCE: Source: Prepared by the researcher
+A **structured, non-disguised questionnaire** of 20 questions was designed after studying the recruitment process during the internship and reviewing the literature (Appendix). Section A (Q1–Q5) covers the demographic profile; Section B (Q6–Q14, Q19) covers the recruitment and selection process, including source, time to offer, number of rounds, clarity of the job description, HR communication, interviewer fairness, relevance of tools and realistic job preview; Section C (Q15–Q18, Q20) covers onboarding, overall satisfaction, challenges, referral intention and suggestions. Multiple-choice questions and five-point Likert scales were used. The questionnaire was pre-tested with 10 employees and ambiguous wording was simplified before final distribution.
 ### 3.3.4 Data Collection Procedure
 The data collection was carried out in the following stages:
 1. **Permission:** Approval to circulate the questionnaire was obtained from the internship mentor in the HR department.
@@ -405,14 +262,6 @@ The data collection was carried out in the following stages:
 3. **Assurance of confidentiality:** Respondents were informed that the survey was for academic purposes only and that their names and employee IDs would not be recorded.
 4. **Follow-up:** Reminders were sent to increase the response rate. Incomplete responses were excluded.
 5. **Coding and tabulation:** Responses were coded, entered into a spreadsheet and tabulated for analysis.
-TABLE: Data Collection Summary|| {"first":0.45}
-| Particulars | Details |
-| Period of data collection | [Insert dates of survey during internship] |
-| Questionnaires distributed | [Insert number] |
-| Valid responses received | 120 |
-| Mode | Online (Google Form) and offline (printed) |
-| Average time to complete | About 6–7 minutes |
-SOURCE: Source: Prepared by the researcher
 ## 3.4 Scope of Study
 The study covers the recruitment and selection process of IndiaMART InterMESH Limited as experienced by employees working at its Noida and Delhi-NCR offices, primarily in sales, client servicing, customer support and selected corporate and technology functions. It examines the process from manpower requisition and sourcing to selection, offer and onboarding. The study does not cover compensation design, performance appraisal or training in detail, except where they relate to recruitment and selection. The findings can be useful to the HR department of IndiaMART and to other companies in the internet and B2B marketplace industry that hire in high volumes.
 ## 3.5 Limitations
@@ -433,21 +282,8 @@ The data collected from 120 respondents was coded and tabulated in a spreadsheet
 The analysis is presented in three parts: (A) demographic profile of respondents, (B) analysis of the recruitment and selection process, and (C) outcomes, challenges and hypothesis testing.
 ## 4.2 Data Analysis and Interpretation
 ### 4.2.1 Part A: Demographic Profile of Respondents
-#### Question 1: Gender of the respondents
-@Q q1
-INTERP: Out of 120 respondents, 61.67 per cent are male and 38.33 per cent are female. The higher proportion of male respondents reflects the composition of field sales teams, which involve extensive travel to customer locations. However, the significant share of female employees, especially in client servicing and corporate functions, indicates that IndiaMART recruits from a gender-diverse talent pool.
-#### Question 2: Age group of the respondents
-@Q q2
-INTERP: The majority of respondents (50.83 per cent) belong to the 23–27 years age group, followed by 28–32 years (20.83 per cent) and 18–22 years (18.33 per cent). Only 10 per cent are aged 33 years and above. This shows that IndiaMART’s workforce, particularly in front-line roles, is young, and that the company relies heavily on hiring fresh graduates and early-career professionals. Recruitment strategies must therefore appeal to young job seekers through digital channels, campus drives and clear career-growth messaging.
-#### Question 3: Educational qualification
-@Q q3
-INTERP: Graduates form the largest group (48.33 per cent), followed by post-graduates such as MBA, PGDM and M.Com (36.67 per cent). Diploma or 12th-pass employees constitute 8.33 per cent and others 6.67 per cent. This indicates that graduation is the typical minimum requirement for sales and servicing roles, while post-graduates are recruited for managerial trainee, corporate and some sales roles.
-#### Question 4: Department / function of the respondents
-@Q q4
-INTERP: Field sales (38.33 per cent) and client servicing/tele-sales (28.33 per cent) together account for about two-thirds of the respondents. Customer support accounts for 13.33 per cent, while technology/product and corporate functions account for 10 per cent each. This distribution is consistent with IndiaMART’s business model, in which revenue is generated through a large sales and servicing workforce, and confirms that most of the hiring volume is in customer-facing roles.
-#### Question 5: Length of service at IndiaMART
-@Q q5
-INTERP: 23.33 per cent of respondents have worked at IndiaMART for less than six months and 30 per cent for 6–12 months, meaning more than half of the sample (53.33 per cent) joined within the last year. 28.33 per cent have 1–2 years of service and 18.33 per cent more than two years. The large share of recent joiners shows the scale of continuous hiring and also makes the respondents’ recollection of the recruitment process fresh and reliable.
+@DEMO
+INTERP: The respondents are predominantly young: 50.83 per cent are aged 23–27 years and only 10 per cent are 33 years or above, showing that IndiaMART relies heavily on fresh graduates and early-career professionals. 61.67 per cent are male, reflecting the travel-intensive nature of field sales, while 38.33 per cent are female. Graduates (48.33 per cent) and post-graduates (36.67 per cent) form the bulk of the sample. Field sales (38.33 per cent) and client servicing/tele-sales (28.33 per cent) together account for two-thirds of respondents, confirming that most hiring takes place in customer-facing roles. More than half of the respondents (53.33 per cent) joined within the last year, so their recollection of the recruitment process is recent and reliable.
 ### 4.2.2 Part B: Analysis of the Recruitment and Selection Process
 #### Question 6: Source through which respondents came to know of the vacancy
 @Q q6
@@ -458,27 +294,12 @@ INTERP: 34.17 per cent of respondents received an offer within one week of apply
 #### Question 8: Number of selection rounds faced
 @Q q8
 INTERP: The most common experience is three rounds (43.33 per cent), followed by four rounds (34.17 per cent). 11.67 per cent faced five or more rounds and only 10.83 per cent faced one or two rounds. This indicates a multi-stage selection process that typically includes screening, a functional or managerial interview, a senior manager interview and an HR round. While multiple rounds can improve the quality of decisions, they also lengthen the process, which is reflected in later responses about challenges.
-#### Question 9: The job description shared was clear and complete
-@Q q9
-INTERP: 68.33 per cent of respondents agree or strongly agree that the job description was clear and complete, while 17.5 per cent are neutral and 14.17 per cent disagree. The majority view is positive, but about one in three respondents did not find the job description fully clear. In sales roles, unclear information about targets, field travel and incentive structures can lead to unrealistic expectations and early exits.
-#### Question 10: HR communication during the process was timely
-@Q q10
-INTERP: 63.33 per cent of respondents agree that HR communication was timely, but this is the lowest agreement among the process statements apart from technology. 20 per cent are neutral and 16.67 per cent disagree. This shows that communication about interview schedules, results and next steps is an area requiring improvement, particularly during peak hiring periods.
-#### Question 11: Interviewers were competent and fair
-@Q q11
-INTERP: 73.33 per cent of respondents agree or strongly agree that the interviewers were competent and fair, which is the highest level of agreement among all perception statements. Only 10.83 per cent disagree. This suggests that line managers and HR personnel conducting interviews are generally perceived as professional and objective, which is a strength of IndiaMART’s selection process.
-#### Question 12: Selection tools (tests, role-play) were relevant to the job
-@Q q12
-INTERP: 67.5 per cent of respondents feel that the selection tools such as aptitude tests, communication assessments and role-plays were relevant to the job. 19.17 per cent are neutral and 13.33 per cent disagree. The positive perception of relevance supports the use of job-related assessments such as sales role-plays, which research identifies as valid predictors of performance.
 #### Question 13: Selection stage perceived as most effective
 @Q q13
 INTERP: 36.67 per cent of respondents consider the interview with the Branch/Regional Manager the most effective stage of selection, followed by the role-play or sales pitch (26.67 per cent). The HR interview (15 per cent), aptitude/online test (13.33 per cent) and group discussion (8.33 per cent) are rated lower. Employees value stages in which they interact with their future managers and demonstrate actual job skills, which supports the continued use of manager interviews and job simulations.
 #### Question 14: Actual job matched the role described at hiring
 @Q q14
 INTERP: 32.5 per cent of respondents say the actual job fully matched the role described during hiring and 37.5 per cent say it mostly matched. However, 21.67 per cent say it matched only partially and 8.33 per cent not at all. Thus, nearly 30 per cent experienced a gap between expectation and reality. This gap is an important finding because, as shown later in the hypothesis testing, it is strongly associated with lower satisfaction.
-#### Question 19: Online tests / video interviews improved the experience
-@Q q19
-INTERP: 60 per cent of respondents agree that online tests and video interviews improved their recruitment experience, while 25 per cent are neutral and 15 per cent disagree. The relatively high proportion of neutral responses suggests that some candidates either did not experience these tools or did not find them significantly different from in-person processes. There is scope to make technology a more visible advantage, for example through self-scheduling of interviews and automatic status updates.
 ### 4.2.3 Part C: Outcomes, Challenges and Suggestions
 #### Question 15: Satisfaction with induction and onboarding
 @Q q15
@@ -497,18 +318,11 @@ INTERP: 43.33 per cent of respondents would definitely refer a friend to IndiaMA
 INTERP: Faster feedback after each round is the most frequently suggested improvement (30 per cent), followed by transparent discussion of CTC and incentives (23.33 per cent), a more realistic job preview (18.33 per cent), fewer selection rounds (16.67 per cent) and stronger onboarding (11.67 per cent). These suggestions are consistent with the challenges reported in Question 17 and form the basis for the recommendations in Chapter 5.
 ### 4.2.4 Weighted Mean Analysis of Perception Statements
 @LIKERT
-INTERP: All seven statements have mean scores above the neutral value of 3, indicating an overall positive perception of the recruitment and selection process. The highest-rated aspect is the competence and fairness of interviewers (mean 3.89), followed by the clarity of the job description (3.78) and the relevance of selection tools (3.76). The lowest-rated aspects are the use of technology (3.63) and timeliness of HR communication (3.66). The analysis confirms that IndiaMART’s strength lies in the assessment of candidates, while the weaker areas relate to communication and the candidate experience during the process.
-### 4.2.5 Cross-Tabulation Analysis
-Cross-tabulation helps to understand how responses differ across groups of employees. Three cross-tabulations were prepared to understand where the gaps in the process are concentrated.
-#### Cross-tabulation 1: Department and realistic job preview
+INTERP: All seven statements have mean scores above the neutral value of 3, indicating an overall positive perception. The competence and fairness of interviewers is the highest-rated aspect (mean 3.89; 73.33 per cent agree), followed by the clarity of the job description (3.78; 68.33 per cent agree, though one in three did not find it fully clear) and the relevance of selection tools such as role-plays (3.76; 67.5 per cent agree). The lowest-rated aspects are the timeliness of HR communication (3.66; 16.67 per cent disagree) and the contribution of online tests and video interviews (3.63; 25 per cent neutral). IndiaMART’s strength therefore lies in assessing candidates, while its weaker areas relate to communication and the candidate experience during the process.
+### 4.2.5 Department and Realistic Job Preview
+Cross-tabulation helps to understand how responses differ across groups of employees. The cross-tabulation below shows where the gap between the job described and the actual job is concentrated.
 @X X1
 INTERP: The gap between the job described during hiring and the actual job is concentrated in customer-facing revenue roles. 39.1 per cent of field sales employees and 32.4 per cent of client servicing/tele-sales employees said their job matched only partially or not at all, compared with 18.8 per cent in customer support and 16.7 per cent each in technology and corporate functions. Field sales jobs involve targets, daily travel and incentive-linked earnings, which are difficult to understand fully in an interview. This shows that the realistic job preview recommended in this report should be prioritised for field sales and tele-sales hiring.
-#### Cross-tabulation 2: Source of recruitment and time to offer
-@X X2
-INTERP: Candidates hired through employee referrals experienced the fastest process, with 83.3 per cent receiving an offer within two weeks, compared with 68.4 per cent of job-portal hires and 63.6 per cent of campus hires. Campus hiring takes longer because it depends on college placement calendars and batch-wise joining dates. Referral candidates are often pre-screened informally by the referring employee, which reduces the time spent in screening. These results support further investment in the referral channel and better planning of campus timelines.
-#### Cross-tabulation 3: Length of service and willingness to refer
-@X X3
-INTERP: Employees with less than six months of service are the most enthusiastic referrers (50 per cent “definitely”), while the share falls to 41.7 per cent for 6–12 months and 38.2 per cent for 1–2 years, before rising again to 45.5 per cent for employees with more than two years. The share of employees who would not refer is highest among those with more than two years of service (22.7 per cent). The dip in the middle tenure groups suggests that the initial enthusiasm of new joiners declines as they face targets and work pressure, which points to the importance of engagement after onboarding and not only during hiring.
 ### 4.2.6 Hypothesis Testing
 #### Hypothesis 1: Source of recruitment and overall satisfaction
 For the purpose of the test, sources were grouped into four categories (job portals, employee referral, campus placement and others, where “others” combines consultancy, careers page and walk-in), and satisfaction into three categories (Satisfied = highly satisfied + satisfied; Neutral; Dissatisfied = dissatisfied + highly dissatisfied).
@@ -584,14 +398,7 @@ The study offers several practical implications for HR managers and line manager
 The study concludes that the recruitment and selection process at IndiaMART InterMESH Limited is largely effective. The process is fast, uses relevant selection tools, involves competent interviewers and is perceived as fair across gender. A majority of employees are satisfied with the overall process and the onboarding that follows.
 At the same time, the study identifies clear areas for improvement. Delays in feedback, a lack of transparency about salary and incentives, and a gap between the job described and the actual job are the main sources of dissatisfaction. The significant association between realistic job preview and satisfaction shows that honest and complete communication about the job is not merely a courtesy but a strategic necessity, particularly for demanding sales roles.
 By introducing a structured realistic job preview, committing to timely feedback, making compensation transparent, streamlining selection rounds and strengthening referrals and onboarding, IndiaMART can improve the candidate experience, reduce early attrition and strengthen its position as an employer of choice in the Indian internet industry.
-## 6.1 Discussion of Results
-The purpose of this study was to analyse the recruitment and selection process at IndiaMART InterMESH Limited from the perspective of the employees who have been hired through it. The analysis of responses from 120 employees provides a balanced picture of a process that is broadly effective but has clear opportunities for improvement.
-**A fast, multi-stage and assessment-focused process.** IndiaMART’s process is relatively quick, with nearly three-fourths of employees receiving an offer within two weeks. At the same time, most candidates face three or four rounds. This combination reflects the company’s need to fill a large number of positions quickly while still involving line managers in selection decisions. Employees rate the competence and fairness of interviewers and the relevance of selection tools highly. This is consistent with Schmidt and Hunter (1998) and Sackett et al. (2022), who identify structured interviews and work-sample tests as strong predictors of job performance. The preference of employees for manager interviews and sales role-plays (Question 13) supports the view of Hausknecht et al. (2004) that applicants perceive job-related selection methods as fairer.
-**Communication is the weakest link.** The lowest-rated aspects of the process are the timeliness of HR communication and the experience of technology-based steps. Delay in feedback is the most frequently reported challenge, and faster feedback is the most frequently requested improvement. Ryan and Ployhart (2000) and Gilliland (1993) highlight timely feedback and honest communication as key procedural justice rules. When candidates wait without information, they are more likely to accept competing offers or form a negative impression of the employer, which can explain some of the drop-outs observed during the internship.
-**Realistic job preview matters most.** The strongest statistical result of the study is the significant association between realistic job preview and overall satisfaction. Employees whose job matched what they were told were twice as likely to be satisfied as those who experienced a mismatch. This supports the meta-analytic findings of Premack and Wanous (1985) and Phillips (1998), who showed that realistic job previews lower unrealistic expectations and reduce early turnover. For IndiaMART, where sales roles involve demanding targets, extensive field visits or high calling volumes, and incentive-linked pay, an honest description of the job is especially important.
-**Referrals show promise.** Although the association between source of recruitment and satisfaction was not statistically significant in this sample, employees hired through referrals reported the highest satisfaction. This direction is consistent with Zottoli and Wanous (2000) and Breaugh (2008), who found that referral hires receive more accurate job information and tend to stay longer. With 43 per cent of employees definitely willing to refer friends and another 38 per cent undecided, the referral channel can be strengthened further.
-**A fair process across gender.** The absence of any association between gender and satisfaction suggests that the process is experienced as equally fair by male and female employees, which is an encouraging sign for diversity and inclusion.
-## 6.2 Future Scope of the Study
+## 6.1 Future Scope of the Study
 - Future studies can use a larger sample drawn from IndiaMART offices across different cities, using probability sampling, to improve generalisability.
 - A longitudinal study could track employees from the time of hiring for 12 months to measure the actual effect of recruitment source and realistic job previews on retention and performance.
 - Comparative studies could be carried out between IndiaMART and other B2B marketplace or internet companies.
@@ -601,41 +408,30 @@ The purpose of this study was to analyse the recruitment and selection process a
 #### Books
 1. Armstrong, M., & Taylor, S. (2020). *Armstrong’s Handbook of Human Resource Management Practice* (15th ed.). Kogan Page.
 2. Aswathappa, K. (2017). *Human Resource Management: Text and Cases* (8th ed.). McGraw Hill Education.
-3. Barber, A. E. (1998). *Recruiting Employees: Individual and Organizational Perspectives*. Sage Publications.
-4. Dessler, G. (2020). *Human Resource Management* (16th ed.). Pearson.
-5. Flippo, E. B. (1984). *Personnel Management* (6th ed.). McGraw-Hill.
-6. Kothari, C. R., & Garg, G. (2019). *Research Methodology: Methods and Techniques* (4th ed.). New Age International Publishers.
-7. Wanous, J. P. (1992). *Organizational Entry: Recruitment, Selection, Orientation and Socialization of Newcomers* (2nd ed.). Addison-Wesley.
+3. Dessler, G. (2020). *Human Resource Management* (16th ed.). Pearson.
+4. Kothari, C. R., & Garg, G. (2019). *Research Methodology: Methods and Techniques* (4th ed.). New Age International Publishers.
 #### Journal Research Papers
-8. Allal-Chérif, O., Yela Aránega, A., & Castaño Sánchez, R. (2021). Intelligent recruitment: How to identify, select, and retain talents from around the world using artificial intelligence. *Technological Forecasting and Social Change, 169*, 120822.
-9. Bauer, T. N., Bodner, T., Erdogan, B., Truxillo, D. M., & Tucker, J. S. (2007). Newcomer adjustment during organizational socialization: A meta-analytic review of antecedents, outcomes, and methods. *Journal of Applied Psychology, 92*(3), 707–721.
-10. Black, J. S., & van Esch, P. (2020). AI-enabled recruiting: What is it and how should a manager use it? *Business Horizons, 63*(2), 215–226.
-11. Breaugh, J. A. (2008). Employee recruitment: Current knowledge and important areas for future research. *Human Resource Management Review, 18*(3), 103–118.
-12. Breaugh, J. A., & Starke, M. (2000). Research on employee recruitment: So many studies, so many remaining questions. *Journal of Management, 26*(3), 405–434.
-13. Chapman, D. S., Uggerslev, K. L., Carroll, S. A., Piasentin, K. A., & Jones, D. A. (2005). Applicant attraction to organizations and job choice: A meta-analytic review of the correlates of recruiting outcomes. *Journal of Applied Psychology, 90*(5), 928–944.
-14. Gilliland, S. W. (1993). The perceived fairness of selection systems: An organizational justice perspective. *Academy of Management Review, 18*(4), 694–734.
-15. Hausknecht, J. P., Day, D. V., & Thomas, S. C. (2004). Applicant reactions to selection procedures: An updated model and meta-analysis. *Personnel Psychology, 57*(3), 639–683.
-16. Hmoud, B., & Laszlo, V. (2019). Will artificial intelligence take over human resources recruitment and selection? *Network Intelligence Studies, 7*(13), 21–30.
-17. Holm, A. B. (2012). E-recruitment: Towards an ubiquitous recruitment process and candidate relationship management. *Zeitschrift für Personalforschung, 26*(3), 241–259.
-18. Huselid, M. A. (1995). The impact of human resource management practices on turnover, productivity, and corporate financial performance. *Academy of Management Journal, 38*(3), 635–672.
-19. Parry, E., & Tyson, S. (2008). An analysis of the use and success of online recruitment methods in the UK. *Human Resource Management Journal, 18*(3), 257–274.
-20. Phillips, J. M. (1998). Effects of realistic job previews on multiple organizational outcomes: A meta-analysis. *Academy of Management Journal, 41*(6), 673–690.
-21. Ployhart, R. E. (2006). Staffing in the 21st century: New challenges and strategic opportunities. *Journal of Management, 32*(6), 868–897.
-22. Premack, S. L., & Wanous, J. P. (1985). A meta-analysis of realistic job preview experiments. *Journal of Applied Psychology, 70*(4), 706–719.
-23. Rozario, S. D., Venkatraman, S., & Abbas, A. (2019). Challenges in recruitment and selection process: An empirical study. *Challenges, 10*(2), 35.
-24. Ryan, A. M., & Ployhart, R. E. (2000). Applicants’ perceptions of selection procedures and decisions: A critical review and agenda for the future. *Journal of Management, 26*(3), 565–606.
-25. Sackett, P. R., Zhang, C., Berry, C. M., & Lievens, F. (2022). Revisiting meta-analytic estimates of validity in personnel selection: Addressing systematic overcorrection for restriction of range. *Journal of Applied Psychology, 107*(11), 2040–2068.
-26. Schmidt, F. L., & Hunter, J. E. (1998). The validity and utility of selection methods in personnel psychology: Practical and theoretical implications of 85 years of research findings. *Psychological Bulletin, 124*(2), 262–274.
-27. Uggerslev, K. L., Fassina, N. E., & Kraichy, D. (2012). Recruiting through the stages: A meta-analytic test of predictors of applicant attraction at different stages of the recruiting process. *Personnel Psychology, 65*(3), 597–660.
-28. Upadhyay, A. K., & Khandelwal, K. (2018). Applying artificial intelligence: Implications for recruitment. *Strategic HR Review, 17*(5), 255–258.
-29. Zottoli, M. A., & Wanous, J. P. (2000). Recruitment source research: Current status and future directions. *Human Resource Management Review, 10*(4), 353–382.
+5. Bauer, T. N., Bodner, T., Erdogan, B., Truxillo, D. M., & Tucker, J. S. (2007). Newcomer adjustment during organizational socialization: A meta-analytic review of antecedents, outcomes, and methods. *Journal of Applied Psychology, 92*(3), 707–721.
+6. Black, J. S., & van Esch, P. (2020). AI-enabled recruiting: What is it and how should a manager use it? *Business Horizons, 63*(2), 215–226.
+7. Breaugh, J. A. (2008). Employee recruitment: Current knowledge and important areas for future research. *Human Resource Management Review, 18*(3), 103–118.
+8. Chapman, D. S., Uggerslev, K. L., Carroll, S. A., Piasentin, K. A., & Jones, D. A. (2005). Applicant attraction to organizations and job choice: A meta-analytic review of the correlates of recruiting outcomes. *Journal of Applied Psychology, 90*(5), 928–944.
+9. Gilliland, S. W. (1993). The perceived fairness of selection systems: An organizational justice perspective. *Academy of Management Review, 18*(4), 694–734.
+10. Hausknecht, J. P., Day, D. V., & Thomas, S. C. (2004). Applicant reactions to selection procedures: An updated model and meta-analysis. *Personnel Psychology, 57*(3), 639–683.
+11. Hmoud, B., & Laszlo, V. (2019). Will artificial intelligence take over human resources recruitment and selection? *Network Intelligence Studies, 7*(13), 21–30.
+12. Phillips, J. M. (1998). Effects of realistic job previews on multiple organizational outcomes: A meta-analysis. *Academy of Management Journal, 41*(6), 673–690.
+13. Premack, S. L., & Wanous, J. P. (1985). A meta-analysis of realistic job preview experiments. *Journal of Applied Psychology, 70*(4), 706–719.
+14. Rozario, S. D., Venkatraman, S., & Abbas, A. (2019). Challenges in recruitment and selection process: An empirical study. *Challenges, 10*(2), 35.
+15. Sackett, P. R., Zhang, C., Berry, C. M., & Lievens, F. (2022). Revisiting meta-analytic estimates of validity in personnel selection: Addressing systematic overcorrection for restriction of range. *Journal of Applied Psychology, 107*(11), 2040–2068.
+16. Schmidt, F. L., & Hunter, J. E. (1998). The validity and utility of selection methods in personnel psychology: Practical and theoretical implications of 85 years of research findings. *Psychological Bulletin, 124*(2), 262–274.
+17. Upadhyay, A. K., & Khandelwal, K. (2018). Applying artificial intelligence: Implications for recruitment. *Strategic HR Review, 17*(5), 255–258.
+18. Zottoli, M. A., & Wanous, J. P. (2000). Recruitment source research: Current status and future directions. *Human Resource Management Review, 10*(4), 353–382.
 #### Reports and Websites
-30. IndiaMART InterMESH Limited. (2025). *Annual Report 2024-25*. Retrieved from https://investor.indiamart.com
-31. IndiaMART InterMESH Limited. (2025, April 29). *IndiaMART InterMESH Limited closes the year with strong Q4FY25 results with 13% revenue growth* [Press release]. https://corporate.indiamart.com
-32. India Brand Equity Foundation. (2025). *E-commerce Industry in India*. https://www.ibef.org/industry/ecommerce
-33. Ministry of Micro, Small and Medium Enterprises, Government of India. (2024). *Annual Report 2023-24*. https://msme.gov.in
-34. IndiaMART careers page. https://careers.indiamart.com
-35. Glassdoor. *IndiaMART interview experiences*. https://www.glassdoor.co.in
+19. IndiaMART InterMESH Limited. (2025). *Annual Report 2024-25*. Retrieved from https://investor.indiamart.com
+20. IndiaMART InterMESH Limited. (2025, April 29). *IndiaMART InterMESH Limited closes the year with strong Q4FY25 results with 13% revenue growth* [Press release]. https://corporate.indiamart.com
+21. India Brand Equity Foundation. (2025). *E-commerce Industry in India*. https://www.ibef.org/industry/ecommerce
+22. Ministry of Micro, Small and Medium Enterprises, Government of India. (2024). *Annual Report 2023-24*. https://msme.gov.in
+23. IndiaMART careers page. https://careers.indiamart.com
+24. Glassdoor. *IndiaMART interview experiences*. https://www.glassdoor.co.in
 @UNNUM APPENDIX
 ## Appendix I: Questionnaire
 **Title of study: An Analysis of the Recruitment and Selection Process at IndiaMART**
@@ -665,14 +461,5 @@ Dear Respondent, I am an MBA student of G.L. Bajaj Institute of Technology and M
 20. Which improvement is most needed in the process? ☐ Faster feedback after each round ☐ Transparent CTC & incentive discussion ☐ More realistic job preview ☐ Fewer selection rounds ☐ Stronger onboarding
 (SA = Strongly Agree, A = Agree, N = Neutral, D = Disagree, SD = Strongly Disagree)
 *Thank you for your valuable time and cooperation.*
-## Appendix II: Internship Learning and Outcomes
-During the internship in the Talent Acquisition team, the researcher was involved in the following activities:
-- Sourcing and screening resumes from job portals for sales and client servicing roles.
-- Conducting preliminary telephonic screening of candidates and recording their details.
-- Scheduling interviews between candidates and line managers, and following up on feedback.
-- Assisting in walk-in drives and document verification of selected candidates.
-- Observing induction sessions for new joiners.
-- Designing and administering the questionnaire for this study and analysing the results.
-The internship helped the researcher understand the practical challenges of high-volume hiring, the importance of coordination with line managers, the role of employer branding, and the use of HR technology. It also developed communication, coordination and analytical skills.
-## Appendix III: Plagiarism Report
+## Appendix II: Plagiarism Report
 [Attach the plagiarism report (similarity index up to 10%) duly checked and signed by the Faculty Guide and the Head of Department.]

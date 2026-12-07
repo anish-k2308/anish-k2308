@@ -9,7 +9,7 @@ const DIR = __dirname;
 const S = JSON.parse(fs.readFileSync(path.join(DIR, "survey.json")));
 const PAGES = process.argv[2] && fs.existsSync(process.argv[2]) ? JSON.parse(fs.readFileSync(process.argv[2])) : {};
 const F = "Times New Roman", W = 8505; // content width in DXA (A4 minus 35mm + 25mm margins)
-const DS = { line: 480 }, SS = { line: 276 };
+const DS = { line: 360 }; const IND = 709; let NOIND = false, SS = { line: 276 };
 
 // ---------- placeholders the student must fill ----------
 const P = {
@@ -32,7 +32,7 @@ function runs(text, o = {}) {
   return out;
 }
 const para = (t, o = {}) => new Paragraph({ children: runs(t, o.run || {}), alignment: o.align || AlignmentType.JUSTIFIED,
-  spacing: { ...(o.sp || DS), before: o.before || 0, after: o.after ?? 120 }, indent: o.indent, keepNext: o.keepNext, keepLines: o.keepLines });
+  spacing: { ...(o.sp || DS), before: o.before || 0, after: o.after ?? 120 }, indent: o.indent || (o.noIndent || NOIND ? undefined : { left: IND }), keepNext: o.keepNext, keepLines: o.keepLines });
 const center = (t, size = 24, o = {}) => new Paragraph({ alignment: AlignmentType.CENTER, spacing: { line: 276, before: o.before || 0, after: o.after ?? 120 },
   children: runs(t, { size, bold: o.bold, italics: o.italics, allCaps: o.caps, highlight: o.hl }) });
 const blank = (n = 1) => Array.from({ length: n }, () => new Paragraph({ children: [], spacing: { line: 276, after: 0 } }));
@@ -143,23 +143,23 @@ function parse(md) {
     if (l.startsWith("@CHAPTER ")) {
       const [n, t] = l.slice(9).split("|"); chap = +n; tCount = 0; fCount = 0; TOC.push([1, `CHAPTER ${n}: ${t}`, `CHAPTER ${n}`]);
       out.push(new Paragraph({ heading: HeadingLevel.HEADING_1, pageBreakBefore: true, alignment: AlignmentType.CENTER, spacing: { after: 360, line: 360 },
-        children: [new TextRun({ text: `CHAPTER ${n}`, font: F, bold: true, size: 32 }), new TextRun({ text: t, font: F, bold: true, size: 32, break: 1 })] }));
+        children: [new TextRun({ text: `CHAPTER – ${n}`, font: F, bold: true, size: 32 }), new TextRun({ text: t, font: F, bold: true, size: 32, break: 1 })] }));
     } else if (l.startsWith("@UNNUM ")) { // unnumbered chapter-level heading (Bibliography, Appendices)
       const t = l.slice(7); TOC.push([1, t, t]);
       out.push(new Paragraph({ heading: HeadingLevel.HEADING_1, pageBreakBefore: true, alignment: AlignmentType.CENTER, spacing: { after: 360 },
         children: [new TextRun({ text: t, font: F, bold: true, size: 28 })] }));
     } else if (l.startsWith("### ")) { const t = l.slice(4); TOC.push([3, t, t]);
-      out.push(new Paragraph({ heading: HeadingLevel.HEADING_3, keepNext: true, spacing: { before: 240, after: 120, line: 276 }, children: [new TextRun({ text: t, font: F, bold: true, size: 24 })] }));
+      const [num, ...rest] = t.split(" "); out.push(new Paragraph({ heading: HeadingLevel.HEADING_3, keepNext: true, spacing: { before: 240, after: 120, line: 276 }, indent: { left: IND, hanging: IND }, tabStops: [{ type: TabStopType.LEFT, position: IND }], children: [new TextRun({ text: num + "\t" + rest.join(" "), font: F, bold: true, size: 24 })] }));
     } else if (l.startsWith("## ")) { const t = l.slice(3); TOC.push([2, t, t]);
-      out.push(new Paragraph({ heading: HeadingLevel.HEADING_2, keepNext: true, spacing: { before: 360, after: 120, line: 276 }, children: [new TextRun({ text: t.toUpperCase(), font: F, bold: true, size: 24 })] }));
+      const isNum = /^\d/.test(t); const [num, ...rest] = t.split(" "); out.push(new Paragraph({ heading: HeadingLevel.HEADING_2, keepNext: true, spacing: { before: 360, after: 120, line: 276 }, indent: isNum ? { left: IND, hanging: IND } : undefined, tabStops: [{ type: TabStopType.LEFT, position: IND }], children: [new TextRun({ text: isNum ? num + "\t" + rest.join(" ").toUpperCase() : t.toUpperCase(), font: F, bold: true, size: 24 })] }));
     } else if (l.startsWith("#### ")) {
-      out.push(new Paragraph({ keepNext: true, spacing: { before: 200, after: 80, line: 276 }, children: runs(l.slice(5), { bold: true, italics: true }) }));
+      out.push(new Paragraph({ keepNext: true, indent: { left: IND }, spacing: { before: 200, after: 80, line: 276 }, children: runs(l.slice(5), { bold: true, italics: true }) }));
     } else if (l.startsWith("- ")) {
       out.push(new Paragraph({ numbering: { reference: "bul", level: 0 }, alignment: AlignmentType.JUSTIFIED, spacing: { line: 360, after: 60 }, children: runs(l.slice(2)) }));
     } else if (/^\d+\. /.test(l)) {
       const m = l.match(/^(\d+)\. (.*)$/);
-      out.push(new Paragraph({ alignment: AlignmentType.JUSTIFIED, spacing: { line: 360, after: 60 }, indent: { left: 567, hanging: 397 },
-        tabStops: [{ type: TabStopType.LEFT, position: 567 }], children: [new TextRun({ text: m[1] + ".\t", font: F }), ...runs(m[2])] }));
+      out.push(new Paragraph({ alignment: AlignmentType.JUSTIFIED, spacing: { line: 360, after: 60 }, indent: { left: IND + 567, hanging: 397 },
+        tabStops: [{ type: TabStopType.LEFT, position: IND + 567 }], children: [new TextRun({ text: m[1] + ".\t", font: F }), ...runs(m[2])] }));
     } else if (l.startsWith("TABLE:")) {
       const spec = l.slice(6).split("||"); const cap = spec[0].trim(); const opts = spec[1] ? JSON.parse(spec[1]) : {};
       const rows = []; i++;
@@ -182,108 +182,107 @@ function parse(md) {
   return out;
 }
 
-// ---------- front matter ----------
+// ---------- front matter (styled after the reference report) ----------
+const hl = { highlight: "yellow" };
+const logo = (txt, align = AlignmentType.CENTER) => new Paragraph({ alignment: align, spacing: { after: 200 },
+  children: [new TextRun({ text: txt, font: F, italics: true, size: 20, highlight: "yellow" })] });
 function cover() {
   return [
-    ...blank(1),
-    center("G.L. BAJAJ INSTITUTE OF TECHNOLOGY AND MANAGEMENT", 32, { bold: true, after: 60 }),
-    center("GREATER NOIDA", 24, { bold: true, after: 400 }),
-    center("[Place college logo here — 30 mm diameter]", 20, { italics: true, after: 400, hl: "yellow" }),
-    center("SUMMER INTERNSHIP PROJECT REPORT", 28, { bold: true, after: 120 }),
-    center("ON", 24, { bold: true, after: 120 }),
-    center(`“${P.title}”`, 32, { bold: true, after: 400 }),
-    center("TOWARDS THE PARTIAL FULFILMENT FOR THE AWARD OF THE DEGREE OF", 28, { italics: true, after: 160 }),
-    center("MASTER OF BUSINESS ADMINISTRATION (MBA)", 32, { bold: true, after: 60 }),
-    center("(Dr. A.P.J. Abdul Kalam Technical University, Lucknow, Uttar Pradesh)", 24, { after: 360 }),
-    center("[Place AKTU logo here — 30 mm diameter]", 20, { italics: true, after: 360, hl: "yellow" }),
-    center("by", 28, { bold: true, after: 120 }),
-    center(P.name, 32, { bold: true, after: 60, hl: "yellow" }),
-    center(`(${P.roll})`, 24, { bold: true, after: 60, hl: "yellow" }),
-    center(P.session, 24, { bold: true, after: 360 }),
-    center("Under the Supervision of", 24, { bold: true, after: 60 }),
-    center(P.guide, 28, { bold: true, after: 60, hl: "yellow" }),
-    center("Faculty, Department of Management Studies, G.L. Bajaj Institute of Technology and Management, Greater Noida", 22, { after: 0 }),
+    logo("[College logo]"),
+    center("G.L. BAJAJ INSTITUTE OF TECHNOLOGY AND MANAGEMENT", 26, { bold: true, after: 360 }),
+    center("SUMMER INTERNSHIP PROJECT REPORT", 26, { bold: true, after: 240 }),
+    center("On", 24, { after: 240 }),
+    center(P.title, 28, { bold: true, after: 360 }),
+    center("TOWARDS THE PARTIAL FULFILLMENT FOR THE AWARD OF DEGREE OF", 22, { bold: true, italics: true, after: 120 }),
+    center("MASTER OF BUSINESS ADMINISTRATION (MBA)", 28, { bold: true, after: 60 }),
+    center("(DR. APJ ABDUL KALAM TECHNICAL UNIVERSITY, Lucknow, Uttar Pradesh)", 20, { bold: true, italics: true, after: 360 }),
+    logo("[AKTU logo]"),
+    center("By", 24, { after: 200 }),
+    center(P.name, 28, { bold: true, after: 120, hl: "yellow" }),
+    center(`(${P.roll})`, 24, { bold: true, after: 120, hl: "yellow" }),
+    center(P.session, 24, { bold: true, after: 240 }),
+    center("Under the Supervision of", 24, { after: 120 }),
+    center(P.guide, 24, { bold: true, hl: "yellow" }),
   ];
 }
-const hl = { highlight: "yellow" };
+const field = (label, val) => new Paragraph({ spacing: { line: 360 }, tabStops: [{ type: TabStopType.LEFT, position: 2200 }],
+  children: [new TextRun({ text: label + "\t: ", font: F }), new TextRun({ text: val, font: F, bold: true, ...hl })] });
 function declaration() {
   return [
     center("DECLARATION", 28, { bold: true, after: 480 }),
-    para(`I hereby declare that the work presented in this report entitled “${P.title}”, was carried out by me during my summer internship at IndiaMART InterMESH Limited. I have not submitted the matter embodied in this report for the award of any other degree or diploma from any other University or Institute. I have given due credit to the original authors/sources for all the words, ideas, diagrams, graphics, computer programs, experiments, and results that are not my original contribution. I have used quotation marks to identify verbatim sentences and given credit to the original authors/sources.`),
-    para("I affirm that no portion of my work is plagiarized, and the experiments and results reported in the report are not manipulated. In the event of a complaint of plagiarism and the manipulation of the experiments and results, I shall be fully responsible and answerable."),
-    ...blank(2),
-    new Paragraph({ spacing: DS, children: [new TextRun({ text: "Name\t\t: ", font: F }), new TextRun({ text: P.name, font: F, ...hl })] }),
-    new Paragraph({ spacing: DS, children: [new TextRun({ text: "Roll No.\t\t: ", font: F }), new TextRun({ text: P.roll, font: F, ...hl })] }),
-    new Paragraph({ spacing: DS, children: [new TextRun({ text: "Specialization\t: ", font: F }), new TextRun({ text: P.spec, font: F, ...hl })] }),
-    ...blank(3), para("(Candidate Signature)", { align: AlignmentType.LEFT }),
+    para(`I hereby declare that the internship report entitled “${P.titleCase}” is an original work carried out by me during my internship period at IndiaMART InterMESH Limited. This report has been prepared in partial fulfilment of the academic requirements of my course and has not been submitted to any other University or Institute for the award of any degree or diploma.`, { noIndent: true }),
+    para("I affirm that the information, data, and analysis presented in this report are based on the knowledge and experience gained during my internship at IndiaMART InterMESH Limited. Wherever information has been obtained from secondary sources, due acknowledgment has been given. All the facts, figures, and interpretations are true to the best of my knowledge and have not been manipulated.", { noIndent: true }),
+    para("I further declare that this report is free from plagiarism. In case of any discrepancy or issue regarding the originality of the work, I shall be solely responsible and answerable.", { noIndent: true }),
+    ...blank(2), field("Name", P.name), field("Roll No.", P.roll), field("Specialization", P.spec),
+    ...blank(4), new Paragraph({ children: [new TextRun({ text: "(Candidate Signature)", font: F, bold: true })] }),
   ];
 }
 function certificate() {
+  const it = (t, b) => new TextRun({ text: t, font: F, italics: true, bold: b, size: 26 });
+  const sig = (t, b) => new Paragraph({ indent: { left: 4300 }, spacing: { line: 300 }, children: [new TextRun({ text: t, font: F, bold: b })] });
   return [
-    center("G. L. BAJAJ", 28, { bold: true, after: 0 }), center("INSTITUTE OF TECHNOLOGY & MANAGEMENT", 28, { bold: true, after: 480 }),
+    logo("[College logo]", AlignmentType.LEFT),
+    new Paragraph({ indent: { left: 1700 }, spacing: { after: 0 }, children: [new TextRun({ text: "G.L. BAJAJ", font: F, bold: true, size: 32 })] }),
+    new Paragraph({ indent: { left: 1700 }, spacing: { after: 480 }, children: [new TextRun({ text: "INSTITUTE OF TECHNOLOGY & MANAGEMENT", font: F, bold: true, italics: true, size: 24 })] }),
     center("CERTIFICATE", 28, { bold: true, after: 480 }),
-    new Paragraph({ alignment: AlignmentType.JUSTIFIED, spacing: DS, children: [
-      new TextRun({ text: "This is to certify that ", font: F }), new TextRun({ text: P.name, font: F, bold: true, ...hl }),
-      new TextRun({ text: ", Roll No. ", font: F }), new TextRun({ text: P.roll, font: F, bold: true, ...hl }),
-      new TextRun({ text: ` has undertaken this project titled “${P.title}” for the partial fulfilment of the award of Master of Business Administration degree from Dr. A P J Abdul Kalam Technical University, Lucknow (U. P.).`, font: F })] }),
-    para("I wish him/her all the best for his/her bright future ahead."),
-    ...blank(4),
-    new Paragraph({ tabStops: [{ type: TabStopType.LEFT, position: 4800 }], spacing: { line: 300 }, children: [new TextRun({ text: "Date:\tProject Supervisor", font: F, bold: true })] }),
-    new Paragraph({ tabStops: [{ type: TabStopType.LEFT, position: 4800 }], spacing: { line: 300 }, children: [new TextRun({ text: "\t", font: F }), new TextRun({ text: P.guide, font: F, ...hl })] }),
-    new Paragraph({ tabStops: [{ type: TabStopType.LEFT, position: 4800 }], spacing: { line: 300 }, children: [new TextRun({ text: "\tDepartment of Management Studies", font: F })] }),
-    ...blank(3),
-    new Paragraph({ tabStops: [{ type: TabStopType.LEFT, position: 4800 }], spacing: { line: 300 }, children: [new TextRun({ text: "\tHead of Department", font: F, bold: true })] }),
-    new Paragraph({ tabStops: [{ type: TabStopType.LEFT, position: 4800 }], spacing: { line: 300 }, children: [new TextRun({ text: "\tDepartment of Management Studies", font: F })] }),
+    new Paragraph({ alignment: AlignmentType.CENTER, spacing: { line: 480 }, children: [
+      it("This is to certify that "), new TextRun({ text: `${P.name} (Roll No: ${P.roll})`, font: F, italics: true, bold: true, size: 26, ...hl }),
+      it(" has undertaken this project titled “"), it(P.title, true), it("” for the partial fulfilment of the award of "), it("Master of Business Administration", true),
+      it(" degree from Dr. A P J Abdul Kalam Technical University, Lucknow (U. P.).")] }),
+    new Paragraph({ spacing: { before: 240 }, children: [it("I wish him/her all the best for his/her bright future ahead.")] }),
+    ...blank(1), new Paragraph({ children: [new TextRun({ text: "Date:", font: F, bold: true })] }),
+    ...blank(3), sig("Project Supervisor", true), sig("Department of Management Studies", true),
+    ...blank(4), sig("Dean of Department", true), sig("Department of Management Studies", true),
   ];
 }
 function companyCert() {
   return [
     center("COMPANY CERTIFICATE", 28, { bold: true, after: 480 }),
     center("[Attach the original internship completion certificate issued by IndiaMART InterMESH Limited on this page]", 24, { italics: true, hl: "yellow", after: 240 }),
-    center("(Signed by the reporting officer / HR of the organization)", 22, { italics: true }),
   ];
 }
 function acknowledgement() {
+  const p = (parts) => new Paragraph({ alignment: AlignmentType.JUSTIFIED, spacing: { line: 360, after: 200 },
+    children: parts.map(x => typeof x === "string" ? new TextRun({ text: x, font: F }) : new TextRun({ text: x.t, font: F, bold: true, ...hl })) });
   return [
-    center("ACKNOWLEDGEMENTS", 28, { bold: true, after: 360 }),
-    para("The summer internship opportunity I had with IndiaMART InterMESH Limited was a great chance for learning and professional development. I consider myself fortunate to have worked alongside the Talent Acquisition team of India’s largest online B2B marketplace and to have met many professionals who guided me throughout the internship period."),
-    new Paragraph({ alignment: AlignmentType.JUSTIFIED, spacing: { ...DS, after: 120 }, children: [
-      new TextRun({ text: "I express my deepest gratitude to ", font: F }), new TextRun({ text: P.mentor, font: F, ...hl }),
-      new TextRun({ text: " at IndiaMART, who, in spite of a demanding schedule, took time to explain the hiring process, allowed me to observe interviews and drives, and guided me in collecting data for this project.", font: F })] }),
-    new Paragraph({ alignment: AlignmentType.JUSTIFIED, spacing: { ...DS, after: 120 }, children: [
-      new TextRun({ text: "I am sincerely thankful to my faculty guide ", font: F }), new TextRun({ text: P.guide, font: F, ...hl }),
-      new TextRun({ text: " for valuable advice, constant encouragement and constructive feedback at every stage of this project. I also express my gratitude to ", font: F }),
-      new TextRun({ text: P.hod, font: F, ...hl }), new TextRun({ text: ", Head of the Department of Management Studies, for the support extended throughout the course.", font: F })] }),
-    para("Finally, I thank all the employees of IndiaMART who spared their time to respond to the questionnaire, and my family and friends for their unconditional support."),
-    ...blank(2),
-    new Paragraph({ alignment: AlignmentType.RIGHT, children: [new TextRun({ text: P.name, font: F, bold: true, ...hl })] }),
+    center("ACKNOWLEDGEMENT", 28, { bold: true, after: 480 }),
+    p(["I would like to thank G.L. Bajaj Institute of Technology and Management for introducing Summer Internship as a part of the curriculum. This has enabled the students to gain hands-on training in the field of their interest and also know about the company they have worked for."]),
+    p(["I would like to express my sincere thanks to my faculty guide ", { t: P.guide }, " for giving me encouragement, enthusiasm and invaluable assistance in preparing the project."]),
+    p(["I would also like to extend my sincere thanks to my industry guide ", { t: P.mentor }, " at IndiaMART InterMESH Limited for helping me gain an experience full of knowledge and valuable insights into recruitment and selection in the industry."]),
+    p(["Last but not the least, I would like to express my sincere thanks to all the employees of IndiaMART who responded to my questionnaire and to all the other members who helped me in preparing this report and provided valuable insights related to the company."]),
+    p(["I am using this opportunity to express my gratitude to ", { t: P.hod }, " (Head of Department) who supported me throughout the course and constantly reviewed my work and provided guidance for this MBA project."]),
+    ...blank(2), new Paragraph({ children: [new TextRun({ text: P.name, font: F, bold: true, ...hl })] }),
   ];
 }
-function tocLine(text, page, level, bold) {
-  return new Paragraph({ spacing: { line: 360, after: 0 }, indent: { left: (level - 1) * 400, right: 600 },
-    tabStops: [{ type: TabStopType.RIGHT, position: W, leader: "dot" }],
-    children: [new TextRun({ text, font: F, bold, size: 24 }), new TextRun({ text: "\t" + (page ?? ""), font: F, bold, size: 24 })] });
-}
 function tocPage() {
-  const out = [center("TABLE OF CONTENTS", 28, { bold: true, after: 240 }),
-    new Paragraph({ tabStops: [{ type: TabStopType.RIGHT, position: W }], spacing: { after: 120 }, children: [new TextRun({ text: "PARTICULARS\tPAGE NO.", font: F, bold: true })] })];
-  TOC.forEach(([lvl, text, key]) => { if (lvl <= 2) out.push(tocLine(text, PAGES["toc:" + key], lvl, lvl === 1)); });
-  return out;
-}
-function listPage(title, list, kind) {
-  return [center(title, 28, { bold: true, after: 240 }),
-    table([["No.", "Title", "Page No."], ...list.map(([id, cap]) => [id.replace(/^(Table|Figure) /, ""), cap, PAGES[kind + ":" + id] ?? ""])],
-      [1100, 6305, 1100], { size: 22, centerFirst: true })];
+  const chapters = []; let cur = null;
+  TOC.forEach(([lvl, text, key]) => {
+    if (lvl === 1) { cur = { title: text.replace(/^CHAPTER \d+: /, ""), key, subs: [] }; chapters.push(cur); }
+    else if (lvl === 2 && cur && /^\d/.test(text)) cur.subs.push(text);
+  });
+  const titleCase = t => t.toLowerCase().replace(/(^|[\s&(])\w/g, c => c.toUpperCase()).replace(/ And /g, " and ");
+  const ws = [900, 6105, 1500];
+  const cell = (paras, w, al) => new TableCell({ borders, width: { size: w, type: WidthType.DXA }, verticalAlign: VerticalAlign.CENTER,
+    margins: { top: 80, bottom: 80, left: 120, right: 120 }, children: paras.map(([t, b]) => new Paragraph({ alignment: al || AlignmentType.LEFT, spacing: { line: 276, after: 40 }, children: [new TextRun({ text: t, font: F, bold: b, size: 24 })] })) });
+  const head = new TableRow({ tableHeader: true, children: [cell([["S. No.", true]], ws[0], AlignmentType.CENTER), cell([["Topics", true]], ws[1], AlignmentType.CENTER), cell([["Page No.", true]], ws[2], AlignmentType.CENTER)] });
+  const rows = chapters.map((c, i) => new TableRow({ cantSplit: true, children: [
+    cell([[`${i + 1}.`, true]], ws[0], AlignmentType.CENTER),
+    cell([[titleCase(c.title), true], ...c.subs.map(t => ["      " + t, false])], ws[1]),
+    cell([[PAGES["range:" + c.key] ?? "", true]], ws[2], AlignmentType.CENTER)] }));
+  return [center("TABLE OF CONTENTS", 28, { bold: true, after: 360 }),
+    new Table({ width: { size: W, type: WidthType.DXA }, columnWidths: ws, alignment: AlignmentType.CENTER, rows: [head, ...rows] })];
 }
 
 // ---------- assemble ----------
 const md = fs.readdirSync(path.join(DIR, "content")).filter(f => f.endsWith(".md")).sort()
   .map(f => fs.readFileSync(path.join(DIR, "content", f), "utf8")).join("\n");
-const execSummary = parse(fs.readFileSync(path.join(DIR, "front", "executive_summary.md"), "utf8"));
+NOIND = true; const execSummary = parse(fs.readFileSync(path.join(DIR, "front", "executive_summary.md"), "utf8")); NOIND = false;
 const body = parse(md);
-const pageProps = { size: { width: 11906, height: 16838 }, margin: { top: 1417, bottom: 1417, left: 1984, right: 1417, footer: 850 } };
-const footer = (fmt) => ({ default: new Footer({ children: [new Paragraph({ alignment: AlignmentType.CENTER,
-  children: [new TextRun({ children: [PageNumber.CURRENT], font: F, size: 24 })] })] }) });
+const pb_ = { style: BorderStyle.SINGLE, size: 12, color: "000000", space: 20 };
+const pageProps = { size: { width: 11906, height: 16838 }, margin: { top: 1417, bottom: 1417, left: 1984, right: 1417, footer: 850 },
+  borders: { pageBorders: { display: "allPages", offsetFrom: "text", zOrder: "front" }, pageBorderTop: pb_, pageBorderBottom: pb_, pageBorderLeft: pb_, pageBorderRight: pb_ } };
+const footer = () => ({ default: new Footer({ children: [new Paragraph({ alignment: AlignmentType.LEFT,
+  children: [new TextRun({ text: "|  ", font: F, bold: true, size: 28, color: "2E75B6" }), new TextRun({ children: [PageNumber.CURRENT], font: F, size: 20 })] })] }) });
 
 const doc = new Document({
   creator: "Student", title: P.titleCase,
@@ -293,14 +292,11 @@ const doc = new Document({
       { id: "Heading2", name: "Heading 2", basedOn: "Normal", next: "Normal", quickFormat: true, run: { font: F, size: 24, bold: true }, paragraph: { spacing: { before: 360, after: 120 }, keepNext: true, outlineLevel: 1 } },
       { id: "Heading3", name: "Heading 3", basedOn: "Normal", next: "Normal", quickFormat: true, run: { font: F, size: 24, bold: true }, paragraph: { spacing: { before: 240, after: 120 }, keepNext: true, outlineLevel: 2 } },
     ] },
-  numbering: { config: [{ reference: "bul", levels: [{ level: 0, format: LevelFormat.BULLET, text: "•", alignment: AlignmentType.LEFT, style: { paragraph: { indent: { left: 720, hanging: 360 } } } }] }] },
+  numbering: { config: [{ reference: "bul", levels: [{ level: 0, format: LevelFormat.BULLET, text: "•", alignment: AlignmentType.LEFT, style: { paragraph: { indent: { left: 709 + 567, hanging: 360 } } } }] }] },
   sections: [
-    { properties: { page: pageProps }, children: cover() },
-    { properties: { page: { ...pageProps, pageNumbers: { start: 2, formatType: NumberFormat.LOWER_ROMAN } } }, footers: footer(),
-      children: [...declaration(), pb(), ...certificate(), pb(), ...companyCert(), pb(), ...acknowledgement(), pb(),
-        center("EXECUTIVE SUMMARY", 28, { bold: true, after: 360 }), ...execSummary, pb(),
-        ...tocPage(), pb(), ...listPage("LIST OF TABLES", LOT, "lot"), pb(), ...listPage("LIST OF FIGURES", LOF, "lof")] },
-    { properties: { page: { ...pageProps, pageNumbers: { start: 1, formatType: NumberFormat.DECIMAL } } }, footers: footer(), children: body },
+    { properties: { page: { ...pageProps, pageNumbers: { start: 1, formatType: NumberFormat.DECIMAL } } }, footers: footer(),
+      children: [...cover(), pb(), ...declaration(), pb(), ...certificate(), pb(), ...companyCert(), pb(), ...acknowledgement(), pb(),
+        ...tocPage(), pb(), center("EXECUTIVE SUMMARY", 28, { bold: true, after: 360 }), ...execSummary, ...body] },
   ],
 });
 fs.writeFileSync(path.join(DIR, "index.json"), JSON.stringify({ toc: TOC, lot: LOT, lof: LOF }, null, 1));

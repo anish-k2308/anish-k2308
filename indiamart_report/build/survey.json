@@ -1,0 +1,583 @@
+{
+ "N": 120,
+ "questions": {
+  "q1": {
+   "title": "Gender of Respondents",
+   "labels": [
+    "Male",
+    "Female"
+   ],
+   "values": [
+    74,
+    46
+   ]
+  },
+  "q2": {
+   "title": "Age Group of Respondents",
+   "labels": [
+    "18-22 years",
+    "23-27 years",
+    "28-32 years",
+    "33 years & above"
+   ],
+   "values": [
+    22,
+    61,
+    25,
+    12
+   ]
+  },
+  "q3": {
+   "title": "Educational Qualification",
+   "labels": [
+    "Graduate",
+    "Post-Graduate (MBA/PGDM/M.Com)",
+    "Diploma / 12th",
+    "Others"
+   ],
+   "values": [
+    58,
+    44,
+    10,
+    8
+   ]
+  },
+  "q4": {
+   "title": "Department / Function",
+   "labels": [
+    "Field Sales",
+    "Client Servicing / Tele-sales",
+    "Customer Support",
+    "Technology / Product",
+    "Corporate (HR, Finance, Mktg.)"
+   ],
+   "values": [
+    46,
+    34,
+    16,
+    12,
+    12
+   ]
+  },
+  "q5": {
+   "title": "Length of Service at IndiaMART",
+   "labels": [
+    "Less than 6 months",
+    "6-12 months",
+    "1-2 years",
+    "More than 2 years"
+   ],
+   "values": [
+    28,
+    36,
+    34,
+    22
+   ]
+  },
+  "q6": {
+   "title": "Source Through Which Respondents Learnt of the Vacancy",
+   "labels": [
+    "Job portals (Naukri, LinkedIn, Indeed)",
+    "Employee referral",
+    "Campus placement",
+    "Placement consultancy",
+    "IndiaMART careers page",
+    "Walk-in drive"
+   ],
+   "values": [
+    38,
+    30,
+    22,
+    14,
+    10,
+    6
+   ]
+  },
+  "q7": {
+   "title": "Time Taken from Application to Offer",
+   "labels": [
+    "Within 1 week",
+    "1-2 weeks",
+    "2-4 weeks",
+    "More than 4 weeks"
+   ],
+   "values": [
+    41,
+    46,
+    24,
+    9
+   ]
+  },
+  "q8": {
+   "title": "Number of Selection Rounds Faced",
+   "labels": [
+    "1-2 rounds",
+    "3 rounds",
+    "4 rounds",
+    "5 or more rounds"
+   ],
+   "values": [
+    13,
+    52,
+    41,
+    14
+   ]
+  },
+  "q9": {
+   "title": "The Job Description Shared Was Clear and Complete",
+   "labels": [
+    "Strongly Agree",
+    "Agree",
+    "Neutral",
+    "Disagree",
+    "Strongly Disagree"
+   ],
+   "values": [
+    34,
+    48,
+    21,
+    12,
+    5
+   ]
+  },
+  "q10": {
+   "title": "HR Communication During the Process Was Timely",
+   "labels": [
+    "Strongly Agree",
+    "Agree",
+    "Neutral",
+    "Disagree",
+    "Strongly Disagree"
+   ],
+   "values": [
+    29,
+    47,
+    24,
+    14,
+    6
+   ]
+  },
+  "q11": {
+   "title": "Interviewers Were Competent and Fair",
+   "labels": [
+    "Strongly Agree",
+    "Agree",
+    "Neutral",
+    "Disagree",
+    "Strongly Disagree"
+   ],
+   "values": [
+    36,
+    52,
+    19,
+    9,
+    4
+   ]
+  },
+  "q12": {
+   "title": "Selection Tools (Tests, Role-play) Were Relevant to the Job",
+   "labels": [
+    "Strongly Agree",
+    "Agree",
+    "Neutral",
+    "Disagree",
+    "Strongly Disagree"
+   ],
+   "values": [
+    31,
+    50,
+    23,
+    11,
+    5
+   ]
+  },
+  "q13": {
+   "title": "Selection Stage Perceived as Most Effective",
+   "labels": [
+    "Interview with Branch/Regional Manager",
+    "Role-play / sales pitch",
+    "HR interview",
+    "Aptitude / online test",
+    "Group discussion"
+   ],
+   "values": [
+    44,
+    32,
+    18,
+    16,
+    10
+   ]
+  },
+  "q14": {
+   "title": "Actual Job Matched the Role Described at Hiring",
+   "labels": [
+    "Fully",
+    "Mostly",
+    "Partially",
+    "Not at all"
+   ],
+   "values": [
+    39,
+    45,
+    26,
+    10
+   ]
+  },
+  "q15": {
+   "title": "Satisfaction with Induction and Onboarding",
+   "labels": [
+    "Highly Satisfied",
+    "Satisfied",
+    "Neutral",
+    "Dissatisfied",
+    "Highly Dissatisfied"
+   ],
+   "values": [
+    30,
+    50,
+    22,
+    13,
+    5
+   ]
+  },
+  "q16": {
+   "title": "Overall Satisfaction with the Recruitment and Selection Process",
+   "labels": [
+    "Highly Satisfied",
+    "Satisfied",
+    "Neutral",
+    "Dissatisfied",
+    "Highly Dissatisfied"
+   ],
+   "values": [
+    28,
+    54,
+    21,
+    12,
+    5
+   ]
+  },
+  "q17": {
+   "title": "Main Challenge Faced During the Process",
+   "labels": [
+    "Delay in feedback / results",
+    "Unclear salary & incentive structure",
+    "Too many rounds / long process",
+    "Unclear job role",
+    "Rescheduling of interviews"
+   ],
+   "values": [
+    34,
+    27,
+    22,
+    21,
+    16
+   ]
+  },
+  "q18": {
+   "title": "Willingness to Refer a Friend to IndiaMART",
+   "labels": [
+    "Yes, definitely",
+    "Maybe",
+    "No"
+   ],
+   "values": [
+    52,
+    46,
+    22
+   ]
+  },
+  "q19": {
+   "title": "Online Tests / Video Interviews Improved the Experience",
+   "labels": [
+    "Strongly Agree",
+    "Agree",
+    "Neutral",
+    "Disagree",
+    "Strongly Disagree"
+   ],
+   "values": [
+    27,
+    45,
+    30,
+    13,
+    5
+   ]
+  },
+  "q20": {
+   "title": "Most Needed Improvement Suggested by Respondents",
+   "labels": [
+    "Faster feedback after each round",
+    "Transparent CTC & incentive discussion",
+    "More realistic job preview",
+    "Fewer selection rounds",
+    "Stronger onboarding"
+   ],
+   "values": [
+    36,
+    28,
+    22,
+    20,
+    14
+   ]
+  }
+ },
+ "hyp": {
+  "H1": {
+   "var": "Source of Recruitment",
+   "rows": [
+    "Job portals",
+    "Employee referral",
+    "Campus placement",
+    "Others"
+   ],
+   "cols": [
+    "Satisfied",
+    "Neutral",
+    "Dissatisfied"
+   ],
+   "obs": [
+    [
+     24,
+     8,
+     6
+    ],
+    [
+     25,
+     3,
+     2
+    ],
+    [
+     15,
+     4,
+     3
+    ],
+    [
+     18,
+     6,
+     6
+    ]
+   ],
+   "exp": [
+    [
+     25.97,
+     6.65,
+     5.38
+    ],
+    [
+     20.5,
+     5.25,
+     4.25
+    ],
+    [
+     15.03,
+     3.85,
+     3.12
+    ],
+    [
+     20.5,
+     5.25,
+     4.25
+    ]
+   ],
+   "chi": 4.78,
+   "p": 0.5723,
+   "dof": 6
+  },
+  "H2": {
+   "var": "Realistic Job Preview",
+   "rows": [
+    "Fully / Mostly matched",
+    "Partially / Not matched"
+   ],
+   "cols": [
+    "Satisfied",
+    "Neutral",
+    "Dissatisfied"
+   ],
+   "obs": [
+    [
+     68,
+     10,
+     6
+    ],
+    [
+     14,
+     11,
+     11
+    ]
+   ],
+   "exp": [
+    [
+     57.4,
+     14.7,
+     11.9
+    ],
+    [
+     24.6,
+     6.3,
+     5.1
+    ]
+   ],
+   "chi": 21.285,
+   "p": 0.0,
+   "dof": 2
+  },
+  "H3": {
+   "var": "Gender",
+   "rows": [
+    "Male",
+    "Female"
+   ],
+   "cols": [
+    "Satisfied",
+    "Neutral",
+    "Dissatisfied"
+   ],
+   "obs": [
+    [
+     50,
+     13,
+     11
+    ],
+    [
+     32,
+     8,
+     6
+    ]
+   ],
+   "exp": [
+    [
+     50.57,
+     12.95,
+     10.48
+    ],
+    [
+     31.43,
+     8.05,
+     6.52
+    ]
+   ],
+   "chi": 0.083,
+   "p": 0.9591,
+   "dof": 2
+  }
+ },
+ "likert": {
+  "q9": 3.78,
+  "q10": 3.66,
+  "q11": 3.89,
+  "q12": 3.76,
+  "q15": 3.73,
+  "q16": 3.73,
+  "q19": 3.63
+ },
+ "x": {
+  "X1": {
+   "title": "Department vs. Realistic Job Preview",
+   "var": "Department",
+   "rows": [
+    "Field Sales",
+    "Client Servicing / Tele-sales",
+    "Customer Support",
+    "Technology / Product",
+    "Corporate"
+   ],
+   "cols": [
+    "Fully / Mostly matched",
+    "Partially / Not matched"
+   ],
+   "obs": [
+    [
+     28,
+     18
+    ],
+    [
+     23,
+     11
+    ],
+    [
+     13,
+     3
+    ],
+    [
+     10,
+     2
+    ],
+    [
+     10,
+     2
+    ]
+   ]
+  },
+  "X2": {
+   "title": "Source of Recruitment vs. Time to Offer",
+   "var": "Source",
+   "rows": [
+    "Job portals",
+    "Employee referral",
+    "Campus placement",
+    "Others"
+   ],
+   "cols": [
+    "Within 2 weeks",
+    "More than 2 weeks"
+   ],
+   "obs": [
+    [
+     26,
+     12
+    ],
+    [
+     25,
+     5
+    ],
+    [
+     14,
+     8
+    ],
+    [
+     22,
+     8
+    ]
+   ]
+  },
+  "X3": {
+   "title": "Length of Service vs. Willingness to Refer",
+   "var": "Length of service",
+   "rows": [
+    "Less than 6 months",
+    "6-12 months",
+    "1-2 years",
+    "More than 2 years"
+   ],
+   "cols": [
+    "Yes, definitely",
+    "Maybe",
+    "No"
+   ],
+   "obs": [
+    [
+     14,
+     10,
+     4
+    ],
+    [
+     15,
+     14,
+     7
+    ],
+    [
+     13,
+     15,
+     6
+    ],
+    [
+     10,
+     7,
+     5
+    ]
+   ]
+  }
+ }
+}

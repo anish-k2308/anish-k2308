@@ -1,0 +1,757 @@
+{
+ "toc": [
+  [
+   1,
+   "CHAPTER 1: INTRODUCTION",
+   "CHAPTER 1"
+  ],
+  [
+   2,
+   "1.1 Industry Overview",
+   "1.1 Industry Overview"
+  ],
+  [
+   3,
+   "1.1.1 Historical Industry Trend",
+   "1.1.1 Historical Industry Trend"
+  ],
+  [
+   3,
+   "1.1.2 Current Industry Trends",
+   "1.1.2 Current Industry Trends"
+  ],
+  [
+   3,
+   "1.1.3 Economic State of the Industry",
+   "1.1.3 Economic State of the Industry"
+  ],
+  [
+   3,
+   "1.1.4 Competitiveness of the Industry",
+   "1.1.4 Competitiveness of the Industry"
+  ],
+  [
+   2,
+   "1.2 Introduction to the Company",
+   "1.2 Introduction to the Company"
+  ],
+  [
+   3,
+   "1.2.1 Company Origin and Foundation",
+   "1.2.1 Company Origin and Foundation"
+  ],
+  [
+   3,
+   "1.2.2 Mission",
+   "1.2.2 Mission"
+  ],
+  [
+   3,
+   "1.2.3 Vision",
+   "1.2.3 Vision"
+  ],
+  [
+   3,
+   "1.2.4 Company Objectives",
+   "1.2.4 Company Objectives"
+  ],
+  [
+   3,
+   "1.2.5 Company Products and Services",
+   "1.2.5 Company Products and Services"
+  ],
+  [
+   3,
+   "1.2.6 Financial Performance",
+   "1.2.6 Financial Performance"
+  ],
+  [
+   3,
+   "1.2.7 Organisational Structure",
+   "1.2.7 Organisational Structure"
+  ],
+  [
+   3,
+   "1.2.8 Human Resource Department at IndiaMART",
+   "1.2.8 Human Resource Department at IndiaMART"
+  ],
+  [
+   3,
+   "1.2.9 SWOT Analysis of IndiaMART",
+   "1.2.9 SWOT Analysis of IndiaMART"
+  ],
+  [
+   3,
+   "1.2.10 Problems Faced by the Organisation",
+   "1.2.10 Problems Faced by the Organisation"
+  ],
+  [
+   3,
+   "1.2.11 Key Job Roles Recruited at IndiaMART",
+   "1.2.11 Key Job Roles Recruited at IndiaMART"
+  ],
+  [
+   3,
+   "1.2.12 HR Policies Relevant to Recruitment",
+   "1.2.12 HR Policies Relevant to Recruitment"
+  ],
+  [
+   2,
+   "1.3 Introduction to the Study: Recruitment and Selection",
+   "1.3 Introduction to the Study: Recruitment and Selection"
+  ],
+  [
+   3,
+   "1.3.1 Meaning of Recruitment",
+   "1.3.1 Meaning of Recruitment"
+  ],
+  [
+   3,
+   "1.3.2 Meaning of Selection",
+   "1.3.2 Meaning of Selection"
+  ],
+  [
+   3,
+   "1.3.3 Importance of Recruitment and Selection",
+   "1.3.3 Importance of Recruitment and Selection"
+  ],
+  [
+   3,
+   "1.3.4 Sources of Recruitment",
+   "1.3.4 Sources of Recruitment"
+  ],
+  [
+   3,
+   "1.3.5 Steps in the Selection Process",
+   "1.3.5 Steps in the Selection Process"
+  ],
+  [
+   3,
+   "1.3.6 Recruitment and Selection Process at IndiaMART",
+   "1.3.6 Recruitment and Selection Process at IndiaMART"
+  ],
+  [
+   3,
+   "1.3.7 Types of Selection Tests",
+   "1.3.7 Types of Selection Tests"
+  ],
+  [
+   3,
+   "1.3.8 Types of Interviews",
+   "1.3.8 Types of Interviews"
+  ],
+  [
+   3,
+   "1.3.9 Factors Affecting Recruitment and Selection",
+   "1.3.9 Factors Affecting Recruitment and Selection"
+  ],
+  [
+   3,
+   "1.3.10 Measuring Recruitment Effectiveness",
+   "1.3.10 Measuring Recruitment Effectiveness"
+  ],
+  [
+   3,
+   "1.3.11 E-Recruitment and Artificial Intelligence in Hiring",
+   "1.3.11 E-Recruitment and Artificial Intelligence in Hiring"
+  ],
+  [
+   3,
+   "1.3.12 Theories Related to Recruitment and Selection",
+   "1.3.12 Theories Related to Recruitment and Selection"
+  ],
+  [
+   3,
+   "1.3.13 Importance of the Study",
+   "1.3.13 Importance of the Study"
+  ],
+  [
+   1,
+   "CHAPTER 2: LITERATURE REVIEW",
+   "CHAPTER 2"
+  ],
+  [
+   2,
+   "2.1 Introduction",
+   "2.1 Introduction"
+  ],
+  [
+   2,
+   "2.2 Review of Past Studies",
+   "2.2 Review of Past Studies"
+  ],
+  [
+   2,
+   "2.3 Summary of Literature in Tabular Form",
+   "2.3 Summary of Literature in Tabular Form"
+  ],
+  [
+   2,
+   "2.4 Research Gap",
+   "2.4 Research Gap"
+  ],
+  [
+   2,
+   "2.5 Conceptual Framework of the Study",
+   "2.5 Conceptual Framework of the Study"
+  ],
+  [
+   1,
+   "CHAPTER 3: RESEARCH METHODOLOGY",
+   "CHAPTER 3"
+  ],
+  [
+   2,
+   "3.1 Define Research Problem",
+   "3.1 Define Research Problem"
+  ],
+  [
+   2,
+   "3.2 Objectives of the Study",
+   "3.2 Objectives of the Study"
+  ],
+  [
+   2,
+   "3.3 Scope of the Study",
+   "3.3 Scope of the Study"
+  ],
+  [
+   2,
+   "3.4 Research Design",
+   "3.4 Research Design"
+  ],
+  [
+   2,
+   "3.5 Sample Design",
+   "3.5 Sample Design"
+  ],
+  [
+   3,
+   "3.5.1 Population",
+   "3.5.1 Population"
+  ],
+  [
+   3,
+   "3.5.2 Sample Frame",
+   "3.5.2 Sample Frame"
+  ],
+  [
+   3,
+   "3.5.3 Sample Size",
+   "3.5.3 Sample Size"
+  ],
+  [
+   3,
+   "3.5.4 Sampling Technique",
+   "3.5.4 Sampling Technique"
+  ],
+  [
+   2,
+   "3.6 Formulation of Hypotheses",
+   "3.6 Formulation of Hypotheses"
+  ],
+  [
+   2,
+   "3.7 Tools and Techniques of Analysis",
+   "3.7 Tools and Techniques of Analysis"
+  ],
+  [
+   2,
+   "3.8 Limitations of the Methodology",
+   "3.8 Limitations of the Methodology"
+  ],
+  [
+   1,
+   "CHAPTER 4: DEVELOPMENT OF QUESTIONNAIRE AND DATA COLLECTION",
+   "CHAPTER 4"
+  ],
+  [
+   2,
+   "4.1 Types of Questionnaire Used",
+   "4.1 Types of Questionnaire Used"
+  ],
+  [
+   3,
+   "4.1.1 Design of the Questionnaire",
+   "4.1.1 Design of the Questionnaire"
+  ],
+  [
+   3,
+   "4.1.2 Types of Questions",
+   "4.1.2 Types of Questions"
+  ],
+  [
+   3,
+   "4.1.3 Pilot Testing",
+   "4.1.3 Pilot Testing"
+  ],
+  [
+   3,
+   "4.1.4 Variables Studied",
+   "4.1.4 Variables Studied"
+  ],
+  [
+   2,
+   "4.2 Types of Source of Data",
+   "4.2 Types of Source of Data"
+  ],
+  [
+   3,
+   "4.2.1 Primary Data",
+   "4.2.1 Primary Data"
+  ],
+  [
+   3,
+   "4.2.2 Secondary Data",
+   "4.2.2 Secondary Data"
+  ],
+  [
+   2,
+   "4.3 Data Collection Methodology",
+   "4.3 Data Collection Methodology"
+  ],
+  [
+   1,
+   "CHAPTER 5: DATA ANALYSIS AND INTERPRETATION",
+   "CHAPTER 5"
+  ],
+  [
+   2,
+   "5.1 Data Analysis Tool",
+   "5.1 Data Analysis Tool"
+  ],
+  [
+   2,
+   "5.2 Data Interpretation (Results and Findings)",
+   "5.2 Data Interpretation (Results and Findings)"
+  ],
+  [
+   3,
+   "5.2.1 Part A: Demographic Profile of Respondents",
+   "5.2.1 Part A: Demographic Profile of Respondents"
+  ],
+  [
+   3,
+   "5.2.2 Part B: Analysis of the Recruitment and Selection Process",
+   "5.2.2 Part B: Analysis of the Recruitment and Selection Process"
+  ],
+  [
+   3,
+   "5.2.3 Part C: Outcomes, Challenges and Suggestions",
+   "5.2.3 Part C: Outcomes, Challenges and Suggestions"
+  ],
+  [
+   3,
+   "5.2.4 Weighted Mean Analysis of Perception Statements",
+   "5.2.4 Weighted Mean Analysis of Perception Statements"
+  ],
+  [
+   3,
+   "5.2.5 Cross-Tabulation Analysis",
+   "5.2.5 Cross-Tabulation Analysis"
+  ],
+  [
+   3,
+   "5.2.6 Hypothesis Testing",
+   "5.2.6 Hypothesis Testing"
+  ],
+  [
+   1,
+   "CHAPTER 6: FINAL CHAPTER",
+   "CHAPTER 6"
+  ],
+  [
+   2,
+   "6.1 Discussion",
+   "6.1 Discussion"
+  ],
+  [
+   2,
+   "6.2 Managerial Implications",
+   "6.2 Managerial Implications"
+  ],
+  [
+   2,
+   "6.3 Findings of the Study",
+   "6.3 Findings of the Study"
+  ],
+  [
+   2,
+   "6.4 Recommendations",
+   "6.4 Recommendations"
+  ],
+  [
+   2,
+   "6.5 Suggestions",
+   "6.5 Suggestions"
+  ],
+  [
+   2,
+   "6.6 Conclusion",
+   "6.6 Conclusion"
+  ],
+  [
+   2,
+   "6.7 Future Scope of the Study",
+   "6.7 Future Scope of the Study"
+  ],
+  [
+   2,
+   "6.8 Limitations of the Study",
+   "6.8 Limitations of the Study"
+  ],
+  [
+   1,
+   "BIBLIOGRAPHY",
+   "BIBLIOGRAPHY"
+  ],
+  [
+   1,
+   "APPENDICES",
+   "APPENDICES"
+  ],
+  [
+   2,
+   "Appendix I: Questionnaire",
+   "Appendix I: Questionnaire"
+  ],
+  [
+   2,
+   "Appendix II: Internship Learning and Outcomes",
+   "Appendix II: Internship Learning and Outcomes"
+  ],
+  [
+   2,
+   "Appendix III: Plagiarism Report",
+   "Appendix III: Plagiarism Report"
+  ]
+ ],
+ "lot": [
+  [
+   "Table 1.1",
+   "Phases in the Evolution of Indian B2B E-commerce"
+  ],
+  [
+   "Table 1.2",
+   "Major Competitors in the Indian B2B Marketplace Industry"
+  ],
+  [
+   "Table 1.3",
+   "Company Snapshot — IndiaMART InterMESH Limited"
+  ],
+  [
+   "Table 1.4",
+   "Key Milestones in the History of IndiaMART"
+  ],
+  [
+   "Table 1.5",
+   "Products and Services of IndiaMART"
+  ],
+  [
+   "Table 1.6",
+   "Consolidated Revenue from Operations of IndiaMART (₹ crore)"
+  ],
+  [
+   "Table 1.7",
+   "Broad Organisational Structure of IndiaMART"
+  ],
+  [
+   "Table 1.8",
+   "SWOT Analysis of IndiaMART"
+  ],
+  [
+   "Table 1.9",
+   "Key Job Roles and Typical Selection Requirements at IndiaMART"
+  ],
+  [
+   "Table 1.10",
+   "Difference Between Recruitment and Selection"
+  ],
+  [
+   "Table 1.11",
+   "Sources of Recruitment"
+  ],
+  [
+   "Table 1.12",
+   "Types of Selection Tests and Their Relevance to IndiaMART"
+  ],
+  [
+   "Table 1.13",
+   "Internal and External Factors Affecting Recruitment and Selection"
+  ],
+  [
+   "Table 1.14",
+   "Common Recruitment Metrics"
+  ],
+  [
+   "Table 2.1",
+   "Summary of Reviewed Literature (Latest to Oldest)"
+  ],
+  [
+   "Table 3.1",
+   "Research Design at a Glance"
+  ],
+  [
+   "Table 4.1",
+   "Structure of the Questionnaire"
+  ],
+  [
+   "Table 4.2",
+   "Variables Used in the Study"
+  ],
+  [
+   "Table 4.3",
+   "Data Collection Summary"
+  ],
+  [
+   "Table 5.1",
+   "Gender of Respondents"
+  ],
+  [
+   "Table 5.2",
+   "Age Group of Respondents"
+  ],
+  [
+   "Table 5.3",
+   "Educational Qualification"
+  ],
+  [
+   "Table 5.4",
+   "Department / Function"
+  ],
+  [
+   "Table 5.5",
+   "Length of Service at IndiaMART"
+  ],
+  [
+   "Table 5.6",
+   "Source Through Which Respondents Learnt of the Vacancy"
+  ],
+  [
+   "Table 5.7",
+   "Time Taken from Application to Offer"
+  ],
+  [
+   "Table 5.8",
+   "Number of Selection Rounds Faced"
+  ],
+  [
+   "Table 5.9",
+   "The Job Description Shared Was Clear and Complete"
+  ],
+  [
+   "Table 5.10",
+   "HR Communication During the Process Was Timely"
+  ],
+  [
+   "Table 5.11",
+   "Interviewers Were Competent and Fair"
+  ],
+  [
+   "Table 5.12",
+   "Selection Tools (Tests, Role-play) Were Relevant to the Job"
+  ],
+  [
+   "Table 5.13",
+   "Selection Stage Perceived as Most Effective"
+  ],
+  [
+   "Table 5.14",
+   "Actual Job Matched the Role Described at Hiring"
+  ],
+  [
+   "Table 5.15",
+   "Online Tests / Video Interviews Improved the Experience"
+  ],
+  [
+   "Table 5.16",
+   "Satisfaction with Induction and Onboarding"
+  ],
+  [
+   "Table 5.17",
+   "Overall Satisfaction with the Recruitment and Selection Process"
+  ],
+  [
+   "Table 5.18",
+   "Main Challenge Faced During the Process"
+  ],
+  [
+   "Table 5.19",
+   "Willingness to Refer a Friend to IndiaMART"
+  ],
+  [
+   "Table 5.20",
+   "Most Needed Improvement Suggested by Respondents"
+  ],
+  [
+   "Table 5.21",
+   "Weighted Mean Scores of Perception Statements"
+  ],
+  [
+   "Table 5.22",
+   "Department vs. Realistic Job Preview"
+  ],
+  [
+   "Table 5.23",
+   "Source of Recruitment vs. Time to Offer"
+  ],
+  [
+   "Table 5.24",
+   "Length of Service vs. Willingness to Refer"
+  ],
+  [
+   "Table 5.25",
+   "Observed Frequencies: Source of Recruitment vs. Overall Satisfaction"
+  ],
+  [
+   "Table 5.26",
+   "Expected Frequencies: Source of Recruitment vs. Overall Satisfaction"
+  ],
+  [
+   "Table 5.27",
+   "Chi-Square Test Result for H1"
+  ],
+  [
+   "Table 5.28",
+   "Observed Frequencies: Realistic Job Preview vs. Overall Satisfaction"
+  ],
+  [
+   "Table 5.29",
+   "Expected Frequencies: Realistic Job Preview vs. Overall Satisfaction"
+  ],
+  [
+   "Table 5.30",
+   "Chi-Square Test Result for H2"
+  ],
+  [
+   "Table 5.31",
+   "Observed Frequencies: Gender vs. Overall Satisfaction"
+  ],
+  [
+   "Table 5.32",
+   "Expected Frequencies: Gender vs. Overall Satisfaction"
+  ],
+  [
+   "Table 5.33",
+   "Chi-Square Test Result for H3"
+  ],
+  [
+   "Table 5.34",
+   "Summary of Hypothesis Testing"
+  ],
+  [
+   "Table 6.1",
+   "Proposed Action Plan for Improving Recruitment and Selection at IndiaMART"
+  ]
+ ],
+ "lof": [
+  [
+   "Figure 1.1",
+   "Revenue Trend of IndiaMART, FY20 to FY25 (₹ crore)"
+  ],
+  [
+   "Figure 1.2",
+   "Recruitment and Selection Process at IndiaMART"
+  ],
+  [
+   "Figure 2.1",
+   "Conceptual Framework of the Study"
+  ],
+  [
+   "Figure 5.1",
+   "Gender of Respondents"
+  ],
+  [
+   "Figure 5.2",
+   "Age Group of Respondents"
+  ],
+  [
+   "Figure 5.3",
+   "Educational Qualification"
+  ],
+  [
+   "Figure 5.4",
+   "Department / Function"
+  ],
+  [
+   "Figure 5.5",
+   "Length of Service at IndiaMART"
+  ],
+  [
+   "Figure 5.6",
+   "Source Through Which Respondents Learnt of the Vacancy"
+  ],
+  [
+   "Figure 5.7",
+   "Time Taken from Application to Offer"
+  ],
+  [
+   "Figure 5.8",
+   "Number of Selection Rounds Faced"
+  ],
+  [
+   "Figure 5.9",
+   "The Job Description Shared Was Clear and Complete"
+  ],
+  [
+   "Figure 5.10",
+   "HR Communication During the Process Was Timely"
+  ],
+  [
+   "Figure 5.11",
+   "Interviewers Were Competent and Fair"
+  ],
+  [
+   "Figure 5.12",
+   "Selection Tools (Tests, Role-play) Were Relevant to the Job"
+  ],
+  [
+   "Figure 5.13",
+   "Selection Stage Perceived as Most Effective"
+  ],
+  [
+   "Figure 5.14",
+   "Actual Job Matched the Role Described at Hiring"
+  ],
+  [
+   "Figure 5.15",
+   "Online Tests / Video Interviews Improved the Experience"
+  ],
+  [
+   "Figure 5.16",
+   "Satisfaction with Induction and Onboarding"
+  ],
+  [
+   "Figure 5.17",
+   "Overall Satisfaction with the Recruitment and Selection Process"
+  ],
+  [
+   "Figure 5.18",
+   "Main Challenge Faced During the Process"
+  ],
+  [
+   "Figure 5.19",
+   "Willingness to Refer a Friend to IndiaMART"
+  ],
+  [
+   "Figure 5.20",
+   "Most Needed Improvement Suggested by Respondents"
+  ],
+  [
+   "Figure 5.21",
+   "Distribution of Responses on Perception Statements"
+  ],
+  [
+   "Figure 5.22",
+   "Department vs. Realistic Job Preview"
+  ],
+  [
+   "Figure 5.23",
+   "Source of Recruitment vs. Time to Offer"
+  ],
+  [
+   "Figure 5.24",
+   "Length of Service vs. Willingness to Refer"
+  ]
+ ]
+}

@@ -68,19 +68,19 @@ def stacked(key, rows, cols, tab):
     for sp in ["top", "right", "left"]: ax.spines[sp].set_visible(False)
     fig.tight_layout(); fig.savefig(f"{OUT}/{key}.png"); plt.close(fig)
 BLUE = "#257de0"; INK = "#191919"; MUTED = "#666666"
-plt.rcParams.update({"font.family": "Liberation Serif", "font.size": 11})
+plt.rcParams.update({"font.family": "Liberation Serif", "font.size": 12, "savefig.dpi": 400, "axes.linewidth": 1.0})
 
 def bar(key, title, labels, vals):
     fig, ax = plt.subplots(figsize=(6.6, 0.55 * len(labels) + 1.0), dpi=200)
     y = range(len(labels))[::-1]
     ax.barh(list(y), vals, color=BLUE, height=0.6)
     for yi, v in zip(y, vals):
-        ax.text(v + max(vals) * 0.015, yi, f"{v} ({v / N * 100:.1f}%)", va="center", color=INK, fontsize=10)
-    ax.set_yticks(list(y)); ax.set_yticklabels(labels, color=INK)
+        ax.text(v + max(vals) * 0.015, yi, f"{v} ({v / N * 100:.1f}%)", va="center", color=INK, fontsize=11, fontweight="bold")
+    ax.set_yticks(list(y)); ax.set_yticklabels(labels, color=INK, fontsize=12)
     ax.set_xlim(0, max(vals) * 1.3); ax.set_xlabel("Number of respondents", color=MUTED)
     for s in ["top", "right"]: ax.spines[s].set_visible(False)
     for s in ["left", "bottom"]: ax.spines[s].set_color("#bbbbbb")
-    ax.tick_params(colors=MUTED); ax.xaxis.grid(True, color="#eeeeee"); ax.set_axisbelow(True)
+    ax.tick_params(colors=MUTED); ax.tick_params(axis="y", labelcolor=INK); ax.xaxis.grid(True, color="#eeeeee"); ax.set_axisbelow(True)
     fig.tight_layout(); fig.savefig(f"{OUT}/{key}.png"); plt.close(fig)
 
 def likert_summary(keys):

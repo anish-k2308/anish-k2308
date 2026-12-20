@@ -2,6 +2,7 @@
 import os, matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+plt.rcParams["savefig.dpi"] = 400
 from matplotlib.patches import FancyBboxPatch
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "charts")
 plt.rcParams.update({"font.family": "Liberation Serif", "font.size": 11})

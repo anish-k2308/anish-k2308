@@ -1,15 +1,15 @@
 \documentclass[aspectratio=169,11pt,xcolor=table]{beamer}
 % ---------------------------------------------------------------------------
 % Presentation: An Analysis of the Recruitment and Selection Process at IndiaMART
-% Overleaf: compiler pdfLaTeX. Upload the charts/ folder and logo-glbimr.jpg
-% (same folder as this file). Compile twice.
+% Overleaf: compiler pdfLaTeX. Upload the charts/ folder, logo-glbimr.jpg and
+% Dr._A.P.J._Abdul_Kalam_Technical_University_logo.png (same folder as this file).
 % ---------------------------------------------------------------------------
 \usetheme{Madrid}
 \usecolortheme{default}
 \usepackage[T1]{fontenc}
 \usepackage{mathptmx}
 \usepackage{tgtermes}
-\usepackage{graphicx,booktabs,array,tabularx}
+\usepackage{graphicx,booktabs,array,tabularx,tikz}
 \usefonttheme{serif}
 \setbeamertemplate{itemize items}[ball]
 \setbeamertemplate{enumerate items}[ball]
@@ -19,8 +19,14 @@
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 \renewcommand{\arraystretch}{1.25}
 
-% ---- logo at bottom-right of every slide ----
-\logo{\IfFileExists{logo-glbimr.jpg}{\includegraphics[height=1.0cm]{logo-glbimr.jpg}}{}}
+% ---- LOGOS: file names must match the files uploaded to Overleaf exactly ----
+\newcommand{\collegelogofile}{logo-glbimr.jpg}
+\newcommand{\aktulogofile}{Dr._A.P.J._Abdul_Kalam_Technical_University_logo.png}
+\newcommand{\collegelogo}[1]{\IfFileExists{\collegelogofile}{\includegraphics[height=#1]{\collegelogofile}}{\fbox{\parbox[c][#1][c]{#1}{\centering\tiny College logo}}}}
+\newcommand{\aktulogo}[1]{\IfFileExists{\aktulogofile}{\includegraphics[height=#1]{{Dr._A.P.J._Abdul_Kalam_Technical_University_logo}.png}}{\fbox{\parbox[c][#1][c]{#1}{\centering\tiny AKTU logo}}}}
+% college logo at bottom-right of every slide
+\logo{\collegelogo{1.0cm}}
+
 
 % ---- helper: \chart[max height]{width}{file} (shows a box if the file is missing) ----
 \newcommand{\chart}[3][0.66\textheight]{\IfFileExists{#3}{\includegraphics[width=#2,height=#1,keepaspectratio]{#3}}{\fbox{\parbox[c][3cm][c]{#2}{\centering\scriptsize #3}}}}
@@ -28,7 +34,7 @@
 \title[Recruitment \& Selection at IndiaMART]{An Analysis of the Recruitment and Selection Process at IndiaMART}
 \subtitle{Summer Internship Project Presentation}
 \author[Nancy Singh (GL Bajaj)]{Nancy Singh\\[2pt]\small Roll No. 2501920700275 \quad MBA (Session 2025-27)}
-\institute[GL Bajaj]{Department of Management Studies\\G.L. Bajaj Institute of Technology and Management, Greater Noida\\[6pt]
+\institute[GL Bajaj]{Department of Management Studies\\G.L. Bajaj Institute of Technology and Management, Greater Noida\\[3pt]
   \textit{Under the supervision of:}\\ \textbf{Dr. Santosh Lal}\\[2pt]
   \textit{Industry guide:} \textbf{Shubham Pandey}, IndiaMART}
 \date{\today}
@@ -36,9 +42,15 @@
 \begin{document}
 
 % ======================= TITLE =======================
+{\setbeamertemplate{logo}{}
 \begin{frame}
   \titlepage
-\end{frame}
+  % college logo bottom-left and AKTU logo bottom-right of the title slide
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[anchor=south west] at ([xshift=0.4cm,yshift=0.55cm]current page.south west) {\collegelogo{1.5cm}};
+    \node[anchor=south east] at ([xshift=-0.4cm,yshift=0.55cm]current page.south east) {\aktulogo{1.5cm}};
+  \end{tikzpicture}
+\end{frame}}
 
 % ======================= OUTLINE =======================
 \begin{frame}{Outline}

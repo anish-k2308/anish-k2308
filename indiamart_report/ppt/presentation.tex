@@ -1,0 +1,648 @@
+\documentclass[aspectratio=169,11pt,xcolor=table]{beamer}
+% ---------------------------------------------------------------------------
+% Presentation: An Analysis of the Recruitment and Selection Process at IndiaMART
+% Overleaf: compiler pdfLaTeX. Upload the charts/ folder and logo-glbimr.jpg
+% (same folder as this file). Compile twice.
+% ---------------------------------------------------------------------------
+\usetheme{Madrid}
+\usecolortheme{default}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{tgtermes}
+\usepackage{graphicx,booktabs,array,tabularx}
+\usefonttheme{serif}
+\setbeamertemplate{itemize items}[ball]
+\setbeamertemplate{enumerate items}[ball]
+\setbeamertemplate{blocks}[rounded][shadow=true]
+\setbeamercolor{block title alerted}{fg=white,bg=red!75!black}
+\setbeamercolor{block body alerted}{bg=red!8}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\renewcommand{\arraystretch}{1.25}
+
+% ---- logo at bottom-right of every slide ----
+\logo{\IfFileExists{logo-glbimr.jpg}{\includegraphics[height=1.0cm]{logo-glbimr.jpg}}{}}
+
+% ---- helper: \chart[max height]{width}{file} (shows a box if the file is missing) ----
+\newcommand{\chart}[3][0.66\textheight]{\IfFileExists{#3}{\includegraphics[width=#2,height=#1,keepaspectratio]{#3}}{\fbox{\parbox[c][3cm][c]{#2}{\centering\scriptsize #3}}}}
+
+\title[Recruitment \& Selection at IndiaMART]{An Analysis of the Recruitment and Selection Process at IndiaMART}
+\subtitle{Summer Internship Project Presentation}
+\author[Nancy Singh (GL Bajaj)]{Nancy Singh\\[2pt]\small Roll No. 2501920700275 \quad MBA (Session 2025-27)}
+\institute[GL Bajaj]{Department of Management Studies\\G.L. Bajaj Institute of Technology and Management, Greater Noida\\[6pt]
+  \textit{Under the supervision of:}\\ \textbf{Dr. Santosh Lal}\\[2pt]
+  \textit{Industry guide:} \textbf{Shubham Pandey}, IndiaMART}
+\date{\today}
+
+\begin{document}
+
+% ======================= TITLE =======================
+\begin{frame}
+  \titlepage
+\end{frame}
+
+% ======================= OUTLINE =======================
+\begin{frame}{Outline}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\begin{enumerate}
+\item Introduction to the Study
+\item Company Profile
+\item Industry Overview
+\item Recruitment and Selection
+\item Problem Statement
+\item Objectives
+\item Literature Survey
+\item Research Gap
+\end{enumerate}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{enumerate}\setcounter{enumi}{8}
+\item Research Methodology
+\item Hypotheses
+\item Data Analysis \& Interpretation
+\item Hypothesis Testing
+\item Findings
+\item Recommendations
+\item Conclusion \& Future Scope
+\item References
+\end{enumerate}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ======================= INTRODUCTION =======================
+\begin{frame}{Introduction to the Study}
+\begin{itemize}
+\item \textbf{Recruitment} attracts a pool of suitable candidates; \textbf{selection} chooses the most suitable among them.
+\item Good hiring gives employees who fit the job, perform better and stay longer.
+\item Poor hiring leads to wrong hires, \textbf{early attrition}, repeated hiring and lost business.
+\item \textbf{IndiaMART} depends on a large workforce in field sales, tele-sales and client servicing, hired in large numbers every year.
+\item The study was carried out during the internship with the \textbf{Talent Acquisition} team.
+\end{itemize}
+\begin{block}{Key questions}
+How effective is the current process? Which stages work well and which create difficulties? What improvements can make it faster, more transparent and better at retaining employees?
+\end{block}
+\end{frame}
+
+% ======================= COMPANY PROFILE =======================
+\begin{frame}{Company Profile -- IndiaMART InterMESH Limited}
+\centering\small
+\begin{tabularx}{0.92\textwidth}{|>{\bfseries}p{0.30\textwidth}|Y|}
+\hline
+\rowcolor{blue!15} Particulars & Details \\ \hline
+Industry & Internet -- B2B online marketplace \& SaaS \\ \hline
+Founded & 1996, by Dinesh Chandra Agarwal and Brijesh Kumar Agrawal \\ \hline
+Headquarters & Noida, Uttar Pradesh \\ \hline
+Listing & July 2019 IPO (NSE: INDIAMART, BSE: 542726) \\ \hline
+Revenue (FY25) & Approx. Rs.\ 1,388 crore (consolidated) \\ \hline
+Paying suppliers & Approx. 2.17 lakh (March 2025) \\ \hline
+Subsidiaries & Busy Infotech, Tolexo Online, Livekeeping Technologies \\ \hline
+Mission & ``To make doing business easy'' \\ \hline
+\end{tabularx}
+\end{frame}
+
+\begin{frame}{Company Milestones and Financial Performance}
+\begin{columns}[c]
+\begin{column}{0.46\textwidth}
+\small
+\begin{itemize}
+\item \textbf{1996} -- IndiaMART founded
+\item \textbf{1999} -- Incorporated as Intermesh Systems Pvt.\ Ltd.
+\item \textbf{2008--09} -- Intel Capital investment
+\item \textbf{2014--16} -- Mobile app and lead manager
+\item \textbf{2019} -- IPO on NSE and BSE
+\item \textbf{2022} -- Acquisition of Busy Infotech
+\item \textbf{FY25} -- Revenue crosses Rs.\ 1,300 crore
+\end{itemize}
+\end{column}
+\begin{column}{0.52\textwidth}
+\centering
+\chart{\linewidth}{charts/revenue.png}\\[2pt]
+\scriptsize Revenue trend, FY20 to FY25 (Rs.\ crore)
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Products, Services and HR Department}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\begin{block}{Products and Services}
+\small
+\begin{itemize}
+\item Free listing and paid subscriptions
+\item TrustSEAL verification
+\item BuyLeads and Lead Manager app
+\item Pay with IndiaMART
+\item Busy accounting software
+\end{itemize}
+\end{block}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{block}{HR Department}
+\small
+\begin{itemize}
+\item Talent Acquisition (TA)
+\item HR Business Partners
+\item Learning \& Development
+\item Compensation \& Benefits
+\item HR Operations, Employee Engagement
+\end{itemize}
+\end{block}
+\end{column}
+\end{columns}
+\vspace{4pt}
+\begin{alertblock}{Key roles hired}
+Field Sales Executives, Tele-sales / Client Servicing Executives, Customer Support, Software Engineers and Corporate roles -- field sales and tele-sales form the majority of hiring.
+\end{alertblock}
+\end{frame}
+
+\begin{frame}{SWOT Analysis of IndiaMART}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\begin{block}{Strengths}
+\scriptsize
+\begin{itemize}
+\item Market leader with strong brand recall
+\item Network effects of buyers and suppliers
+\item Profitable, debt-free business model
+\end{itemize}
+\end{block}
+\begin{block}{Opportunities}
+\scriptsize
+\begin{itemize}
+\item Low online penetration of B2B trade
+\item SaaS, payments and credit for MSMEs
+\item AI for matching and HR processes
+\end{itemize}
+\end{block}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{alertblock}{Weaknesses}
+\scriptsize
+\begin{itemize}
+\item Dependence on MSME subscriptions
+\item Churn among small paying suppliers
+\item Large sales workforce with high attrition
+\end{itemize}
+\end{alertblock}
+\begin{alertblock}{Threats}
+\scriptsize
+\begin{itemize}
+\item Funded start-ups and conglomerates
+\item ONDC and GeM changing the market
+\item Poaching of trained sales talent
+\end{itemize}
+\end{alertblock}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ======================= INDUSTRY =======================
+\begin{frame}{Industry Overview -- Indian B2B E-commerce}
+\begin{itemize}
+\item India has more than \textbf{6 crore MSMEs}, contributing about 30\% of GDP.
+\item B2B marketplaces solve the problem of finding genuine buyers and suppliers.
+\item Evolution: Directory era (1995--2005) $\rightarrow$ Lead-generation (2005--14) $\rightarrow$ Mobile-first (2015--19) $\rightarrow$ SaaS \& finance (2020 onwards).
+\item Trends: digitisation of MSMEs, vernacular and Tier-2/3 growth, AI, ONDC and GeM.
+\end{itemize}
+\centering\small
+\begin{tabular}{|l|l|}
+\hline
+\rowcolor{blue!15}\textbf{Competitor} & \textbf{Business Model} \\ \hline
+TradeIndia & B2B marketplace, subscription based \\ \hline
+Udaan & Transactional B2B e-commerce \\ \hline
+Moglix / OfBusiness & Industrial procurement and raw-material commerce \\ \hline
+Justdial & Local search and B2B listings \\ \hline
+\end{tabular}
+\end{frame}
+
+% ======================= R & S =======================
+\begin{frame}{Recruitment and Selection -- Concepts}
+\centering\small
+\begin{tabular}{|p{2.6cm}|p{5cm}|p{5cm}|}
+\hline
+\rowcolor{blue!15}\textbf{Basis} & \textbf{Recruitment} & \textbf{Selection} \\ \hline
+Meaning & Searching and attracting candidates & Choosing the best among applicants \\ \hline
+Nature & Positive process & Negative (elimination) process \\ \hline
+Objective & Create a large pool of applicants & Pick the right person for the job \\ \hline
+Tools & Portals, referrals, campus, consultants & Tests, interviews, reference checks \\ \hline
+Outcome & Applications received & Offer of appointment \\ \hline
+\end{tabular}
+\vspace{6pt}
+\begin{block}{Relevant theories}
+\small Objective factor, subjective factor and \textbf{critical contact theory}; person--job and person--organisation fit; signalling theory.
+\end{block}
+\end{frame}
+
+\begin{frame}{Recruitment and Selection Process at IndiaMART}
+\centering
+\chart{0.82\textwidth}{charts/process_flow.png}\\[4pt]
+\small Requisition $\rightarrow$ JD $\rightarrow$ Sourcing $\rightarrow$ Screening $\rightarrow$ Assessment (test / role-play) $\rightarrow$ Interviews $\rightarrow$ Offer \& verification $\rightarrow$ Onboarding
+\end{frame}
+
+\begin{frame}{Onboarding and Legal Framework}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\begin{block}{Onboarding stages}
+\scriptsize
+\begin{itemize}
+\item \textbf{Pre-joining:} documents, verification, welcome mail
+\item \textbf{Day 1:} joining formalities, system access, policies
+\item \textbf{Week 1:} induction on business, products, CRM
+\item \textbf{Weeks 2--4:} sales training, role-plays, field visits
+\item \textbf{Months 2--3:} target ramp-up, probation reviews
+\end{itemize}
+\end{block}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{block}{Key laws}
+\scriptsize
+\begin{itemize}
+\item Constitution of India, Articles 14--16
+\item Employment Exchanges Act, 1959
+\item Code on Wages, 2019
+\item RPwD Act, 2016; POSH Act, 2013
+\item Indian Contract Act, 1872
+\item Digital Personal Data Protection Act, 2023
+\end{itemize}
+\end{block}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ======================= PROBLEM / OBJECTIVES =======================
+\begin{frame}{Problem Statement}
+\begin{itemize}
+\item High-volume, continuous hiring for sales and servicing roles across many cities.
+\item \textbf{Early-tenure attrition}: new recruits leave within a few months.
+\item Candidate \textbf{drop-outs} between rounds and after accepting offers.
+\item Delays in coordinating interviews with busy line managers.
+\item Gap between candidates' \textbf{expectations} and the actual job.
+\end{itemize}
+\begin{alertblock}{Problem}
+To analyse the recruitment and selection process at IndiaMART from the perspective of employees hired through it, assess its effectiveness, identify challenges and recommend improvements to raise satisfaction and reduce early attrition.
+\end{alertblock}
+\end{frame}
+
+\begin{frame}{Objectives}
+\begin{enumerate}
+\item To study the existing recruitment and selection process at IndiaMART.
+\item To identify the major sources of recruitment and their contribution.
+\item To assess employees' perception of the \textbf{clarity, speed, fairness and relevance} of the process.
+\item To examine the relationship of \textbf{source of recruitment} and \textbf{realistic job preview} with overall satisfaction.
+\item To identify the challenges faced by candidates.
+\item To suggest measures to improve the recruitment and selection process.
+\end{enumerate}
+\end{frame}
+
+% ======================= LITERATURE =======================
+\begin{frame}{Literature Survey (1/2)}
+\centering\scriptsize
+\begin{tabularx}{\textwidth}{|p{2.6cm}|p{2.2cm}|Y|p{3.2cm}|}
+\hline
+\rowcolor{blue!15}\textbf{Author(s) \& Year} & \textbf{Area} & \textbf{Key Finding} & \textbf{Relevance} \\ \hline
+Sackett et al. (2022) & Selection validity & Structured interviews and work samples are the strongest predictors of performance & Supports manager interviews and role-plays \\ \hline
+Allal-Ch\'erif et al. (2021) & AI in recruitment & AI speeds up screening and improves candidate experience & High-volume sales hiring \\ \hline
+Rozario et al. (2019) & Recruitment challenges & Lengthy processes and expectation gaps are major challenges & Linked to Q7, Q14, Q17 \\ \hline
+Breaugh (2008) & Recruitment process & Referrals and realistic job previews lower turnover & Basis for H1 and H2 \\ \hline
+Bauer et al. (2007) & Onboarding & Role clarity and social acceptance improve retention & Linked to Q15 \\ \hline
+Chapman et al. (2005) & Applicant attraction & Fit and recruiter behaviour predict job choice & Linked to Q11 \\ \hline
+\end{tabularx}
+\end{frame}
+
+\begin{frame}{Literature Survey (2/2)}
+\centering\scriptsize
+\begin{tabularx}{\textwidth}{|p{2.6cm}|p{2.2cm}|Y|p{3.2cm}|}
+\hline
+\rowcolor{blue!15}\textbf{Author(s) \& Year} & \textbf{Area} & \textbf{Key Finding} & \textbf{Relevance} \\ \hline
+Hausknecht et al. (2004) & Applicant reactions & Interviews and work samples are seen as fairest & Linked to Q13 \\ \hline
+Zottoli \& Wanous (2000) & Recruitment sources & Referral hires have lower turnover and better performance & Basis for H1 \\ \hline
+Schmidt \& Hunter (1998) & Selection methods & Cognitive tests, work samples and structured interviews have high validity & Supports tests and role-plays \\ \hline
+Phillips (1998) & Realistic job preview & RJPs reduce turnover and improve performance & Basis for H2 \\ \hline
+Gilliland (1993) & Selection fairness & Job relatedness, feedback and honesty shape fairness & Feedback findings \\ \hline
+Premack \& Wanous (1985) & Realistic job preview & RJPs lower inflated expectations, increase job survival & Basis for H2 \\ \hline
+\end{tabularx}
+\end{frame}
+
+\begin{frame}{Research Gap}
+\begin{enumerate}
+\item Most studies were done in \textbf{Western countries} and large corporate or experimental settings.
+\item Few empirical studies on \textbf{Indian internet marketplace companies} with high-volume, target-driven sales hiring.
+\item Limited evidence on how such employees perceive the \textbf{clarity, speed and fairness} of hiring.
+\item Unclear whether \textbf{source of recruitment} and \textbf{realistic job preview} affect satisfaction in a B2B sales context.
+\end{enumerate}
+\begin{block}{This Study}
+Analyses the recruitment and selection process at IndiaMART from the perspective of 120 employees hired through it.
+\end{block}
+\end{frame}
+
+\begin{frame}{Conceptual Framework of the Study}
+\centering
+\chart{0.78\textwidth}{charts/framework.png}\\[2pt]
+\scriptsize Recruitment-stage, selection-stage and process-experience factors $\rightarrow$ overall satisfaction $\rightarrow$ onboarding satisfaction and willingness to refer
+\end{frame}
+
+% ======================= METHODOLOGY =======================
+\begin{frame}{Research Methodology}
+\centering\small
+\begin{tabularx}{0.9\textwidth}{|>{\bfseries}p{0.32\textwidth}|Y|}
+\hline
+\rowcolor{blue!15} Element & Description \\ \hline
+Research design & Descriptive and analytical \\ \hline
+Population & IndiaMART employees hired through its recruitment process \\ \hline
+Sample size & 120 respondents (Noida and Delhi-NCR) \\ \hline
+Sampling technique & Non-probability convenience sampling \\ \hline
+Instrument & Structured questionnaire, 20 questions (Google Form and print) \\ \hline
+Data sources & Primary (survey, observation) and secondary (reports, journals) \\ \hline
+Tools of analysis & Percentage analysis, weighted mean, chi-square test \\ \hline
+Pilot test & 10 employees from HR and sales teams \\ \hline
+\end{tabularx}
+\end{frame}
+
+\begin{frame}{Hypotheses of the Study}
+\begin{block}{Hypothesis 1 -- Source of recruitment}
+H0\textsubscript{1}: No significant association between the source of recruitment and overall satisfaction.
+\end{block}
+\begin{block}{Hypothesis 2 -- Realistic job preview}
+H0\textsubscript{2}: No significant association between realistic job preview (actual job matched the role described) and overall satisfaction.
+\end{block}
+\begin{block}{Hypothesis 3 -- Gender}
+H0\textsubscript{3}: No significant association between gender and overall satisfaction.
+\end{block}
+\small Tested using Pearson's chi-square test of independence at the 5\% level of significance.
+\end{frame}
+
+% ======================= DATA ANALYSIS =======================
+\begin{frame}{Demographic Profile of Respondents}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\centering
+\chart[0.46\textheight]{\linewidth}{charts/q2.png}\\
+\scriptsize Age group of respondents
+\end{column}
+\begin{column}{0.48\textwidth}
+\centering
+\chart[0.46\textheight]{\linewidth}{charts/q4.png}\\
+\scriptsize Department / function
+\end{column}
+\end{columns}
+\vspace{4pt}
+\small
+\begin{itemize}
+\item 61.67\% male, 38.33\% female; 50.83\% aged 23--27 years.
+\item Field sales (38.33\%) and client servicing (28.33\%) form two-thirds of respondents.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Source of Recruitment and Time to Offer}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\centering
+\chart[0.46\textheight]{\linewidth}{charts/q6.png}\\
+\scriptsize Source through which respondents learnt of the vacancy
+\end{column}
+\begin{column}{0.48\textwidth}
+\centering
+\chart[0.46\textheight]{\linewidth}{charts/q7.png}\\
+\scriptsize Time taken from application to offer
+\end{column}
+\end{columns}
+\vspace{4pt}
+\small
+\begin{itemize}
+\item Job portals (31.67\%) and employee referrals (25\%) are the main sources.
+\item \textbf{72.5\%} received an offer within two weeks; 7.5\% waited more than four weeks.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Selection Rounds and Most Effective Stage}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\centering
+\chart[0.46\textheight]{\linewidth}{charts/q8.png}\\
+\scriptsize Number of selection rounds faced
+\end{column}
+\begin{column}{0.48\textwidth}
+\centering
+\chart[0.46\textheight]{\linewidth}{charts/q13.png}\\
+\scriptsize Selection stage perceived as most effective
+\end{column}
+\end{columns}
+\vspace{4pt}
+\small
+\begin{itemize}
+\item Most candidates face three (43.33\%) or four (34.17\%) rounds.
+\item Manager interview (36.67\%) and role-play (26.67\%) are seen as most effective.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Realistic Job Preview and Main Challenges}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\centering
+\chart[0.46\textheight]{\linewidth}{charts/q14.png}\\
+\scriptsize Actual job matched the role described at hiring
+\end{column}
+\begin{column}{0.48\textwidth}
+\centering
+\chart[0.46\textheight]{\linewidth}{charts/q17.png}\\
+\scriptsize Main challenge faced during the process
+\end{column}
+\end{columns}
+\vspace{4pt}
+\small
+\begin{itemize}
+\item Nearly \textbf{30\%} found the job matched only partially or not at all.
+\item Delay in feedback (28.33\%) and unclear salary/incentives (22.5\%) are the top challenges.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Weighted Mean Analysis of Perception Statements}
+\centering\small
+\begin{tabular}{|p{6.4cm}|c|c|}
+\hline
+\rowcolor{blue!15}\textbf{Statement} & \textbf{Mean} & \textbf{Rank} \\ \hline
+Interviewers were competent and fair & 3.89 & 1 \\ \hline
+Job description was clear and complete & 3.78 & 2 \\ \hline
+Selection tools were relevant to the job & 3.76 & 3 \\ \hline
+Satisfaction with induction and onboarding & 3.73 & 4 \\ \hline
+Overall satisfaction with the process & 3.73 & 5 \\ \hline
+HR communication was timely & 3.66 & 6 \\ \hline
+Online tests / video interviews improved the experience & 3.63 & 7 \\ \hline
+\end{tabular}
+\vspace{2pt}
+\begin{block}{Interpretation}
+\small All means are above 3 (neutral). Strength: \textbf{assessment of candidates}. Weaker areas: \textbf{communication and technology experience}.
+\end{block}
+\end{frame}
+
+\begin{frame}{Distribution of Responses on Perception Statements}
+\centering
+\chart{0.85\textwidth}{charts/likert_summary.png}\\[2pt]
+\small 68.33\% are satisfied with the overall process; 66.67\% are satisfied with onboarding.
+\end{frame}
+
+\begin{frame}{Cross-Tabulation: Department vs.\ Realistic Job Preview}
+\begin{columns}[c]
+\begin{column}{0.55\textwidth}
+\centering
+\chart{\linewidth}{charts/X1.png}
+\end{column}
+\begin{column}{0.42\textwidth}
+\small
+\begin{itemize}
+\item Mismatch is highest in \textbf{field sales (39.1\%)} and \textbf{tele-sales (32.4\%)}.
+\item Only 16.7\% in technology and corporate roles.
+\item Referral hires got offers fastest (83.3\% within two weeks).
+\end{itemize}
+\begin{alertblock}{Insight}
+Realistic job preview should be prioritised for sales hiring.
+\end{alertblock}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ======================= HYPOTHESIS TESTING =======================
+\begin{frame}{Hypothesis Testing -- Chi-Square Results}
+\centering\small
+\begin{tabular}{|p{4.4cm}|c|c|c|p{3.2cm}|}
+\hline
+\rowcolor{blue!15}\textbf{Hypothesis} & $\boldsymbol{\chi^2}$ & \textbf{df} & \textbf{p-value} & \textbf{Result} \\ \hline
+H1: Source of recruitment $\times$ Satisfaction & 4.780 & 6 & 0.572 & H0 not rejected \\ \hline
+H2: Realistic job preview $\times$ Satisfaction & 21.285 & 2 & $<$ 0.001 & \textbf{H0 rejected (significant)} \\ \hline
+H3: Gender $\times$ Satisfaction & 0.083 & 2 & 0.959 & H0 not rejected \\ \hline
+\end{tabular}
+\vspace{8pt}
+\begin{alertblock}{Key result}
+Among employees whose job fully or mostly matched the role described, \textbf{81\%} were satisfied, compared with only \textbf{38.9\%} where it matched partially or not at all.
+\end{alertblock}
+\end{frame}
+
+% ======================= FINDINGS =======================
+\begin{frame}{Major Findings}
+\begin{itemize}
+\item Young workforce: 69.17\% aged 27 years or below.
+\item Job portals and referrals are the main sources; careers page only 8.33\%.
+\item Fast process: 72.5\% received offers within two weeks.
+\item Highest rated: interviewer competence and fairness (3.89).
+\item Lowest rated: HR communication (3.66) and technology (3.63).
+\item Nearly 30\% faced a mismatch between the described and actual job.
+\item \textbf{Realistic job preview is significantly linked to satisfaction}; source and gender are not.
+\item 43.33\% would definitely refer a friend; 38.33\% are undecided.
+\end{itemize}
+\end{frame}
+
+% ======================= RECOMMENDATIONS =======================
+\begin{frame}{Recommendations}
+\begin{columns}[T]
+\begin{column}{0.49\textwidth}
+\small
+\begin{enumerate}
+\item Structured \textbf{realistic job preview} (video, field shadowing)
+\item \textbf{48-hour feedback} after every round
+\item Written \textbf{CTC and incentive} breakdown early
+\item \textbf{Single-day hiring}, maximum three rounds
+\item Stronger \textbf{referral programme}
+\end{enumerate}
+\end{column}
+\begin{column}{0.49\textwidth}
+\small
+\begin{enumerate}\setcounter{enumi}{5}
+\item Better \textbf{employer branding} and careers page
+\item Self-scheduling and mobile-friendly tests
+\item Structured interview training
+\item \textbf{30-60-90 day} onboarding with a buddy
+\item Recruitment \textbf{metrics dashboard}
+\end{enumerate}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Proposed Model and Indicative Targets}
+\centering\scriptsize
+\begin{tabularx}{\textwidth}{|p{1.8cm}|Y|Y|}
+\hline
+\rowcolor{blue!15}\textbf{Stage} & \textbf{Proposed Practice} & \textbf{Indicator / Target} \\ \hline
+Screening & Screening plus a 3-minute role preview video & RJP score above 80\% (70\% now) \\ \hline
+Interviews & Manager and HR rounds on the same day & 85\% of offers within 14 days \\ \hline
+Feedback & Result of each round within 48 hours & Above 90\% candidates updated \\ \hline
+Offer & Written CTC and incentive illustration & Higher offer-acceptance and joining ratio \\ \hline
+Sourcing & More referrals and careers page hiring & Referral share above 30\% (25\% now) \\ \hline
+Onboarding & 30-60-90 day plan with buddy & Satisfaction above 80\% (68.33\% now) \\ \hline
+\end{tabularx}
+\end{frame}
+
+% ======================= CONCLUSION =======================
+\begin{frame}{Conclusion}
+\begin{itemize}
+\item The recruitment and selection process at IndiaMART is \textbf{largely effective}: fast, fair, with competent interviewers and relevant tools.
+\item The main weaknesses are \textbf{delayed feedback}, \textbf{unclear salary and incentives} and a \textbf{gap between the described and actual job}.
+\item A realistic job preview is strongly linked to satisfaction -- honest communication about the job is a \textbf{strategic necessity} for sales roles.
+\item The process is perceived as gender-neutral, and referral hires show the highest satisfaction.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Limitations and Future Scope}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\begin{alertblock}{Limitations}
+\scriptsize
+\begin{itemize}
+\item Sample of 120 from Noida / Delhi-NCR only
+\item Convenience sampling; perception-based data
+\item Confidential HR metrics not available
+\item Rejected candidates not included
+\end{itemize}
+\end{alertblock}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{block}{Future Scope}
+\scriptsize
+\begin{itemize}
+\item Larger, multi-city probability sample
+\item 12-month longitudinal study of retention
+\item Views of hiring managers and rejected candidates
+\item Impact of AI-based recruitment tools
+\end{itemize}
+\end{block}
+\end{column}
+\end{columns}
+\end{frame}
+
+% ======================= REFERENCES =======================
+\begin{frame}{References I}
+\scriptsize
+\begin{enumerate}
+\item[{[1]}] Aswathappa, K. (2017). \textit{Human Resource Management: Text and Cases} (8th ed.). McGraw Hill Education.
+\item[{[2]}] Dessler, G. (2020). \textit{Human Resource Management} (16th ed.). Pearson.
+\item[{[3]}] Kothari, C. R., \& Garg, G. (2019). \textit{Research Methodology: Methods and Techniques} (4th ed.). New Age International.
+\item[{[4]}] Bauer, T. N. et al. (2007). Newcomer adjustment during organizational socialization. \textit{Journal of Applied Psychology, 92}(3), 707--721.
+\item[{[5]}] Breaugh, J. A. (2008). Employee recruitment: Current knowledge and important areas for future research. \textit{Human Resource Management Review, 18}(3), 103--118.
+\item[{[6]}] Chapman, D. S. et al. (2005). Applicant attraction to organizations and job choice. \textit{Journal of Applied Psychology, 90}(5), 928--944.
+\item[{[7]}] Gilliland, S. W. (1993). The perceived fairness of selection systems. \textit{Academy of Management Review, 18}(4), 694--734.
+\item[{[8]}] Hausknecht, J. P., Day, D. V., \& Thomas, S. C. (2004). Applicant reactions to selection procedures. \textit{Personnel Psychology, 57}(3), 639--683.
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{References II}
+\scriptsize
+\begin{enumerate}
+\item[{[9]}] Phillips, J. M. (1998). Effects of realistic job previews on multiple organizational outcomes. \textit{Academy of Management Journal, 41}(6), 673--690.
+\item[{[10]}] Premack, S. L., \& Wanous, J. P. (1985). A meta-analysis of realistic job preview experiments. \textit{Journal of Applied Psychology, 70}(4), 706--719.
+\item[{[11]}] Rozario, S. D., Venkatraman, S., \& Abbas, A. (2019). Challenges in recruitment and selection process. \textit{Challenges, 10}(2), 35.
+\item[{[12]}] Sackett, P. R. et al. (2022). Revisiting meta-analytic estimates of validity in personnel selection. \textit{Journal of Applied Psychology, 107}(11), 2040--2068.
+\item[{[13]}] Schmidt, F. L., \& Hunter, J. E. (1998). The validity and utility of selection methods in personnel psychology. \textit{Psychological Bulletin, 124}(2), 262--274.
+\item[{[14]}] Zottoli, M. A., \& Wanous, J. P. (2000). Recruitment source research. \textit{Human Resource Management Review, 10}(4), 353--382.
+\item[{[15]}] IndiaMART InterMESH Limited. (2025). \textit{Annual Report 2024-25}. investor.indiamart.com
+\end{enumerate}
+\end{frame}
+
+% ======================= THANK YOU =======================
+\begin{frame}
+\centering
+\vfill
+{\Huge Thank You}
+\vfill
+\end{frame}
+
+\end{document}

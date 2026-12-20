@@ -48,5 +48,5 @@ box(7.7, 5.3, 2.2, 1.9, "Onboarding\nsatisfaction", "", fc="#e8f7ef", ec="#008a1
 box(7.7, 2.9, 2.2, 1.9, "Willingness\nto refer", "", fc="#e8f7ef", ec="#008a17")
 for y in [8.35, 5.05, 1.75]: ax.annotate("", xy=(4.6, 5.05), xytext=(3.75, y), arrowprops=dict(arrowstyle="-|>", color="#555555", lw=1.3))
 for y in [6.25, 3.85]: ax.annotate("", xy=(7.7, y), xytext=(7.0, 5.05), arrowprops=dict(arrowstyle="-|>", color="#555555", lw=1.3))
-ax.text(5.8, 3.4, "Control: gender, department,\nlength of service", ha="center", fontsize=8.5, style="italic", color="#666666")
+ax.text(5.8, 3.05, "Control variables: gender, department,\nlength of service", ha="center", va="top", fontsize=8.5, style="italic", color="#666666")
 fig.tight_layout(); fig.savefig(f"{OUT}/framework.png"); plt.close(fig)

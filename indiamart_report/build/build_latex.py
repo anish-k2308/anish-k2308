@@ -6,8 +6,8 @@ import json, os, re, shutil, struct
 DIR = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(DIR, "..", "latex")
 S = json.load(open(os.path.join(DIR, "survey.json")))
-P = dict(name="[YOUR FULL NAME]", roll="[ROLL NO.]", spec="Human Resource Management & [Second Specialization]",
-         guide="[NAME OF FACULTY GUIDE]", hod="[NAME OF HEAD OF DEPARTMENT]", mentor="[NAME & DESIGNATION OF INDUSTRY MENTOR]",
+P = dict(name="NANCY SINGH", nameCase="Nancy Singh", roll="2501920700275", spec="Human Resource and Management",
+         guide="DR. SANTOSH LAL", hod="VINEET SENGER", mentor="SHUBHAM PANDEY",
          session="Session 2025-27", title="AN ANALYSIS OF THE RECRUITMENT AND SELECTION PROCESS AT INDIAMART",
          titleCase="An Analysis of the Recruitment and Selection Process at IndiaMART")
 TW = 8505  # text width in twips (same as the Word file)
@@ -34,17 +34,17 @@ def inl(t):
     out.append(esc(t[last:]))
     return "".join(out)
 
-hl = lambda t: r"\hl{%s}" % esc(t)
+hl = lambda t: esc(t)
 size = lambda hp: r"\fontsize{%g}{%g}\selectfont " % (hp / 2, hp / 2 * 1.2)
 
 # ---------------------------------------------------------------- numbering
 chap = 0; tcount = 0; fcount = 0
 def tcap(cap):
     global tcount; tcount += 1
-    return r"{Table %d.%d: %s}" % (chap, tcount, inl(cap))
+    return r"{Table %s.%d: %s}" % (chap, tcount, inl(cap))
 def fcap(cap):
     global fcount; fcount += 1
-    return r"{Figure %d.%d: %s}" % (chap, fcount, inl(cap))
+    return r"{Figure %s.%d: %s}" % (chap, fcount, inl(cap))
 src = lambda t: r"{%s}" % inl(t)
 
 def png_w(path):
@@ -57,7 +57,7 @@ def table(rows, widths, size_hp=22, left=False, center_first=False, bold_last=Fa
     total = sum(widths); cols = []
     for j, w in enumerate(widths):
         kind = "L" if ((j == 0 and not center_first) or left) else "C"
-        cols.append("%s{%.2f}" % (kind, w / total))
+        cols.append("%s{%.3f}" % (kind, int(w / total * 1000) / 1000))
     lines = [size_hp, r"\begin{tabular}{|" + "|".join(cols) + "|}", r"\hline"]
     for i, r in enumerate(rows):
         cells = []
@@ -86,9 +86,17 @@ def figure(file, px, capline):
     f, w = img(file, px)
     return ["", r"\reportfigure{%s}{%s}%s" % (f, w, capline), ""]
 
+QW = int(os.environ.get("QW", 360))
+LIKERT_KEYS = {"q9", "q10", "q11", "q12", "q19", "q15", "q16"}
 def q_block(key):
     q = S["questions"][key]
-    return figure("charts/%s.png" % key, 400, fcap(q["title"]))
+    if key in LIKERT_KEYS:  # counts for these appear in the weighted mean table (Table 4.x)
+        return figure("charts/%s.png" % key, QW, fcap(q["title"]))
+    rows = [["Response", "No. of Respondents", "Percentage (%)"]]
+    rows += [[l, v, pct(v)] for l, v in zip(q["labels"], q["values"])] + [["Total", S["N"], "100.00"]]
+    out = wrap_block(tcap(q["title"]), table(rows, [4305, 2100, 2100], bold_last=True),
+                     src("Source: Primary data collected through questionnaire (N = 120)"))
+    return out + figure("charts/%s.png" % key, QW, fcap(q["title"]))
 
 def h_block(h):
     r = S["hyp"][h]; out = []
@@ -118,7 +126,7 @@ def x_block(k):
 def likert_block():
     keys = ["q9", "q10", "q11", "q12", "q19", "q15", "q16"]
     ranked = sorted(keys, key=lambda k: -S["likert"][k])
-    rows = [["Statement", "SA/HS (5)", "A/S (4)", "N (3)", "D (2)", "SD/HD (1)", "Mean", "Rank"]]
+    rows = [["Statement", "SA / HS (5)", "A / S (4)", "N (3)", "D (2)", "SD / HD (1)", "Mean", "Rank"]]
     for k in keys:
         q = S["questions"][k]; rows.append([q["title"]] + q["values"] + ["%.2f" % S["likert"][k], ranked.index(k) + 1])
     out = wrap_block(tcap("Weighted Mean Scores of Perception Statements"), table(rows, [2805, 750, 750, 750, 750, 750, 1000, 950], size_hp=20),
@@ -160,7 +168,7 @@ def parse(md, noind=False):
             n, t = l[9:].split("|"); chap = int(n); tcount = fcount = 0; TOC.append([1, t, "ch%s" % n])
             out += ["", "%% " + "=" * 70, "%%  CHAPTER %s: %s" % (n, t), "%% " + "=" * 70, r"\mychapter{%s}{%s}{ch%s}" % (n, inl(t), n), ""]
         elif l.startswith("@UNNUM "):
-            t = l[7:]; TOC.append([1, t, "ch" + re.sub(r"\W", "", t)])
+            t = l[7:]; TOC.append([1, t, "ch" + re.sub(r"\W", "", t)]); chap = "A"; tcount = fcount = 0
             out += ["", "%% " + "=" * 70, "%%  " + t, "%% " + "=" * 70, r"\myunnum{%s}{ch%s}" % (inl(t), re.sub(r"\W", "", t)), ""]
         elif l.startswith("### "):
             num, rest = l[4:].split(" ", 1); TOC.append([3, l[4:], ""])
@@ -179,11 +187,17 @@ def parse(md, noind=False):
             sline = None
             if i < len(lines) and lines[i].startswith("SOURCE:"): sline = src(lines[i][7:].strip()); i += 1
             ws = o.get("w") or auto_widths(len(rows[0]), o.get("first"))
-            out += wrap_block(tcap(cap), table(rows, ws, size_hp=o.get("size", 22), left=o.get("left", False)), sline)
+            blk = wrap_block(tcap(cap), table(rows, ws, size_hp=o.get("size", 22), left=o.get("left", False)), sline)
+            prev_is_heading = bool(out) and out[-1].lstrip().startswith((r"\mysection", r"\mysubsection", r"\myminor", r"\mychapter"))
+            if o.get("float", not prev_is_heading) and not o.get("inline"):
+                blk = ["", r"\begin{table}[!htbp]"] + blk[1:-1] + [r"\end{table}", ""]
+            out += blk
             continue
         elif l.startswith("FIG:"):
             f, cap, *wpx = l[4:].split("|")
-            out += figure(f.strip(), int(wpx[0]) if wpx else 520, fcap(cap.strip()))
+            blk = figure(f.strip(), int(wpx[0]) if wpx else 520, fcap(cap.strip()))
+            if len(wpx) > 1 and wpx[1].strip() == "float": blk = ["", r"\begin{figure}[!htbp]"] + blk[1:-1] + [r"\end{figure}", ""]
+            out += blk
         elif l.startswith("@Q "): out += q_block(l[3:].strip())
         elif l.startswith("@H "): out += h_block(l[3:].strip())
         elif l.startswith("@X "): out += x_block(l[3:].strip())
@@ -205,7 +219,10 @@ def center(t, hp, bold=False, italic=False, after=6, hlt=False):
 
 def front():
     L = []
-    logo = lambda t, al="center": (r"{\centering " if al == "center" else r"{\raggedright ") + r"\colorbox{yellow}{\textit{\small %s}}\par}\vspace{10pt}" % t
+    def logo(t, al="center"):
+        f, w = ("gl_bajaj_logo", "32mm") if "College" in t else ("aktu_logo", "40mm")
+        box = r"\IfFileExists{%s}{\includegraphics[width=%s]{%s}}{\fbox{\parbox[c][%s][c]{%s}{\centering\small\textit{%s}}}}" % (f + ".png", w, f, w, w, t)
+        return (r"{\centering " if al == "center" else r"{\raggedright ") + box + r"\par}\vspace{10pt}"
     # cover
     L += [r"\begin{titlepagebody}", logo("[College logo]"),
           center("G.L. BAJAJ INSTITUTE OF TECHNOLOGY AND MANAGEMENT", 26, bold=True, after=18),
@@ -216,23 +233,22 @@ def front():
           center("(DR. APJ ABDUL KALAM TECHNICAL UNIVERSITY, Lucknow, Uttar Pradesh)", 20, bold=True, italic=True, after=18),
           logo("[AKTU logo]"), center("By", 24, after=10),
           r"{\centering %s\textbf{%s}\par}\vspace{6pt}" % (size(28), hl(P["name"])),
-          r"{\centering %s\textbf{%s}\par}\vspace{6pt}" % (size(24), hl("(%s)" % P["roll"])),
+          r"{\centering %s\textbf{%s}\par}\vspace{6pt}" % (size(24), esc(P["roll"])),
           center(P["session"], 24, bold=True, after=12), center("Under the Supervision of", 24, after=6),
           r"{\centering %s\textbf{%s}\par}" % (size(24), hl(P["guide"])), r"\end{titlepagebody}", r"\clearpage"]
     # declaration
     L += [center("DECLARATION", 28, bold=True, after=24),
-          inl("I hereby declare that the internship report entitled “%s” is an original work carried out by me during my internship period at IndiaMART InterMESH Limited. This report has been prepared in partial fulfilment of the academic requirements of my course and has not been submitted to any other University or Institute for the award of any degree or diploma." % P["titleCase"]) + r"\par",
-          inl("I affirm that the information, data, and analysis presented in this report are based on the knowledge and experience gained during my internship at IndiaMART InterMESH Limited. Wherever information has been obtained from secondary sources, due acknowledgment has been given. All the facts, figures, and interpretations are true to the best of my knowledge and have not been manipulated.") + r"\par",
+          inl("I hereby declare that the internship report entitled “%s” is an original work carried out by me during my internship period at IndiaMART. This report has been prepared in partial fulfilment of the academic requirements of my course and has not been submitted to any other University or Institute for the award of any degree or diploma." % P["titleCase"]) + r"\par",
+          inl("I affirm that the information, data, and analysis presented in this report are based on the knowledge and experience gained during my internship at IndiaMART. Wherever information has been obtained from secondary sources, due acknowledgment has been given. All the facts, figures, and interpretations are true to the best of my knowledge and have not been manipulated.") + r"\par",
           inl("I further declare that this report is free from plagiarism. In case of any discrepancy or issue regarding the originality of the work, I shall be solely responsible and answerable.") + r"\par",
-          r"\vspace{24pt}", r"\begin{tabular}{@{}p{3.6cm}l@{}}",
-          r"Name & : \textbf{%s}\\[4pt] Roll No. & : \textbf{%s}\\[4pt] Specialization & : \textbf{%s}\\" % (hl(P["name"]), hl(P["roll"]), hl(P["spec"])),
-          r"\end{tabular}\par\vspace{48pt}\noindent\textbf{(Candidate Signature)}\par", r"\clearpage"]
+          r"\vspace{24pt}{\setlength{\parskip}{0pt}\noindent Name: \textbf{%s}\par\noindent Roll No. \textbf{%s}\par\noindent Specialization: \textbf{%s}\par}" % (esc(P["nameCase"]), esc(P["roll"]), esc(P["spec"])),
+          r"\vspace{48pt}\noindent\textbf{(Candidate Signature)}\par", r"\clearpage"]
     # certificate
     it = lambda t, b=False: (r"\textit{\textbf{%s}}" if b else r"\textit{%s}") % inl(t)
     L += [logo("[College logo]", "left"),
           r"{\leftskip=3cm\noindent{\fontsize{16}{19}\selectfont\textbf{G.L. BAJAJ}}\par\noindent\textbf{\textit{INSTITUTE OF TECHNOLOGY \& MANAGEMENT}}\par}\vspace{24pt}",
           center("CERTIFICATE", 28, bold=True, after=24),
-          r"{\centering\fontsize{13}{26}\selectfont " + it("This is to certify that ") + r"\textit{\textbf{\hl{%s (Roll No: %s)}}}" % (esc(P["name"]), esc(P["roll"]))
+          r"{\centering\fontsize{13}{26}\selectfont " + it("This is to certify that ") + r"\textit{\textbf{%s (Roll No: %s)}}" % (esc(P["name"]), esc(P["roll"]))
           + it(" has undertaken this project titled “") + it(P["title"], True) + it("” for the partial fulfilment of the award of ")
           + it("Master of Business Administration", True) + it(" degree from Dr. A P J Abdul Kalam Technical University, Lucknow (U. P.).") + r"\par}",
           r"\vspace{12pt}\noindent{\fontsize{13}{16}\selectfont " + it("I wish him/her all the best for his/her bright future ahead.") + r"}\par",
@@ -240,13 +256,10 @@ def front():
           r"{\leftskip=7.6cm\noindent\textbf{Project Supervisor}\par\noindent\textbf{Department of Management Studies}\par\vspace{60pt}\noindent\textbf{Dean of Department}\par\noindent\textbf{Department of Management Studies}\par}",
           r"\clearpage"]
     # company certificate
-    L += [center("COMPANY CERTIFICATE", 28, bold=True, after=24),
-          r"{\centering\colorbox{yellow}{\parbox{0.9\textwidth}{\centering\textit{[Attach the original internship completion certificate issued by IndiaMART InterMESH Limited on this page]}}}\par}",
-          r"\clearpage"]
     # acknowledgement
     ack = [["I would like to thank G.L. Bajaj Institute of Technology and Management for introducing Summer Internship as a part of the curriculum. This has enabled the students to gain hands-on training in the field of their interest and also know about the company they have worked for."],
            ["I would like to express my sincere thanks to my faculty guide ", {"t": P["guide"]}, " for giving me encouragement, enthusiasm and invaluable assistance in preparing the project."],
-           ["I would also like to extend my sincere thanks to my industry guide ", {"t": P["mentor"]}, " at IndiaMART InterMESH Limited for helping me gain an experience full of knowledge and valuable insights into recruitment and selection in the industry."],
+           ["I would also like to extend my sincere thanks to my industry guide ", {"t": P["mentor"]}, " at IndiaMART for helping me gain an experience full of knowledge and valuable insights into recruitment and selection in the industry."],
            ["Last but not the least, I would like to express my sincere thanks to all the employees of IndiaMART who responded to my questionnaire and to all the other members who helped me in preparing this report and provided valuable insights related to the company."],
            ["I am using this opportunity to express my gratitude to ", {"t": P["hod"]}, " (Head of Department) who supported me throughout the course and constantly reviewed my work and provided guidance for this MBA project."]]
     L += [center("ACKNOWLEDGEMENT", 28, bold=True, after=24)]
@@ -273,8 +286,8 @@ def toc_block():
     return L
 
 # ---------------------------------------------------------------- assemble
-md = "\n".join(open(os.path.join(DIR, "content", f)).read() for f in sorted(os.listdir(os.path.join(DIR, "content"))) if f.endswith(".md"))
-exec_sum = parse(open(os.path.join(DIR, "front", "executive_summary.md")).read())
+md = open(os.path.join(DIR, os.environ.get("SRC", "content_82/all.md"))).read()
+exec_sum = parse(open(os.path.join(DIR, "front", "executive_summary_82.md")).read())
 body = parse(md)
 
 PREAMBLE = r"""\documentclass[12pt,a4paper]{article}
@@ -285,12 +298,8 @@ PREAMBLE = r"""\documentclass[12pt,a4paper]{article}
 % HOW TO EDIT (Overleaf)
 %  * Upload main.tex together with the charts/ folder (all figures are PNGs there).
 %  * Compiler: pdfLaTeX. Recompile twice so the Table of Contents page ranges update.
-%  * Your details: search for the yellow placeholders [YOUR FULL NAME], [ROLL NO.],
-%    [NAME OF FACULTY GUIDE], [NAME OF HEAD OF DEPARTMENT], [NAME & DESIGNATION OF
-%    INDUSTRY MENTOR], [Second Specialization], [College logo], [AKTU logo].
-%    After typing your details, remove the \hl{...} around them.
-%  * Logos: replace \colorbox{yellow}{...[College logo]...} with
-%    \includegraphics[width=30mm]{logo.png} after uploading the image.
+%  * Logos: upload gl_bajaj_logo.png and aktu_logo.png (same folder as main.tex).
+%    Until they are uploaded, an empty box is shown in their place.
 %  * Headings:  \mychapter{n}{TITLE}{label}, \mysection{1.1}{TITLE}, \mysubsection{1.1.1}{Title}
 %  * Tables:    \begin{reporttable}{caption}{source}{font size} \begin{tabular}{|L{0.35}|C{0.65}|} ...
 %               L{x}/C{x} = left/centred column taking fraction x of the width.
@@ -299,10 +308,11 @@ PREAMBLE = r"""\documentclass[12pt,a4paper]{article}
 % ---------------------------------------------------------------------------
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
-\usepackage{mathptmx}                 % Times New Roman
+\usepackage{mathptmx}                 % Times for maths symbols
+\usepackage{tgtermes}                 % Times New Roman (TeX Gyre Termes) for all text
 \usepackage[top=25mm,bottom=25mm,left=35mm,right=25mm,footskip=10mm]{geometry}
 \usepackage{graphicx,array,colortbl,xcolor,setspace,enumitem,fancyhdr,eso-pic,refcount,lastpage,amssymb,newunicodechar,ragged2e,soul,xurl}
-\sethlcolor{yellow}
+\urlstyle{same}
 \emergencystretch=3em
 \definecolor{headblue}{HTML}{D9E2F3}
 \definecolor{barblue}{HTML}{2E75B6}
@@ -327,18 +337,21 @@ PREAMBLE = r"""\documentclass[12pt,a4paper]{article}
   \linethickness{0.6pt}%
   \put(28,12){\framebox(164,267){}}}}
 
-% ---- footer: blue bar + page number at bottom left ----
+% ---- footer: page number in the middle ----
 \pagestyle{fancy}\fancyhf{}
 \renewcommand{\headrulewidth}{0pt}
-\fancyfoot[L]{{\color{barblue}\large\textbf{|}}\ \ \small\thepage}
-\fancypagestyle{plain}{\fancyhf{}\fancyfoot[L]{{\color{barblue}\large\textbf{|}}\ \ \small\thepage}}
+\fancyfoot[C]{\thepage}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\thepage}}
 
 \setlength{\parindent}{0pt}
+\setlength{\JustifyingParindent}{0pt}   % no first-line indent in justified paragraphs
 \setlength{\parskip}{6pt}
 \onehalfspacing
 \justifying
-\setlist[itemize]{leftmargin=1cm,itemsep=2pt,topsep=4pt,label=\textbullet}
-\setlist[enumerate]{leftmargin=1cm,itemsep=2pt,topsep=4pt}
+% lists line up with the indented body text of each chapter
+\setlist{before={\endgraf\setlength{\leftmargin}{\dimexpr\leftskip+1cm\relax}\leftskip=0pt}}
+\setlist[itemize]{itemsep=2pt,topsep=4pt,label=\textbullet}
+\setlist[enumerate]{itemsep=2pt,topsep=4pt}
 
 % ---- headings ----
 \newcommand{\mychapter}[3]{\clearpage\label{#3}{\leftskip=0pt\centering\fontsize{16}{20}\selectfont\textbf{CHAPTER -- #1}\\\textbf{#2}\par}\vspace{18pt}\setlength{\leftskip}{\bodyindent}}
